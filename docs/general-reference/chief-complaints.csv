@@ -1,0 +1,68 @@
+name,category
+Fever,General
+Weakness,General
+Weight loss,General
+Loss of appetite,General
+Body ache,General
+Excessive sweating,General
+Dizziness,General
+Fainting,General
+Cough,Respiratory
+Dry cough,Respiratory
+Cough with sputum,Respiratory
+Shortness of breath,Respiratory
+Wheezing,Respiratory
+Sore throat,Respiratory
+Runny nose,Respiratory
+Blocked nose,Respiratory
+Sneezing,Respiratory
+Chest tightness,Respiratory
+Chest pain,Cardiovascular
+Palpitation,Cardiovascular
+Leg swelling,Cardiovascular
+Breathlessness on exertion,Cardiovascular
+Abdominal pain,Gastrointestinal
+Upper abdominal burning,Gastrointestinal
+Nausea,Gastrointestinal
+Vomiting,Gastrointestinal
+Diarrhoea,Gastrointestinal
+Constipation,Gastrointestinal
+Bloating,Gastrointestinal
+Blood in stool,Gastrointestinal
+Difficulty swallowing,Gastrointestinal
+Yellow eyes,Gastrointestinal
+Burning urination,Urinary
+Frequent urination,Urinary
+Blood in urine,Urinary
+Reduced urine output,Urinary
+Lower back pain,Urinary
+Headache,Neurological
+Migraine headache,Neurological
+Numbness,Neurological
+Tingling of hands and feet,Neurological
+Seizure,Neurological
+Sleeplessness,Neurological
+Joint pain,Musculoskeletal
+Knee pain,Musculoskeletal
+Back pain,Musculoskeletal
+Neck pain,Musculoskeletal
+Muscle cramps,Musculoskeletal
+Swollen joints,Musculoskeletal
+Itching,Skin
+Skin rash,Skin
+Hives,Skin
+Hair fall,Skin
+Boils,Skin
+Ear pain,ENT and Eye
+Ear discharge,ENT and Eye
+Hearing loss,ENT and Eye
+Red eye,ENT and Eye
+Watery eyes,ENT and Eye
+Blurred vision,ENT and Eye
+Irregular periods,Women's health
+Painful periods,Women's health
+White discharge,Women's health
+Missed period,Women's health
+Anxiety,Mental health
+Low mood,Mental health
+Stress,Mental health

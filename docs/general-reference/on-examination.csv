@@ -1,0 +1,45 @@
+name,category
+Anaemia present,General
+Jaundice present,General
+Cyanosis present,General
+Clubbing present,General
+Oedema present,General
+Dehydration present,General
+Lymph nodes enlarged,General
+Thyroid enlarged,General
+Patient looks ill,General
+Patient looks well,General
+Chest clear,Respiratory
+Vesicular breath sound,Respiratory
+Crepitations heard,Respiratory
+Wheeze heard,Respiratory
+Reduced air entry,Respiratory
+Dull on percussion,Respiratory
+Heart sounds normal,Cardiovascular
+Murmur present,Cardiovascular
+Irregular pulse,Cardiovascular
+JVP raised,Cardiovascular
+"Abdomen soft, non-tender",Abdomen
+Epigastric tenderness,Abdomen
+Right iliac fossa tenderness,Abdomen
+Liver palpable,Abdomen
+Spleen palpable,Abdomen
+Ascites present,Abdomen
+Bowel sounds normal,Abdomen
+Throat congested,ENT
+Tonsils enlarged,ENT
+Ear drum normal,ENT
+Ear drum congested,ENT
+Nasal congestion,ENT
+Conscious and oriented,Neurological
+Neck stiffness,Neurological
+Focal weakness,Neurological
+Reflexes normal,Neurological
+Joint tenderness,Musculoskeletal
+Joint swelling,Musculoskeletal
+Restricted movement,Musculoskeletal
+Straight leg raise positive,Musculoskeletal
+Maculopapular rash,Skin
+Urticarial rash,Skin
+Fungal infection,Skin
+Pustules,Skin

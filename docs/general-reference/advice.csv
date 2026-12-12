@@ -1,0 +1,49 @@
+name,category,language
+Take adequate rest,general,English
+Drink plenty of water,general,English
+Take medicines regularly as advised,general,English
+Do not stop medicines without asking the doctor,general,English
+Sponge the body with lukewarm water if fever rises,general,English
+Come back at once if the condition gets worse,general,English
+Avoid oily and spicy food,dietary,English
+Reduce salt intake,dietary,English
+Avoid sugar and sweets,dietary,English
+Eat more vegetables and fruits,dietary,English
+Eat small meals at regular times,dietary,English
+Avoid tea and coffee at night,dietary,English
+Take oral saline after each loose stool,dietary,English
+Walk 30 minutes daily,lifestyle,English
+Do not smoke,lifestyle,English
+Avoid alcohol,lifestyle,English
+Sleep 7 to 8 hours,lifestyle,English
+Keep body weight under control,lifestyle,English
+Check blood pressure regularly,lifestyle,English
+Check blood sugar regularly,lifestyle,English
+Follow up after 3 days,follow_up,English
+Follow up after 7 days,follow_up,English
+Follow up after 1 month,follow_up,English
+Follow up with the test reports,follow_up,English
+পর্যাপ্ত বিশ্রাম নিন,general,Bangla
+প্রচুর পানি পান করুন,general,Bangla
+নিয়মিত ওষুধ খাবেন,general,Bangla
+ডাক্তারের পরামর্শ ছাড়া ওষুধ বন্ধ করবেন না,general,Bangla
+জ্বর বাড়লে কুসুম গরম পানি দিয়ে শরীর মুছে দিন,general,Bangla
+অবস্থার অবনতি হলে দ্রুত যোগাযোগ করুন,general,Bangla
+তৈলাক্ত ও ঝাল খাবার এড়িয়ে চলুন,dietary,Bangla
+লবণ কম খান,dietary,Bangla
+চিনি ও মিষ্টি জাতীয় খাবার এড়িয়ে চলুন,dietary,Bangla
+বেশি করে শাকসবজি ও ফল খান,dietary,Bangla
+অল্প অল্প করে নির্দিষ্ট সময়ে খাবার খান,dietary,Bangla
+রাতে চা-কফি এড়িয়ে চলুন,dietary,Bangla
+প্রতিবার পাতলা পায়খানার পর খাবার স্যালাইন খান,dietary,Bangla
+প্রতিদিন ৩০ মিনিট হাঁটুন,lifestyle,Bangla
+ধূমপান করবেন না,lifestyle,Bangla
+মদ্যপান করবেন না,lifestyle,Bangla
+৭-৮ ঘণ্টা ঘুমান,lifestyle,Bangla
+ওজন নিয়ন্ত্রণে রাখুন,lifestyle,Bangla
+নিয়মিত রক্তচাপ মাপুন,lifestyle,Bangla
+নিয়মিত রক্তের সুগার মাপুন,lifestyle,Bangla
+৩ দিন পর আবার দেখা করুন,follow_up,Bangla
+৭ দিন পর আবার দেখা করুন,follow_up,Bangla
+১ মাস পর আবার দেখা করুন,follow_up,Bangla
+রিপোর্টসহ আবার দেখা করুন,follow_up,Bangla

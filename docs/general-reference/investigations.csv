@@ -1,0 +1,49 @@
+name,category
+CBC,Blood
+ESR,Blood
+CRP,Blood
+Random blood sugar,Blood
+Fasting blood sugar,Blood
+2 hours after breakfast blood sugar,Blood
+HbA1c,Blood
+Lipid profile,Blood
+Serum creatinine,Blood
+Blood urea,Blood
+Serum electrolytes,Blood
+SGPT (ALT),Blood
+SGOT (AST),Blood
+Serum bilirubin,Blood
+Serum uric acid,Blood
+TSH,Blood
+FT4,Blood
+Serum calcium,Blood
+Serum vitamin D,Blood
+Serum ferritin,Blood
+Blood grouping and Rh typing,Blood
+HBsAg,Blood
+Anti-HCV,Blood
+Dengue NS1 antigen,Blood
+Widal test,Blood
+Malaria ICT,Blood
+Troponin I,Blood
+Urine R/E,Urine and Stool
+Urine C/S,Urine and Stool
+Urine pregnancy test,Urine and Stool
+Stool R/E,Urine and Stool
+Stool occult blood,Urine and Stool
+Chest X-ray P/A view,Imaging
+X-ray lumbosacral spine,Imaging
+X-ray knee joint,Imaging
+USG of whole abdomen,Imaging
+USG of lower abdomen,Imaging
+USG of pregnancy profile,Imaging
+CT scan of brain,Imaging
+MRI of lumbosacral spine,Imaging
+ECG,Cardiac
+Echocardiography,Cardiac
+ETT,Cardiac
+Sputum for AFB,Other
+Spirometry,Other
+Endoscopy (upper GI),Other
+Colonoscopy,Other
+Nerve conduction study,Other

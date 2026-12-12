@@ -1,0 +1,82 @@
+name,category
+Hypertension,Heart and blood pressure
+Hypotension,Heart and blood pressure
+Ischaemic heart disease,Heart and blood pressure
+Angina,Heart and blood pressure
+Previous heart attack (MI),Heart and blood pressure
+Heart failure,Heart and blood pressure
+Heart valve disease,Heart and blood pressure
+Prosthetic heart valve,Heart and blood pressure
+Rheumatic heart disease,Heart and blood pressure
+Infective endocarditis (history),Heart and blood pressure
+Congenital heart disease,Heart and blood pressure
+Pacemaker,Heart and blood pressure
+Arrhythmia,Heart and blood pressure
+Stroke (history),Heart and blood pressure
+Bleeding disorder,Bleeding and blood
+Haemophilia,Bleeding and blood
+Thalassaemia,Bleeding and blood
+Anaemia,Bleeding and blood
+Sickle cell disease,Bleeding and blood
+On blood thinner (anticoagulant),Bleeding and blood
+On aspirin / clopidogrel (antiplatelet),Bleeding and blood
+Easy bruising / prolonged bleeding,Bleeding and blood
+Low platelet count,Bleeding and blood
+Diabetes mellitus (Type 1),Diabetes and hormones
+Diabetes mellitus (Type 2),Diabetes and hormones
+Thyroid disorder (hypothyroid),Diabetes and hormones
+Thyroid disorder (hyperthyroid),Diabetes and hormones
+Adrenal insufficiency,Diabetes and hormones
+On long-term steroids,Diabetes and hormones
+Asthma,Breathing
+COPD,Breathing
+Tuberculosis (current / past),Breathing
+Sleep apnoea,Breathing
+Chronic kidney disease,Kidney and liver
+On dialysis,Kidney and liver
+Kidney transplant,Kidney and liver
+Liver disease,Kidney and liver
+Hepatitis B,Kidney and liver
+Hepatitis C,Kidney and liver
+Jaundice (history),Kidney and liver
+HIV,Infections
+Recent COVID-19,Infections
+Other infectious disease,Infections
+Epilepsy / seizures,Brain and mind
+Psychiatric illness,Brain and mind
+Anxiety / dental phobia,Brain and mind
+Dementia,Brain and mind
+Parkinson's disease,Brain and mind
+Learning disability,Brain and mind
+Osteoporosis,Bones and joints
+On bisphosphonates / denosumab,Bones and joints
+Joint replacement,Bones and joints
+Rheumatoid arthritis,Bones and joints
+Cancer (current / past),Cancer and immunity
+Radiotherapy to head and neck,Cancer and immunity
+Chemotherapy (current / recent),Cancer and immunity
+Organ transplant,Cancer and immunity
+Immunosuppressed,Cancer and immunity
+Allergy to penicillin,Allergies
+Allergy to other antibiotics,Allergies
+Allergy to NSAIDs / aspirin,Allergies
+Allergy to local anaesthetic,Allergies
+Latex allergy,Allergies
+Allergy to chlorhexidine,Allergies
+Food allergy,Allergies
+Other drug allergy,Allergies
+Pregnant,Women's health
+Breastfeeding,Women's health
+On oral contraceptive pill,Women's health
+Smoker,Habits
+Smokeless tobacco / gul / zarda,Habits
+Betel nut / paan chewing,Habits
+Alcohol use,Habits
+Substance use,Habits
+Peptic ulcer / gastritis,Digestive
+Gastro-oesophageal reflux (GERD),Digestive
+Previous general anaesthesia problem,Other
+Recent hospital admission,Other
+Recent surgery,Other
+Taking regular medication,Other
+Fainting / syncope,Other

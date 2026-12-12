@@ -1,0 +1,64 @@
+name,category
+Viral fever,Infection
+Dengue fever,Infection
+Typhoid fever,Infection
+Malaria,Infection
+Upper respiratory tract infection,Infection
+Pharyngitis,Infection
+Tonsillitis,Infection
+Sinusitis,Infection
+Otitis media,Infection
+Urinary tract infection,Infection
+Cellulitis,Infection
+Acute gastroenteritis,Infection
+Pneumonia,Infection
+Tuberculosis,Infection
+Scabies,Infection
+Tinea infection,Infection
+Bronchial asthma,Respiratory
+COPD,Respiratory
+Acute bronchitis,Respiratory
+Allergic rhinitis,Respiratory
+Hypertension,Cardiovascular
+Ischaemic heart disease,Cardiovascular
+Heart failure,Cardiovascular
+Dyslipidaemia,Cardiovascular
+Type 2 diabetes mellitus,Endocrine
+Type 1 diabetes mellitus,Endocrine
+Hypothyroidism,Endocrine
+Hyperthyroidism,Endocrine
+Obesity,Endocrine
+Gastritis,Gastrointestinal
+Peptic ulcer disease,Gastrointestinal
+GERD,Gastrointestinal
+Irritable bowel syndrome,Gastrointestinal
+Constipation,Gastrointestinal
+Haemorrhoids,Gastrointestinal
+Fatty liver,Gastrointestinal
+Acute hepatitis,Gastrointestinal
+Chronic kidney disease,Kidney and Urinary
+Renal stone,Kidney and Urinary
+Benign prostatic hyperplasia,Kidney and Urinary
+Migraine,Neurological
+Tension headache,Neurological
+Vertigo,Neurological
+Peripheral neuropathy,Neurological
+Stroke,Neurological
+Epilepsy,Neurological
+Osteoarthritis,Musculoskeletal
+Rheumatoid arthritis,Musculoskeletal
+Gout,Musculoskeletal
+Low back pain,Musculoskeletal
+Cervical spondylosis,Musculoskeletal
+Frozen shoulder,Musculoskeletal
+Iron deficiency anaemia,Haematology
+Vitamin B12 deficiency,Haematology
+Urticaria,Skin
+Eczema,Skin
+Acne vulgaris,Skin
+Anxiety disorder,Mental health
+Depression,Mental health
+Insomnia,Mental health
+Polycystic ovary syndrome,Women's health
+Dysmenorrhoea,Women's health
+Pregnancy,Women's health
