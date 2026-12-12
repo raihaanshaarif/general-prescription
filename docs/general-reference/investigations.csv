@@ -1,49 +1,157 @@
 name,category
-CBC,Blood
-ESR,Blood
-CRP,Blood
-Random blood sugar,Blood
-Fasting blood sugar,Blood
-2 hours after breakfast blood sugar,Blood
-HbA1c,Blood
-Lipid profile,Blood
-Serum creatinine,Blood
-Blood urea,Blood
-Serum electrolytes,Blood
-SGPT (ALT),Blood
-SGOT (AST),Blood
-Serum bilirubin,Blood
-Serum uric acid,Blood
-TSH,Blood
-FT4,Blood
-Serum calcium,Blood
-Serum vitamin D,Blood
-Serum ferritin,Blood
-Blood grouping and Rh typing,Blood
-HBsAg,Blood
-Anti-HCV,Blood
-Dengue NS1 antigen,Blood
-Widal test,Blood
-Malaria ICT,Blood
-Troponin I,Blood
-Urine R/E,Urine and Stool
-Urine C/S,Urine and Stool
-Urine pregnancy test,Urine and Stool
-Stool R/E,Urine and Stool
-Stool occult blood,Urine and Stool
-Chest X-ray P/A view,Imaging
-X-ray lumbosacral spine,Imaging
-X-ray knee joint,Imaging
-USG of whole abdomen,Imaging
-USG of lower abdomen,Imaging
-USG of pregnancy profile,Imaging
-CT scan of brain,Imaging
-MRI of lumbosacral spine,Imaging
-ECG,Cardiac
-Echocardiography,Cardiac
-ETT,Cardiac
-Sputum for AFB,Other
-Spirometry,Other
-Endoscopy (upper GI),Other
-Colonoscopy,Other
-Nerve conduction study,Other
+CBC,Blood count and inflammation
+CBC with ESR,Blood count and inflammation
+Hb%,Blood count and inflammation
+ESR,Blood count and inflammation
+Platelet count,Blood count and inflammation
+Peripheral blood film,Blood count and inflammation
+Reticulocyte count,Blood count and inflammation
+CRP,Blood count and inflammation
+Procalcitonin,Blood count and inflammation
+Blood grouping and Rh typing,Blood count and inflammation
+Hb electrophoresis,Blood count and inflammation
+Serum ferritin,Blood count and inflammation
+Serum iron and TIBC,Blood count and inflammation
+Serum vitamin B12,Blood count and inflammation
+Serum folate,Blood count and inflammation
+Prothrombin time (PT/INR),Blood count and inflammation
+APTT,Blood count and inflammation
+D-dimer,Blood count and inflammation
+Random blood sugar (RBS),Sugar and diabetes
+Fasting blood sugar (FBS),Sugar and diabetes
+2 hours after breakfast (2HABF),Sugar and diabetes
+OGTT (75 g),Sugar and diabetes
+HbA1c,Sugar and diabetes
+Urine for sugar,Sugar and diabetes
+Urine microalbumin (ACR),Sugar and diabetes
+Fasting insulin,Sugar and diabetes
+Serum creatinine,Kidney
+Blood urea,Kidney
+eGFR,Kidney
+Serum electrolytes,Kidney
+Serum uric acid,Kidney
+Serum calcium,Kidney
+Serum phosphate,Kidney
+Serum magnesium,Kidney
+24-hour urinary protein,Kidney
+Urine protein-creatinine ratio,Kidney
+SGPT (ALT),Liver
+SGOT (AST),Liver
+Serum bilirubin (total),Liver
+Serum bilirubin (direct and indirect),Liver
+Alkaline phosphatase,Liver
+Serum albumin,Liver
+Total protein,Liver
+GGT,Liver
+Serum amylase,Liver
+Serum lipase,Liver
+Liver function test (full),Liver
+Lipid profile (fasting),Lipids and heart
+Troponin I,Lipids and heart
+CK-MB,Lipids and heart
+NT-proBNP,Lipids and heart
+ECG,Lipids and heart
+Echocardiography,Lipids and heart
+ETT (exercise tolerance test),Lipids and heart
+Holter monitoring,Lipids and heart
+24-hour ambulatory BP,Lipids and heart
+TSH,Thyroid and hormones
+FT4,Thyroid and hormones
+FT3,Thyroid and hormones
+Anti-TPO antibody,Thyroid and hormones
+Serum vitamin D (25-OH),Thyroid and hormones
+Serum prolactin,Thyroid and hormones
+Serum cortisol,Thyroid and hormones
+LH,Thyroid and hormones
+FSH,Thyroid and hormones
+Serum testosterone,Thyroid and hormones
+Serum beta-hCG,Thyroid and hormones
+Dengue NS1 antigen,Fever and infection
+Dengue IgM and IgG,Fever and infection
+Chikungunya IgM,Fever and infection
+Widal test,Fever and infection
+Typhidot (IgM),Fever and infection
+Blood culture and sensitivity,Fever and infection
+Malaria ICT (MP antigen),Fever and infection
+Blood film for malaria parasite,Fever and infection
+rK39 (kala-azar),Fever and infection
+COVID-19 RT-PCR,Fever and infection
+COVID-19 rapid antigen,Fever and infection
+Leptospira IgM,Fever and infection
+Febrile antigen,Fever and infection
+ASO titre,Fever and infection
+Throat swab culture,Fever and infection
+Wound swab culture,Fever and infection
+Sputum for AFB,Tuberculosis
+Sputum GeneXpert (MTB/RIF),Tuberculosis
+Mantoux test (MT),Tuberculosis
+IGRA (TB Gold),Tuberculosis
+Pleural fluid study,Tuberculosis
+HBsAg,"Hepatitis, HIV and others"
+Anti-HBs,"Hepatitis, HIV and others"
+HBeAg,"Hepatitis, HIV and others"
+HBV DNA,"Hepatitis, HIV and others"
+Anti-HCV,"Hepatitis, HIV and others"
+HCV RNA,"Hepatitis, HIV and others"
+Anti-HEV IgM,"Hepatitis, HIV and others"
+Anti-HAV IgM,"Hepatitis, HIV and others"
+HIV 1 and 2 antibody,"Hepatitis, HIV and others"
+VDRL,"Hepatitis, HIV and others"
+TPHA,"Hepatitis, HIV and others"
+RA factor,Rheumatology
+Anti-CCP,Rheumatology
+ANA,Rheumatology
+Anti-dsDNA,Rheumatology
+HLA-B27,Rheumatology
+Serum uric acid (gout),Rheumatology
+Urine R/E,Urine and stool
+Urine C/S,Urine and stool
+Urine pregnancy test,Urine and stool
+Stool R/E,Urine and stool
+Stool occult blood test (OBT),Urine and stool
+Stool C/S,Urine and stool
+Stool for H. pylori antigen,Urine and stool
+Stool for reducing substance,Urine and stool
+Chest X-ray P/A view,X-ray
+X-ray paranasal sinuses (OM view),X-ray
+X-ray cervical spine (B/V),X-ray
+X-ray lumbosacral spine (B/V),X-ray
+X-ray knee joint (B/V),X-ray
+X-ray pelvis with both hip joints,X-ray
+X-ray abdomen (erect),X-ray
+X-ray KUB,X-ray
+X-ray hand (both),X-ray
+X-ray foot,X-ray
+USG of whole abdomen,Ultrasound
+USG of upper abdomen (HBS),Ultrasound
+USG of lower abdomen,Ultrasound
+USG of KUB and prostate (PVR),Ultrasound
+USG of pregnancy profile,Ultrasound
+USG of thyroid,Ultrasound
+USG of breast,Ultrasound
+USG of scrotum,Ultrasound
+Doppler study of leg veins,Ultrasound
+CT scan of brain,"CT, MRI and scopes"
+CT scan of chest (HRCT),"CT, MRI and scopes"
+CT scan of abdomen,"CT, MRI and scopes"
+MRI of brain,"CT, MRI and scopes"
+MRI of cervical spine,"CT, MRI and scopes"
+MRI of lumbosacral spine,"CT, MRI and scopes"
+Upper GI endoscopy,"CT, MRI and scopes"
+Colonoscopy,"CT, MRI and scopes"
+Proctoscopy,"CT, MRI and scopes"
+Spirometry (PFT),Other tests
+Nerve conduction study (NCS),Other tests
+EEG,Other tests
+Fundoscopy,Other tests
+Visual acuity test,Other tests
+Pure tone audiometry,Other tests
+Bone mineral density (DEXA),Other tests
+Pap smear,Other tests
+VIA test,Other tests
+FNAC,Other tests
+Biopsy,Other tests
+Skin scraping for fungus,Other tests
+Semen analysis,Other tests
+Arsenic test of hair / nail,Other tests
+Pulse oximetry,Other tests

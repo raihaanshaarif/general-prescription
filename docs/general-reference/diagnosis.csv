@@ -1,64 +1,244 @@
 name,category
-Viral fever,Infection
-Dengue fever,Infection
-Typhoid fever,Infection
-Malaria,Infection
-Upper respiratory tract infection,Infection
-Pharyngitis,Infection
-Tonsillitis,Infection
-Sinusitis,Infection
-Otitis media,Infection
-Urinary tract infection,Infection
-Cellulitis,Infection
-Acute gastroenteritis,Infection
-Pneumonia,Infection
-Tuberculosis,Infection
-Scabies,Infection
-Tinea infection,Infection
-Bronchial asthma,Respiratory
-COPD,Respiratory
-Acute bronchitis,Respiratory
+Viral fever,Fever and infections
+Dengue fever,Fever and infections
+Dengue with warning signs,Fever and infections
+Dengue haemorrhagic fever,Fever and infections
+Chikungunya,Fever and infections
+Enteric fever (typhoid),Fever and infections
+Paratyphoid fever,Fever and infections
+Malaria (falciparum),Fever and infections
+Malaria (vivax),Fever and infections
+Kala-azar,Fever and infections
+Post kala-azar dermal leishmaniasis,Fever and infections
+Pulmonary tuberculosis,Fever and infections
+Extrapulmonary tuberculosis,Fever and infections
+TB lymphadenitis,Fever and infections
+Influenza,Fever and infections
+COVID-19,Fever and infections
+Chickenpox,Fever and infections
+Measles,Fever and infections
+Mumps,Fever and infections
+Leptospirosis,Fever and infections
+Scrub typhus,Fever and infections
+Brucellosis,Fever and infections
+Sepsis,Fever and infections
+Fever of unknown origin,Fever and infections
+Filariasis,Fever and infections
+Rabies exposure (animal bite),Fever and infections
+Common cold,Respiratory
+Upper respiratory tract infection,Respiratory
+Acute pharyngitis,Respiratory
+Acute tonsillitis,Respiratory
+Acute sinusitis,Respiratory
+Chronic sinusitis,Respiratory
 Allergic rhinitis,Respiratory
-Hypertension,Cardiovascular
-Ischaemic heart disease,Cardiovascular
-Heart failure,Cardiovascular
-Dyslipidaemia,Cardiovascular
-Type 2 diabetes mellitus,Endocrine
-Type 1 diabetes mellitus,Endocrine
-Hypothyroidism,Endocrine
-Hyperthyroidism,Endocrine
-Obesity,Endocrine
-Gastritis,Gastrointestinal
-Peptic ulcer disease,Gastrointestinal
-GERD,Gastrointestinal
-Irritable bowel syndrome,Gastrointestinal
-Constipation,Gastrointestinal
-Haemorrhoids,Gastrointestinal
-Fatty liver,Gastrointestinal
-Acute hepatitis,Gastrointestinal
-Chronic kidney disease,Kidney and Urinary
-Renal stone,Kidney and Urinary
-Benign prostatic hyperplasia,Kidney and Urinary
-Migraine,Neurological
-Tension headache,Neurological
-Vertigo,Neurological
-Peripheral neuropathy,Neurological
-Stroke,Neurological
-Epilepsy,Neurological
-Osteoarthritis,Musculoskeletal
-Rheumatoid arthritis,Musculoskeletal
-Gout,Musculoskeletal
-Low back pain,Musculoskeletal
-Cervical spondylosis,Musculoskeletal
-Frozen shoulder,Musculoskeletal
-Iron deficiency anaemia,Haematology
-Vitamin B12 deficiency,Haematology
-Urticaria,Skin
-Eczema,Skin
+Acute bronchitis,Respiratory
+Lower respiratory tract infection,Respiratory
+Community-acquired pneumonia,Respiratory
+Bronchial asthma,Respiratory
+Acute exacerbation of asthma,Respiratory
+COPD,Respiratory
+Acute exacerbation of COPD,Respiratory
+Bronchiectasis,Respiratory
+Pleural effusion,Respiratory
+Interstitial lung disease,Respiratory
+Essential hypertension,Heart and blood vessels
+Uncontrolled hypertension,Heart and blood vessels
+Hypertensive urgency,Heart and blood vessels
+Ischaemic heart disease,Heart and blood vessels
+Stable angina,Heart and blood vessels
+Acute coronary syndrome,Heart and blood vessels
+Heart failure,Heart and blood vessels
+Rheumatic heart disease,Heart and blood vessels
+Atrial fibrillation,Heart and blood vessels
+Dyslipidaemia,Heart and blood vessels
+Postural hypotension,Heart and blood vessels
+Varicose veins,Heart and blood vessels
+Deep vein thrombosis,Heart and blood vessels
+Type 2 diabetes mellitus,Diabetes and hormones
+Uncontrolled type 2 diabetes mellitus,Diabetes and hormones
+Type 1 diabetes mellitus,Diabetes and hormones
+Prediabetes (impaired fasting glucose),Diabetes and hormones
+Gestational diabetes mellitus,Diabetes and hormones
+Hypoglycaemia,Diabetes and hormones
+Diabetic peripheral neuropathy,Diabetes and hormones
+Diabetic foot ulcer,Diabetes and hormones
+Diabetic nephropathy,Diabetes and hormones
+Hypothyroidism,Diabetes and hormones
+Subclinical hypothyroidism,Diabetes and hormones
+Hyperthyroidism,Diabetes and hormones
+Simple goitre,Diabetes and hormones
+Obesity,Diabetes and hormones
+Metabolic syndrome,Diabetes and hormones
+Vitamin D deficiency,Diabetes and hormones
+Hyperuricaemia,Diabetes and hormones
+Polycystic ovary syndrome,Diabetes and hormones
+Dyspepsia,"Stomach, bowel and liver"
+Gastritis,"Stomach, bowel and liver"
+Peptic ulcer disease,"Stomach, bowel and liver"
+H. pylori infection,"Stomach, bowel and liver"
+GERD,"Stomach, bowel and liver"
+Acute gastroenteritis,"Stomach, bowel and liver"
+Acute watery diarrhoea,"Stomach, bowel and liver"
+Cholera,"Stomach, bowel and liver"
+Dysentery (bacillary),"Stomach, bowel and liver"
+Amoebic dysentery,"Stomach, bowel and liver"
+Giardiasis,"Stomach, bowel and liver"
+Food poisoning,"Stomach, bowel and liver"
+Worm infestation (ascariasis),"Stomach, bowel and liver"
+Hookworm infestation,"Stomach, bowel and liver"
+Threadworm infestation,"Stomach, bowel and liver"
+Irritable bowel syndrome,"Stomach, bowel and liver"
+Functional constipation,"Stomach, bowel and liver"
+Haemorrhoids,"Stomach, bowel and liver"
+Anal fissure,"Stomach, bowel and liver"
+Fistula in ano,"Stomach, bowel and liver"
+Acute viral hepatitis (A / E),"Stomach, bowel and liver"
+Chronic hepatitis B,"Stomach, bowel and liver"
+Chronic hepatitis C,"Stomach, bowel and liver"
+Non-alcoholic fatty liver disease,"Stomach, bowel and liver"
+Chronic liver disease,"Stomach, bowel and liver"
+Gallstone disease,"Stomach, bowel and liver"
+Acute cholecystitis,"Stomach, bowel and liver"
+Acute appendicitis (suspected),"Stomach, bowel and liver"
+Acute pancreatitis,"Stomach, bowel and liver"
+Inguinal hernia,"Stomach, bowel and liver"
+Upper GI bleeding,"Stomach, bowel and liver"
+Urinary tract infection,Kidney and urinary
+Acute pyelonephritis,Kidney and urinary
+Renal stone,Kidney and urinary
+Ureteric colic,Kidney and urinary
+Chronic kidney disease,Kidney and urinary
+Acute kidney injury,Kidney and urinary
+Nephrotic syndrome,Kidney and urinary
+Acute glomerulonephritis,Kidney and urinary
+Benign prostatic hyperplasia,Kidney and urinary
+Overactive bladder,Kidney and urinary
+Tension-type headache,Brain and nerves
+Migraine,Brain and nerves
+Cluster headache,Brain and nerves
+Benign paroxysmal positional vertigo,Brain and nerves
+Ischaemic stroke,Brain and nerves
+Haemorrhagic stroke,Brain and nerves
+Transient ischaemic attack,Brain and nerves
+Epilepsy,Brain and nerves
+Bell's palsy,Brain and nerves
+Peripheral neuropathy,Brain and nerves
+Carpal tunnel syndrome,Brain and nerves
+Sciatica,Brain and nerves
+Parkinson's disease,Brain and nerves
+Dementia,Brain and nerves
+Meningitis (suspected),Brain and nerves
+Febrile convulsion,Brain and nerves
+Osteoarthritis of knee,"Bones, joints and muscles"
+Rheumatoid arthritis,"Bones, joints and muscles"
+Gouty arthritis,"Bones, joints and muscles"
+Reactive arthritis,"Bones, joints and muscles"
+Ankylosing spondylitis,"Bones, joints and muscles"
+Mechanical low back pain,"Bones, joints and muscles"
+Lumbar disc prolapse,"Bones, joints and muscles"
+Cervical spondylosis,"Bones, joints and muscles"
+Frozen shoulder,"Bones, joints and muscles"
+Plantar fasciitis,"Bones, joints and muscles"
+Tennis elbow,"Bones, joints and muscles"
+Osteoporosis,"Bones, joints and muscles"
+Fibromyalgia,"Bones, joints and muscles"
+Muscle strain,"Bones, joints and muscles"
+Ankle sprain,"Bones, joints and muscles"
+Fracture (suspected),"Bones, joints and muscles"
+Soft tissue injury,"Bones, joints and muscles"
+Scabies,Skin
+Tinea corporis,Skin
+Tinea cruris,Skin
+Tinea capitis,Skin
+Pityriasis versicolor,Skin
+Impetigo,Skin
+Furunculosis,Skin
+Cellulitis,Skin
+Abscess,Skin
 Acne vulgaris,Skin
-Anxiety disorder,Mental health
-Depression,Mental health
-Insomnia,Mental health
-Polycystic ovary syndrome,Women's health
-Dysmenorrhoea,Women's health
-Pregnancy,Women's health
+Atopic dermatitis,Skin
+Contact dermatitis,Skin
+Seborrhoeic dermatitis,Skin
+Urticaria,Skin
+Psoriasis,Skin
+Vitiligo,Skin
+Melasma,Skin
+Herpes zoster,Skin
+Herpes simplex,Skin
+Warts,Skin
+Arsenicosis,Skin
+Leprosy,Skin
+Insect bite reaction,Skin
+Burn injury,Skin
+Androgenetic alopecia,Skin
+Dandruff,Skin
+Iron deficiency anaemia,Blood
+Anaemia of chronic disease,Blood
+Megaloblastic anaemia (B12 / folate),Blood
+Thalassaemia major,Blood
+Thalassaemia trait,Blood
+HbE beta thalassaemia,Blood
+Thrombocytopenia,Blood
+Acute otitis media,"Ear, nose, throat and eye"
+Chronic suppurative otitis media,"Ear, nose, throat and eye"
+Otitis externa,"Ear, nose, throat and eye"
+Impacted ear wax,"Ear, nose, throat and eye"
+Allergic conjunctivitis,"Ear, nose, throat and eye"
+Bacterial conjunctivitis,"Ear, nose, throat and eye"
+Viral conjunctivitis,"Ear, nose, throat and eye"
+Stye (hordeolum),"Ear, nose, throat and eye"
+Dry eye,"Ear, nose, throat and eye"
+Cataract,"Ear, nose, throat and eye"
+Epistaxis,"Ear, nose, throat and eye"
+Aphthous ulcer,"Ear, nose, throat and eye"
+Oral candidiasis,"Ear, nose, throat and eye"
+Dental caries,"Ear, nose, throat and eye"
+Primary dysmenorrhoea,Women's health
+Menorrhagia,Women's health
+Irregular menstruation,Women's health
+Leucorrhoea,Women's health
+Vaginal candidiasis,Women's health
+Bacterial vaginosis,Women's health
+Pelvic inflammatory disease,Women's health
+Fibroid uterus,Women's health
+Menopausal syndrome,Women's health
+Normal pregnancy,Women's health
+Hyperemesis gravidarum,Women's health
+Anaemia in pregnancy,Women's health
+Pre-eclampsia,Women's health
+Threatened miscarriage,Women's health
+Lactational mastitis,Women's health
+Fibroadenoma breast,Women's health
+Acute watery diarrhoea with some dehydration,Children
+Severe acute malnutrition,Children
+Moderate acute malnutrition,Children
+Childhood pneumonia,Children
+Bronchiolitis,Children
+Neonatal jaundice,Children
+Nocturnal enuresis,Children
+Failure to thrive,Children
+Rickets,Children
+Generalised anxiety disorder,Mind and mood
+Panic disorder,Mind and mood
+Depressive disorder,Mind and mood
+Insomnia,Mind and mood
+Somatic symptom disorder,Mind and mood
+Conversion disorder,Mind and mood
+Bipolar disorder,Mind and mood
+Schizophrenia,Mind and mood
+Substance use disorder,Mind and mood
+Tobacco dependence,Mind and mood
+Snake bite,Poisoning and injury
+Dog bite,Poisoning and injury
+Organophosphorus poisoning,Poisoning and injury
+Drug overdose,Poisoning and injury
+Heat exhaustion,Poisoning and injury
+Road traffic injury,Poisoning and injury
+Physical assault injury,Poisoning and injury
+Healthy (routine check-up),Other
+Medically fit,Other
+Generalised weakness,Other
+Vitamin deficiency,Other
+Drug reaction,Other
+Under evaluation,Other

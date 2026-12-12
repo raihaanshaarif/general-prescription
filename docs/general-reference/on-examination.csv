@@ -1,45 +1,177 @@
 name,category
-Anaemia present,General
-Jaundice present,General
-Cyanosis present,General
-Clubbing present,General
-Oedema present,General
-Dehydration present,General
-Lymph nodes enlarged,General
-Thyroid enlarged,General
-Patient looks ill,General
 Patient looks well,General
-Chest clear,Respiratory
-Vesicular breath sound,Respiratory
-Crepitations heard,Respiratory
-Wheeze heard,Respiratory
-Reduced air entry,Respiratory
+Patient looks ill,General
+Patient looks toxic,General
+Conscious and oriented,General
+Drowsy,General
+Anaemia: absent,General
+Anaemia: mild,General
+Anaemia: moderate,General
+Anaemia: severe,General
+Jaundice: absent,General
+Jaundice: present,General
+Cyanosis: present,General
+Clubbing: present,General
+Koilonychia: present,General
+Oedema: absent,General
+Pitting oedema of legs,General
+Facial puffiness,General
+Dehydration: none,General
+Some dehydration,General
+Severe dehydration,General
+Skin turgor reduced,General
+Lymph nodes: not palpable,General
+Cervical lymph nodes enlarged,General
+Axillary lymph nodes enlarged,General
+Inguinal lymph nodes enlarged,General
+Thyroid: not enlarged,General
+Thyroid enlarged (goitre),General
+Febrile to touch,General
+Underweight,General
+Overweight,General
+Obese,General
+Visible wasting,General
+Pallor of palms,General
+Leukonychia,General
+Pulse regular,Vital signs
+Pulse irregular,Vital signs
+Tachycardia,Vital signs
+Bradycardia,Vital signs
+BP high,Vital signs
+BP low,Vital signs
+Postural drop of BP,Vital signs
+Tachypnoea,Vital signs
+SpO2 normal on room air,Vital signs
+SpO2 low on room air,Vital signs
+Chest: clear,Respiratory
+Normal vesicular breath sound,Respiratory
+Bronchial breath sound,Respiratory
+Crepitations: bilateral basal,Respiratory
+Crepitations: localised,Respiratory
+Rhonchi: bilateral,Respiratory
+Wheeze: present,Respiratory
+Reduced air entry: right,Respiratory
+Reduced air entry: left,Respiratory
 Dull on percussion,Respiratory
-Heart sounds normal,Cardiovascular
-Murmur present,Cardiovascular
-Irregular pulse,Cardiovascular
-JVP raised,Cardiovascular
+Stony dull on percussion,Respiratory
+Hyper-resonant percussion,Respiratory
+Trachea central,Respiratory
+Trachea shifted,Respiratory
+Use of accessory muscles,Respiratory
+Chest indrawing (child),Respiratory
+Barrel-shaped chest,Respiratory
+S1 and S2 normal,Heart
+Murmur: systolic,Heart
+Murmur: diastolic,Heart
+Gallop rhythm,Heart
+Apex beat displaced,Heart
+JVP raised,Heart
+Peripheral pulses palpable,Heart
+Peripheral pulses reduced,Heart
+Carotid bruit,Heart
 "Abdomen soft, non-tender",Abdomen
 Epigastric tenderness,Abdomen
+Right upper quadrant tenderness,Abdomen
 Right iliac fossa tenderness,Abdomen
-Liver palpable,Abdomen
-Spleen palpable,Abdomen
-Ascites present,Abdomen
-Bowel sounds normal,Abdomen
-Throat congested,ENT
-Tonsils enlarged,ENT
-Ear drum normal,ENT
-Ear drum congested,ENT
-Nasal congestion,ENT
-Conscious and oriented,Neurological
-Neck stiffness,Neurological
-Focal weakness,Neurological
-Reflexes normal,Neurological
-Joint tenderness,Musculoskeletal
-Joint swelling,Musculoskeletal
-Restricted movement,Musculoskeletal
-Straight leg raise positive,Musculoskeletal
+Left iliac fossa tenderness,Abdomen
+Suprapubic tenderness,Abdomen
+Renal angle tenderness,Abdomen
+Murphy's sign positive,Abdomen
+Rebound tenderness,Abdomen
+Guarding,Abdomen
+Liver: not palpable,Abdomen
+Hepatomegaly,Abdomen
+Tender hepatomegaly,Abdomen
+Splenomegaly,Abdomen
+Hepatosplenomegaly,Abdomen
+Ascites: shifting dullness,Abdomen
+Distended abdomen,Abdomen
+Bowel sounds: normal,Abdomen
+Bowel sounds: increased,Abdomen
+Bowel sounds: absent,Abdomen
+Hernia: inguinal,Abdomen
+Hernia: umbilical,Abdomen
+Visible veins on abdomen,Abdomen
+Palpable bladder,Abdomen
+Higher functions: normal,Brain and nerves
+GCS 15/15,Brain and nerves
+Neck stiffness: present,Brain and nerves
+Kernig's sign positive,Brain and nerves
+Cranial nerves: intact,Brain and nerves
+Facial palsy,Brain and nerves
+Power: normal in all limbs,Brain and nerves
+Weakness of right side,Brain and nerves
+Weakness of left side,Brain and nerves
+Tone increased,Brain and nerves
+Reflexes: normal,Brain and nerves
+Reflexes: brisk,Brain and nerves
+Reflexes: diminished,Brain and nerves
+Plantar: extensor,Brain and nerves
+Sensation: reduced in glove and stocking pattern,Brain and nerves
+Romberg's sign positive,Brain and nerves
+Tremor: present,Brain and nerves
+Gait: normal,Brain and nerves
+Gait: abnormal,Brain and nerves
+Joint tenderness,Bones and joints
+Joint swelling,Bones and joints
+Joint warmth,Bones and joints
+Restricted joint movement,Bones and joints
+Crepitus in knee,Bones and joints
+Small joints of hands swollen,Bones and joints
+First toe joint swollen and red,Bones and joints
+Spinal tenderness,Bones and joints
+Paraspinal muscle spasm,Bones and joints
+Straight leg raise positive,Bones and joints
+Deformity present,Bones and joints
+Skin: normal,Skin
 Maculopapular rash,Skin
-Urticarial rash,Skin
-Fungal infection,Skin
+Petechial rash,Skin
+Purpura,Skin
+Flushed skin,Skin
+Urticarial wheals,Skin
+Burrows in finger webs,Skin
+Ring-shaped scaly lesion,Skin
 Pustules,Skin
+Boil (furuncle),Skin
+Cellulitis,Skin
+Abscess,Skin
+Ulcer,Skin
+Vesicular rash,Skin
+Hypopigmented patch,Skin
+Raindrop pigmentation (arsenic),Skin
+Thickened palms and soles (keratosis),Skin
+Excoriation marks,Skin
+Acanthosis nigricans,Skin
+Throat: congested,ENT and mouth
+Tonsils: enlarged,ENT and mouth
+Tonsils: with exudate,ENT and mouth
+Ear drum: normal,ENT and mouth
+Ear drum: congested,ENT and mouth
+Ear drum: perforated,ENT and mouth
+Ear wax,ENT and mouth
+Nasal mucosa congested,ENT and mouth
+Deviated nasal septum,ENT and mouth
+Sinus tenderness,ENT and mouth
+Oral thrush,ENT and mouth
+Mouth ulcer,ENT and mouth
+Dental caries,ENT and mouth
+Tongue: coated,ENT and mouth
+Tongue: smooth and pale,ENT and mouth
+Conjunctiva: pale,Eye
+Conjunctiva: congested,Eye
+Sclera: icteric,Eye
+Subconjunctival haemorrhage,Eye
+Pupils: equal and reactive,Eye
+Visual acuity reduced,Eye
+Breast: normal,Women and pregnancy
+Breast lump,Women and pregnancy
+Uterus: palpable,Women and pregnancy
+Fundal height matches dates,Women and pregnancy
+Fetal heart sound present,Women and pregnancy
+Per vaginal discharge,Women and pregnancy
+Foot pulses: palpable,Foot
+Foot pulses: absent,Foot
+Monofilament sensation: reduced,Foot
+Foot ulcer,Foot
+Callus on foot,Foot
+Fungal infection between toes,Foot

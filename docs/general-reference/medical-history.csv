@@ -6,77 +6,181 @@ Angina,Heart and blood pressure
 Previous heart attack (MI),Heart and blood pressure
 Heart failure,Heart and blood pressure
 Heart valve disease,Heart and blood pressure
-Prosthetic heart valve,Heart and blood pressure
 Rheumatic heart disease,Heart and blood pressure
-Infective endocarditis (history),Heart and blood pressure
+Rheumatic fever (history),Heart and blood pressure
 Congenital heart disease,Heart and blood pressure
 Pacemaker,Heart and blood pressure
-Arrhythmia,Heart and blood pressure
+Arrhythmia / atrial fibrillation,Heart and blood pressure
+Coronary stent (PCI),Heart and blood pressure
+Bypass surgery (CABG),Heart and blood pressure
 Stroke (history),Heart and blood pressure
-Bleeding disorder,Bleeding and blood
-Haemophilia,Bleeding and blood
-Thalassaemia,Bleeding and blood
-Anaemia,Bleeding and blood
-Sickle cell disease,Bleeding and blood
-On blood thinner (anticoagulant),Bleeding and blood
-On aspirin / clopidogrel (antiplatelet),Bleeding and blood
-Easy bruising / prolonged bleeding,Bleeding and blood
-Low platelet count,Bleeding and blood
+Transient ischaemic attack (history),Heart and blood pressure
+Dyslipidaemia,Heart and blood pressure
+Deep vein thrombosis (history),Heart and blood pressure
+Peripheral vascular disease,Heart and blood pressure
 Diabetes mellitus (Type 1),Diabetes and hormones
 Diabetes mellitus (Type 2),Diabetes and hormones
-Thyroid disorder (hypothyroid),Diabetes and hormones
-Thyroid disorder (hyperthyroid),Diabetes and hormones
+Prediabetes,Diabetes and hormones
+Gestational diabetes (history),Diabetes and hormones
+On insulin,Diabetes and hormones
+Hypothyroidism,Diabetes and hormones
+Hyperthyroidism,Diabetes and hormones
+Thyroid surgery,Diabetes and hormones
+Goitre,Diabetes and hormones
+Polycystic ovary syndrome,Diabetes and hormones
+Obesity,Diabetes and hormones
 Adrenal insufficiency,Diabetes and hormones
 On long-term steroids,Diabetes and hormones
+Vitamin D deficiency,Diabetes and hormones
+Gout / high uric acid,Diabetes and hormones
 Asthma,Breathing
 COPD,Breathing
-Tuberculosis (current / past),Breathing
+Chronic bronchitis,Breathing
+Allergic rhinitis,Breathing
+Bronchiectasis,Breathing
+Interstitial lung disease,Breathing
 Sleep apnoea,Breathing
-Chronic kidney disease,Kidney and liver
-On dialysis,Kidney and liver
-Kidney transplant,Kidney and liver
-Liver disease,Kidney and liver
-Hepatitis B,Kidney and liver
-Hepatitis C,Kidney and liver
-Jaundice (history),Kidney and liver
+Pneumonia (history),Breathing
+Tuberculosis (current),Infections
+Tuberculosis (treated),Infections
+Contact with a TB patient,Infections
+Typhoid (history),Infections
+Dengue (history),Infections
+Chikungunya (history),Infections
+Malaria (history),Infections
+Kala-azar (history),Infections
+Hepatitis B,Infections
+Hepatitis C,Infections
+Hepatitis A / E (history),Infections
 HIV,Infections
-Recent COVID-19,Infections
-Other infectious disease,Infections
+COVID-19 (history),Infections
+Leprosy (history),Infections
+Filariasis,Infections
+Recurrent urinary tract infection,Infections
+Worm infestation,Infections
+Scabies in the family,Infections
+Chronic kidney disease,Kidney and urinary
+On dialysis,Kidney and urinary
+Kidney transplant,Kidney and urinary
+Kidney stone,Kidney and urinary
+Enlarged prostate (BPH),Kidney and urinary
+Nephrotic syndrome,Kidney and urinary
+Single kidney,Kidney and urinary
+Fatty liver,Liver and digestive
+Chronic liver disease / cirrhosis,Liver and digestive
+Jaundice (history),Liver and digestive
+Gallstones,Liver and digestive
+Cholecystectomy,Liver and digestive
+Peptic ulcer disease,Liver and digestive
+Gastritis / dyspepsia,Liver and digestive
+Gastro-oesophageal reflux (GERD),Liver and digestive
+Irritable bowel syndrome,Liver and digestive
+Inflammatory bowel disease,Liver and digestive
+Haemorrhoids / piles,Liver and digestive
+Anal fissure,Liver and digestive
+Pancreatitis (history),Liver and digestive
+Appendicectomy,Liver and digestive
+Hernia,Liver and digestive
+Anaemia,Blood
+Iron deficiency anaemia,Blood
+Thalassaemia major,Blood
+Thalassaemia trait / carrier,Blood
+HbE disease / trait,Blood
+Bleeding disorder,Blood
+Haemophilia,Blood
+Low platelet count,Blood
+Blood transfusion (history),Blood
+On blood thinner (anticoagulant),Blood
+On aspirin / clopidogrel (antiplatelet),Blood
+G6PD deficiency,Blood
 Epilepsy / seizures,Brain and mind
-Psychiatric illness,Brain and mind
-Anxiety / dental phobia,Brain and mind
-Dementia,Brain and mind
+Migraine,Brain and mind
 Parkinson's disease,Brain and mind
-Learning disability,Brain and mind
-Osteoporosis,Bones and joints
-On bisphosphonates / denosumab,Bones and joints
-Joint replacement,Bones and joints
+Dementia,Brain and mind
+Peripheral neuropathy,Brain and mind
+Depression,Brain and mind
+Anxiety disorder,Brain and mind
+Bipolar disorder,Brain and mind
+Schizophrenia,Brain and mind
+Insomnia,Brain and mind
+Head injury (history),Brain and mind
+Febrile convulsion in childhood,Brain and mind
+Osteoarthritis,Bones and joints
 Rheumatoid arthritis,Bones and joints
-Cancer (current / past),Cancer and immunity
-Radiotherapy to head and neck,Cancer and immunity
+Ankylosing spondylitis,Bones and joints
+Osteoporosis,Bones and joints
+Lumbar disc prolapse,Bones and joints
+Cervical spondylosis,Bones and joints
+Fracture (history),Bones and joints
+Joint replacement,Bones and joints
+SLE (lupus),Bones and joints
+Eczema,Skin
+Psoriasis,Skin
+Chronic urticaria,Skin
+Vitiligo,Skin
+Arsenicosis (arsenic skin lesions),Skin
+Recurrent fungal infection,Skin
+Cancer (current),Cancer and immunity
+Cancer (treated),Cancer and immunity
+Breast cancer,Cancer and immunity
+Cervical cancer,Cancer and immunity
+Oral cancer,Cancer and immunity
+Lung cancer,Cancer and immunity
 Chemotherapy (current / recent),Cancer and immunity
+Radiotherapy,Cancer and immunity
 Organ transplant,Cancer and immunity
 Immunosuppressed,Cancer and immunity
+No known drug allergy,Allergies
 Allergy to penicillin,Allergies
-Allergy to other antibiotics,Allergies
+Allergy to sulfa drugs,Allergies
+Allergy to cephalosporins,Allergies
+Allergy to quinolones,Allergies
 Allergy to NSAIDs / aspirin,Allergies
+Allergy to other antibiotics,Allergies
 Allergy to local anaesthetic,Allergies
+Allergy to contrast dye,Allergies
+Food allergy (shrimp / prawn),Allergies
+Food allergy (egg),Allergies
+Food allergy (beef),Allergies
+Food allergy (eggplant / brinjal),Allergies
+Dust allergy,Allergies
 Latex allergy,Allergies
-Allergy to chlorhexidine,Allergies
-Food allergy,Allergies
 Other drug allergy,Allergies
 Pregnant,Women's health
 Breastfeeding,Women's health
 On oral contraceptive pill,Women's health
+On injectable contraceptive,Women's health
+Intrauterine device (Copper-T),Women's health
+Menopause,Women's health
+Hysterectomy,Women's health
+Caesarean section (history),Women's health
+Miscarriage (history),Women's health
+Pre-eclampsia (history),Women's health
+Infertility,Women's health
 Smoker,Habits
+Ex-smoker,Habits
 Smokeless tobacco / gul / zarda,Habits
 Betel nut / paan chewing,Habits
 Alcohol use,Habits
 Substance use,Habits
-Peptic ulcer / gastritis,Digestive
-Gastro-oesophageal reflux (GERD),Digestive
-Previous general anaesthesia problem,Other
+Physically inactive,Habits
+Shift work / night duty,Habits
+Drinks tube-well water (arsenic risk),Environment and family
+Lives in a dengue area,Environment and family
+Works with farm animals,Environment and family
+Family history of diabetes,Environment and family
+Family history of hypertension,Environment and family
+Family history of heart disease,Environment and family
+Family history of thalassaemia,Environment and family
+Family history of cancer,Environment and family
+Family history of TB,Environment and family
+Married to a relative (consanguinity),Environment and family
 Recent hospital admission,Other
 Recent surgery,Other
+Previous general anaesthesia problem,Other
 Taking regular medication,Other
+Taking herbal / homeopathic medicine,Other
+Recent travel abroad,Other
+Fasting in Ramadan,Other
+Vaccination incomplete,Other
 Fainting / syncope,Other
