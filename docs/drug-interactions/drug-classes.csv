@@ -1,0 +1,561 @@
+group,group_name,ingredient
+NSAID,NSAIDs,Aceclofenac
+NSAID,NSAIDs,Acemetacin
+NSAID,NSAIDs,Celecoxib
+NSAID,NSAIDs,Dexibuprofen
+NSAID,NSAIDs,Dexketoprofen
+NSAID,NSAIDs,Diclofenac
+NSAID,NSAIDs,Diclofenac Diethylamine
+NSAID,NSAIDs,Diclofenac Potassium
+NSAID,NSAIDs,Diclofenac Sodium
+NSAID,NSAIDs,Etodolac
+NSAID,NSAIDs,Etoricoxib
+NSAID,NSAIDs,Flurbiprofen
+NSAID,NSAIDs,Ibuprofen
+NSAID,NSAIDs,Indomethacin
+NSAID,NSAIDs,Ketoprofen
+NSAID,NSAIDs,Ketorolac Tromethamine
+NSAID,NSAIDs,Lornoxicam
+NSAID,NSAIDs,Mefenamic Acid
+NSAID,NSAIDs,Meloxicam
+NSAID,NSAIDs,Nabumetone
+NSAID,NSAIDs,Naproxen
+NSAID,NSAIDs,Nimesulide
+NSAID,NSAIDs,Oxaprozin
+NSAID,NSAIDs,Parecoxib
+NSAID,NSAIDs,Piroxicam
+NSAID,NSAIDs,Rofecoxib
+NSAID,NSAIDs,Sulindac
+NSAID,NSAIDs,Tenoxicam
+NSAID,NSAIDs,Tolfenamic Acid
+NSAID,NSAIDs,Tolmetin
+NSAID,NSAIDs,Valdecoxib
+KETOROLAC,Ketorolac,Ketorolac Tromethamine
+ASPIRIN,Aspirin,Aspirin
+PARACETAMOL,Paracetamol,Paracetamol
+PARACETAMOL,Paracetamol,Paracetamol IV
+ANTICOAGULANT,Anticoagulants,Apixaban
+ANTICOAGULANT,Anticoagulants,Betrixaban
+ANTICOAGULANT,Anticoagulants,Bivalirudin
+ANTICOAGULANT,Anticoagulants,Dabigatran etexilate
+ANTICOAGULANT,Anticoagulants,Dalteparin Sodium
+ANTICOAGULANT,Anticoagulants,Enoxaparin Sodium
+ANTICOAGULANT,Anticoagulants,Fondaparinux
+ANTICOAGULANT,Anticoagulants,Heparin
+ANTICOAGULANT,Anticoagulants,Heparin Sodium
+ANTICOAGULANT,Anticoagulants,Rivaroxaban
+ANTICOAGULANT,Anticoagulants,Warfarin Sodium
+WARFARIN,Warfarin,Warfarin Sodium
+DOAC,Direct oral anticoagulants,Apixaban
+DOAC,Direct oral anticoagulants,Betrixaban
+DOAC,Direct oral anticoagulants,Dabigatran etexilate
+DOAC,Direct oral anticoagulants,Rivaroxaban
+ANTIPLATELET,Antiplatelets,Aspirin
+ANTIPLATELET,Antiplatelets,Cilostazol
+ANTIPLATELET,Antiplatelets,Clopidogrel
+ANTIPLATELET,Antiplatelets,Dipyridamole
+ANTIPLATELET,Antiplatelets,Eptifibatide
+ANTIPLATELET,Antiplatelets,Prasugrel
+ANTIPLATELET,Antiplatelets,Ticagrelor
+ANTIPLATELET,Antiplatelets,Ticlopidine Hydrochloride
+ANTIPLATELET,Antiplatelets,Tirofiban
+CLOPIDOGREL,Clopidogrel,Clopidogrel
+CORTICOSTEROID,Corticosteroids (systemic),Betamethasone
+CORTICOSTEROID,Corticosteroids (systemic),Betamethasone Acetate
+CORTICOSTEROID,Corticosteroids (systemic),Betamethasone oral
+CORTICOSTEROID,Corticosteroids (systemic),Betamethasone Sodium Phosphate
+CORTICOSTEROID,Corticosteroids (systemic),Budesonide Oral
+CORTICOSTEROID,Corticosteroids (systemic),Deflazacort
+CORTICOSTEROID,Corticosteroids (systemic),Dexamethasone
+CORTICOSTEROID,Corticosteroids (systemic),Dexamethasone Sodium Phosphate Injections
+CORTICOSTEROID,Corticosteroids (systemic),Fludrocortisone Acetate
+CORTICOSTEROID,Corticosteroids (systemic),Hydrocortisone
+CORTICOSTEROID,Corticosteroids (systemic),Methylprednisolone
+CORTICOSTEROID,Corticosteroids (systemic),Methylprednisolone Acetate
+CORTICOSTEROID,Corticosteroids (systemic),Methylprednisolone Sodium Succinate
+CORTICOSTEROID,Corticosteroids (systemic),Prednisolone
+CORTICOSTEROID,Corticosteroids (systemic),Prednisolone Acetate
+CORTICOSTEROID,Corticosteroids (systemic),Triamcinolone Acetonide
+SSRI_SNRI,SSRI and SNRI antidepressants,Citalopram Hydrobromide
+SSRI_SNRI,SSRI and SNRI antidepressants,Dapoxetine
+SSRI_SNRI,SSRI and SNRI antidepressants,Desvenlafaxine
+SSRI_SNRI,SSRI and SNRI antidepressants,Duloxetine
+SSRI_SNRI,SSRI and SNRI antidepressants,Escitalopram
+SSRI_SNRI,SSRI and SNRI antidepressants,Fluoxetine
+SSRI_SNRI,SSRI and SNRI antidepressants,Fluvoxamine Maleate
+SSRI_SNRI,SSRI and SNRI antidepressants,Levomilnacipran
+SSRI_SNRI,SSRI and SNRI antidepressants,Milnacipran Hydrochloride
+SSRI_SNRI,SSRI and SNRI antidepressants,Paroxetine
+SSRI_SNRI,SSRI and SNRI antidepressants,Sertraline Hydrochloride
+SSRI_SNRI,SSRI and SNRI antidepressants,Venlafaxine
+SSRI_SNRI,SSRI and SNRI antidepressants,Vilazodone
+SSRI_SNRI,SSRI and SNRI antidepressants,Vortioxetine
+TCA,Tricyclic antidepressants,Amitriptyline
+TCA,Tricyclic antidepressants,Amitriptyline Hydrochloride
+TCA,Tricyclic antidepressants,Clomipramine Hydrochloride
+TCA,Tricyclic antidepressants,Doxepin
+TCA,Tricyclic antidepressants,Imipramine Hydrochloride
+TCA,Tricyclic antidepressants,Maprotiline Hydrochloride
+TCA,Tricyclic antidepressants,Melitracen
+TCA,Tricyclic antidepressants,Nortriptyline
+MAOI,MAO inhibitors (including linezolid),Linezolid
+MAOI,MAO inhibitors (including linezolid),Rasagiline
+MAOI,MAO inhibitors (including linezolid),Safinamide
+MAOI,MAO inhibitors (including linezolid),Tedizolid Phosphate
+SEROTONERGIC_OPIOID,"Tramadol, tapentadol and pethidine",Pethidine Hydrochloride
+SEROTONERGIC_OPIOID,"Tramadol, tapentadol and pethidine",Tapentadol
+SEROTONERGIC_OPIOID,"Tramadol, tapentadol and pethidine",Tramadol Hydrochloride
+OPIOID,Opioid painkillers,Buprenorphine
+OPIOID,Opioid painkillers,Fentanyl
+OPIOID,Opioid painkillers,Morphine Sulphate
+OPIOID,Opioid painkillers,Nalbuphine Hydrochloride
+OPIOID,Opioid painkillers,Oxymorphone Hydrochloride
+OPIOID,Opioid painkillers,Pentazocine Hydrochloride
+OPIOID,Opioid painkillers,Pethidine Hydrochloride
+OPIOID,Opioid painkillers,Remifentanil
+OPIOID,Opioid painkillers,Tapentadol
+OPIOID,Opioid painkillers,Tramadol Hydrochloride
+BENZO,Benzodiazepines and sleeping tablets,Alprazolam
+BENZO,Benzodiazepines and sleeping tablets,Bromazepam
+BENZO,Benzodiazepines and sleeping tablets,Chlordiazepoxide
+BENZO,Benzodiazepines and sleeping tablets,Clobazam
+BENZO,Benzodiazepines and sleeping tablets,Clonazepam
+BENZO,Benzodiazepines and sleeping tablets,Diazepam
+BENZO,Benzodiazepines and sleeping tablets,Eszopiclone
+BENZO,Benzodiazepines and sleeping tablets,Flurazepam
+BENZO,Benzodiazepines and sleeping tablets,Lorazepam
+BENZO,Benzodiazepines and sleeping tablets,Midazolam
+BENZO,Benzodiazepines and sleeping tablets,Nitrazepam
+BENZO,Benzodiazepines and sleeping tablets,Oxazepam
+BENZO,Benzodiazepines and sleeping tablets,Temazepam
+BENZO,Benzodiazepines and sleeping tablets,Zaleplone
+BENZO,Benzodiazepines and sleeping tablets,Zolpidem Tartrate
+BENZO,Benzodiazepines and sleeping tablets,Zopiclone
+BENZO_3A4,Midazolam and alprazolam,Alprazolam
+BENZO_3A4,Midazolam and alprazolam,Midazolam
+GABAPENTINOID,Pregabalin and gabapentin,Gabapentin
+GABAPENTINOID,Pregabalin and gabapentin,Mirogabalin
+GABAPENTINOID,Pregabalin and gabapentin,Pregabalin
+SEDATING_AH,Sedating antihistamines,Chlorpheniramine Maleate
+SEDATING_AH,Sedating antihistamines,Cinnarizine
+SEDATING_AH,Sedating antihistamines,Cyclizine
+SEDATING_AH,Sedating antihistamines,Cyproheptadine HCI
+SEDATING_AH,Sedating antihistamines,Dimenhydrinate
+SEDATING_AH,Sedating antihistamines,Diphenhydramine
+SEDATING_AH,Sedating antihistamines,Diphenhydramine Hydrochloride
+SEDATING_AH,Sedating antihistamines,Doxylamine
+SEDATING_AH,Sedating antihistamines,Hydroxyzine Hydrochloride
+SEDATING_AH,Sedating antihistamines,Ketotifen
+SEDATING_AH,Sedating antihistamines,Mebhydrolin
+SEDATING_AH,Sedating antihistamines,Meclizine Hydrochloride
+SEDATING_AH,Sedating antihistamines,Pheniramine Maleate
+SEDATING_AH,Sedating antihistamines,Promethazine
+SEDATING_AH,Sedating antihistamines,Promethazine Hydrochloride
+SEDATING_AH,Sedating antihistamines,Promethazine Theoclate
+SEDATING_AH,Sedating antihistamines,Triprolidine HCl
+SEDATING_AH,Sedating antihistamines,Triprolidine HCL
+SEDATING_AH,Sedating antihistamines,Triprolidine Hydrochloride
+MUSCLE_RELAXANT,Muscle relaxants,Baclofen
+MUSCLE_RELAXANT,Muscle relaxants,Carisoprodol
+MUSCLE_RELAXANT,Muscle relaxants,Cyclobenzaprine Hydrochloride
+MUSCLE_RELAXANT,Muscle relaxants,Eperisone Hydrochloride
+MUSCLE_RELAXANT,Muscle relaxants,Methocarbamol
+MUSCLE_RELAXANT,Muscle relaxants,Pridinol
+MUSCLE_RELAXANT,Muscle relaxants,Tizanidine
+MUSCLE_RELAXANT,Muscle relaxants,Tolperisone Hydrochloride
+TIZANIDINE,Tizanidine,Tizanidine
+ACEI_ARB,ACE inhibitors and ARBs,Azilsartan
+ACEI_ARB,ACE inhibitors and ARBs,Azilsartan Medoxomil
+ACEI_ARB,ACE inhibitors and ARBs,Benazepril Hydrochloride
+ACEI_ARB,ACE inhibitors and ARBs,Candesartan Cilexetil
+ACEI_ARB,ACE inhibitors and ARBs,Captopril
+ACEI_ARB,ACE inhibitors and ARBs,Enalapril Maleate
+ACEI_ARB,ACE inhibitors and ARBs,Irbesartan
+ACEI_ARB,ACE inhibitors and ARBs,Lisinopril
+ACEI_ARB,ACE inhibitors and ARBs,Losartan Potassium
+ACEI_ARB,ACE inhibitors and ARBs,Olmesartan Medoxomil
+ACEI_ARB,ACE inhibitors and ARBs,Perindopril
+ACEI_ARB,ACE inhibitors and ARBs,Perindopril Erbumine
+ACEI_ARB,ACE inhibitors and ARBs,Ramipril
+ACEI_ARB,ACE inhibitors and ARBs,Telmisartan
+ACEI_ARB,ACE inhibitors and ARBs,Valsartan
+DIURETIC,Diuretics,Amiloride Hydrochloride
+DIURETIC,Diuretics,Bumetanide
+DIURETIC,Diuretics,Chlorthalidone
+DIURETIC,Diuretics,Eplerenone
+DIURETIC,Diuretics,Frusemide
+DIURETIC,Diuretics,Frusemide (Furosemide)
+DIURETIC,Diuretics,Hydrochlorothiazide
+DIURETIC,Diuretics,Indapamide
+DIURETIC,Diuretics,Metolazone
+DIURETIC,Diuretics,Spironolactone
+DIURETIC,Diuretics,Torasemide (Torsemide)
+DIURETIC,Diuretics,Triamterene
+LOOP_DIURETIC,Loop diuretics,Bumetanide
+LOOP_DIURETIC,Loop diuretics,Frusemide
+LOOP_DIURETIC,Loop diuretics,Frusemide (Furosemide)
+LOOP_DIURETIC,Loop diuretics,Torasemide (Torsemide)
+THIAZIDE,Thiazide diuretics,Chlorthalidone
+THIAZIDE,Thiazide diuretics,Hydrochlorothiazide
+THIAZIDE,Thiazide diuretics,Indapamide
+THIAZIDE,Thiazide diuretics,Metolazone
+K_SPARING,Potassium-sparing diuretics,Amiloride Hydrochloride
+K_SPARING,Potassium-sparing diuretics,Eplerenone
+K_SPARING,Potassium-sparing diuretics,Esaxerenone
+K_SPARING,Potassium-sparing diuretics,Finerenone
+K_SPARING,Potassium-sparing diuretics,Spironolactone
+K_SPARING,Potassium-sparing diuretics,Triamterene
+POTASSIUM,Potassium supplements,Potassium Bicarbonate
+POTASSIUM,Potassium supplements,Potassium chloride
+POTASSIUM,Potassium supplements,Potassium Chloride
+POTASSIUM,Potassium supplements,Potassium Citrate
+BETA_BLOCKER,Beta-blockers,Atenolol
+BETA_BLOCKER,Beta-blockers,Bisoprolol
+BETA_BLOCKER,Beta-blockers,Carvedilol
+BETA_BLOCKER,Beta-blockers,Celiprolol Hydrochloride
+BETA_BLOCKER,Beta-blockers,Labetalol Hydrochloride
+BETA_BLOCKER,Beta-blockers,Metoprolol Tartrate
+BETA_BLOCKER,Beta-blockers,Nebivolol
+BETA_BLOCKER,Beta-blockers,Propranolol Hydrochloride
+BETA_BLOCKER,Beta-blockers,Sotalol Hydrochloride
+NONSELECTIVE_BB,Non-selective beta-blockers,Carvedilol
+NONSELECTIVE_BB,Non-selective beta-blockers,Labetalol Hydrochloride
+NONSELECTIVE_BB,Non-selective beta-blockers,Propranolol Hydrochloride
+NONSELECTIVE_BB,Non-selective beta-blockers,Sotalol Hydrochloride
+RATE_CCB,Verapamil and diltiazem,Diltiazem Hydrochloride
+RATE_CCB,Verapamil and diltiazem,Verapamil Hydrochloride
+CCB,Calcium-channel blockers,Amlodipine
+CCB,Calcium-channel blockers,Cilnidipine
+CCB,Calcium-channel blockers,Diltiazem Hydrochloride
+CCB,Calcium-channel blockers,Isradipine
+CCB,Calcium-channel blockers,Lacidipine
+CCB,Calcium-channel blockers,Lercanidipine Hydrochloride
+CCB,Calcium-channel blockers,Levamlodipine
+CCB,Calcium-channel blockers,Nifedipine
+CCB,Calcium-channel blockers,Nimodipine
+CCB,Calcium-channel blockers,Verapamil Hydrochloride
+LITHIUM,Lithium,Lithium Carbonate
+METHOTREXATE,Methotrexate,Methotrexate
+DIGOXIN,Digoxin,Digoxin
+CALCINEURIN,Ciclosporin and tacrolimus,Cyclosporine
+CALCINEURIN,Ciclosporin and tacrolimus,Tacrolimus
+PHENYTOIN,Phenytoin,Fosphenytoin Sodium
+PHENYTOIN,Phenytoin,Phenytoin
+PHENYTOIN,Phenytoin,Phenytoin Sodium
+CARBAMAZEPINE,Carbamazepine,Carbamazepine
+VALPROATE,Sodium valproate,Sodium Valproate (valproic acid)
+ENZYME_INDUCER,"Enzyme inducers (rifampicin, carbamazepine, phenytoin, phenobarbital)",Carbamazepine
+ENZYME_INDUCER,"Enzyme inducers (rifampicin, carbamazepine, phenytoin, phenobarbital)",Fosphenytoin Sodium
+ENZYME_INDUCER,"Enzyme inducers (rifampicin, carbamazepine, phenytoin, phenobarbital)",Phenobarbitone (Phenobarbital)
+ENZYME_INDUCER,"Enzyme inducers (rifampicin, carbamazepine, phenytoin, phenobarbital)",Phenobarbitone Sodium inj
+ENZYME_INDUCER,"Enzyme inducers (rifampicin, carbamazepine, phenytoin, phenobarbital)",Phenytoin
+ENZYME_INDUCER,"Enzyme inducers (rifampicin, carbamazepine, phenytoin, phenobarbital)",Phenytoin Sodium
+ENZYME_INDUCER,"Enzyme inducers (rifampicin, carbamazepine, phenytoin, phenobarbital)",Primidone
+ENZYME_INDUCER,"Enzyme inducers (rifampicin, carbamazepine, phenytoin, phenobarbital)",Rifampicin
+THEOPHYLLINE,Theophylline and aminophylline,Aminophylline
+THEOPHYLLINE,Theophylline and aminophylline,Theophylline
+MACROLIDE_INHIB,Erythromycin and clarithromycin,Clarithromycin
+MACROLIDE_INHIB,Erythromycin and clarithromycin,Erythromycin
+AZITHROMYCIN,Azithromycin,Azithromycin
+MACROLIDE,Macrolide antibiotics,Azithromycin
+MACROLIDE,Macrolide antibiotics,Clarithromycin
+MACROLIDE,Macrolide antibiotics,Erythromycin
+MACROLIDE,Macrolide antibiotics,Roxithromycin
+MACROLIDE,Macrolide antibiotics,Spiramycine
+AZOLE,Azole antifungals (systemic),Fluconazole
+AZOLE,Azole antifungals (systemic),Itraconazole
+AZOLE,Azole antifungals (systemic),Ketoconazole
+AZOLE,Azole antifungals (systemic),Posaconazole
+AZOLE,Azole antifungals (systemic),Voriconazole
+AZOLE_ACID,"Itraconazole, ketoconazole and posaconazole",Itraconazole
+AZOLE_ACID,"Itraconazole, ketoconazole and posaconazole",Ketoconazole
+AZOLE_ACID,"Itraconazole, ketoconazole and posaconazole",Posaconazole
+MICONAZOLE_ORAL,Miconazole oral gel,Miconazole 2% Oral Gel
+FLUOROQUINOLONE,Fluoroquinolone antibiotics,Ciprofloxacin
+FLUOROQUINOLONE,Fluoroquinolone antibiotics,Delafloxacin
+FLUOROQUINOLONE,Fluoroquinolone antibiotics,Gatifloxacin
+FLUOROQUINOLONE,Fluoroquinolone antibiotics,Gemifloxacin
+FLUOROQUINOLONE,Fluoroquinolone antibiotics,Levofloxacin
+FLUOROQUINOLONE,Fluoroquinolone antibiotics,Lomefloxacin
+FLUOROQUINOLONE,Fluoroquinolone antibiotics,Moxifloxacin
+FLUOROQUINOLONE,Fluoroquinolone antibiotics,Moxifloxacin IV
+FLUOROQUINOLONE,Fluoroquinolone antibiotics,Nalidixic Acid
+FLUOROQUINOLONE,Fluoroquinolone antibiotics,Ofloxacin
+FLUOROQUINOLONE,Fluoroquinolone antibiotics,Pefloxacin
+FLUOROQUINOLONE,Fluoroquinolone antibiotics,Sitafloxacin
+FLUOROQUINOLONE,Fluoroquinolone antibiotics,Sparfloxacin
+CIPRO,Ciprofloxacin and pefloxacin,Ciprofloxacin
+CIPRO,Ciprofloxacin and pefloxacin,Pefloxacin
+TETRACYCLINE,Tetracycline antibiotics,Doxycycline
+TETRACYCLINE,Tetracycline antibiotics,Lymecycline
+TETRACYCLINE,Tetracycline antibiotics,Minocycline
+TETRACYCLINE,Tetracycline antibiotics,Oxytetracycline
+TETRACYCLINE,Tetracycline antibiotics,Tetracycline Hydrochloride
+PENICILLIN,Penicillins,Amoxicillin
+PENICILLIN,Penicillins,Ampicillin
+PENICILLIN,Penicillins,Benzathine Penicillin G (Benzathine Benzylpenicillin)
+PENICILLIN,Penicillins,Benzylpenicillin
+PENICILLIN,Penicillins,Benzylpenicillin Sodium (Penicillin G Sodium)
+PENICILLIN,Penicillins,Cloxacillin
+PENICILLIN,Penicillins,Dicloxacillin
+PENICILLIN,Penicillins,Flucloxacillin
+PENICILLIN,Penicillins,Phenoxymethyl Penicillin
+PENICILLIN,Penicillins,Piperacillin
+PENICILLIN,Penicillins,Pivmecillinam
+PENICILLIN,Penicillins,Procaine Penicillin
+AMINOPENICILLIN,Amoxicillin and ampicillin,Amoxicillin
+AMINOPENICILLIN,Amoxicillin and ampicillin,Ampicillin
+CEPHALOSPORIN,Cephalosporins,Cefaclor
+CEPHALOSPORIN,Cephalosporins,Cefadroxil
+CEPHALOSPORIN,Cephalosporins,Cefazolin
+CEPHALOSPORIN,Cephalosporins,Cefdinir
+CEPHALOSPORIN,Cephalosporins,Cefditoren
+CEPHALOSPORIN,Cephalosporins,Cefepime
+CEPHALOSPORIN,Cephalosporins,Cefixime
+CEPHALOSPORIN,Cephalosporins,Cefoperazone
+CEPHALOSPORIN,Cephalosporins,Cefotaxime
+CEPHALOSPORIN,Cephalosporins,Cefpodoxime
+CEPHALOSPORIN,Cephalosporins,Cefprozil
+CEPHALOSPORIN,Cephalosporins,Ceftaroline fosamil
+CEPHALOSPORIN,Cephalosporins,Ceftazidime
+CEPHALOSPORIN,Cephalosporins,Ceftibuten
+CEPHALOSPORIN,Cephalosporins,Ceftriaxone
+CEPHALOSPORIN,Cephalosporins,Cefuroxime
+CEPHALOSPORIN,Cephalosporins,Cephalexin
+CEPHALOSPORIN,Cephalosporins,Cephradine
+CEF_ACID,Cefuroxime and cefpodoxime (oral),Cefpodoxime
+CEF_ACID,Cefuroxime and cefpodoxime (oral),Cefuroxime
+CARBAPENEM,Carbapenems,Doripenem
+CARBAPENEM,Carbapenems,Ertapenem
+CARBAPENEM,Carbapenems,Faropenem sodium
+CARBAPENEM,Carbapenems,Imipenem
+CARBAPENEM,Carbapenems,Meropenem
+NITROIMIDAZOLE,"Metronidazole, tinidazole, ornidazole and secnidazole",Metronidazole
+NITROIMIDAZOLE,"Metronidazole, tinidazole, ornidazole and secnidazole",Ornidazole
+NITROIMIDAZOLE,"Metronidazole, tinidazole, ornidazole and secnidazole",Secnidazole
+NITROIMIDAZOLE,"Metronidazole, tinidazole, ornidazole and secnidazole",Tinidazole
+CLINDAMYCIN,Clindamycin,Clindamycin
+COTRIMOXAZOLE,Co-trimoxazole,Sulphamethoxazole
+COTRIMOXAZOLE,Co-trimoxazole,Sulphamethoxazole 200 mg
+COTRIMOXAZOLE,Co-trimoxazole,Trimethoprim (Co-trimoxazole)
+COTRIMOXAZOLE,Co-trimoxazole,Trimethoprim 40 mg/ml
+AMINOGLYCOSIDE,Aminoglycosides (injection),Amikacin
+AMINOGLYCOSIDE,Aminoglycosides (injection),Gentamicin
+AMINOGLYCOSIDE,Aminoglycosides (injection),Kanamycin
+AMINOGLYCOSIDE,Aminoglycosides (injection),Streptomycin
+AMINOGLYCOSIDE,Aminoglycosides (injection),Tobramycin Sulphate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Algae Calcium
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Aluminium Hydroxide
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Calcium (Algae Source)
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Calcium (Coral Source)
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Calcium (Eggshell)
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Calcium Acetate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Calcium Carbonate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Calcium Carbonate (Eggshell Source)
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Calcium Carbonate (elemental calcium)
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Calcium Citrate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Calcium Gluconate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Calcium Lactate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Calcium Lactate Gluconate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Calcium Orotate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Carbonyl Iron
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Elemental Iron
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Elemental Iron (Iron iii Hydroxide Sucrose Complex)
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Elemental Iron (Iron Polymaltose Complex)
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Ferrous Ascorbate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Ferrous Fumarate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Ferrous Gluconate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Ferrous Sulphate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Heavy Magnesium Carbonate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Iron Hydroxide Polymaltose
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Iron Polymaltose
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Iron Polymaltose Complex (Elemental Iron)
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Lanthanum Carbonate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Magaldrate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Magnesium Hydroxide
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Magnesium Oxide
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Magnesium Trisilicate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Sevelamer Hydrochloride/Carbonate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Sucralfate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Zinc Acetate Dihydrate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Zinc Orotate
+CATIONS,"Antacids, calcium, iron, zinc and sucralfate",Zinc Sulphate Monohydrate
+ACID_SUPPRESSANT,"Acid-lowering medicines (PPIs, H2 blockers, antacids)",Aluminium Hydroxide
+ACID_SUPPRESSANT,"Acid-lowering medicines (PPIs, H2 blockers, antacids)",Cimetidine
+ACID_SUPPRESSANT,"Acid-lowering medicines (PPIs, H2 blockers, antacids)",Dexlansoprazole
+ACID_SUPPRESSANT,"Acid-lowering medicines (PPIs, H2 blockers, antacids)",Esomeprazole
+ACID_SUPPRESSANT,"Acid-lowering medicines (PPIs, H2 blockers, antacids)",Esomeprazole Magnesium Trihydrate
+ACID_SUPPRESSANT,"Acid-lowering medicines (PPIs, H2 blockers, antacids)",Esomeprazole Sodium Injection
+ACID_SUPPRESSANT,"Acid-lowering medicines (PPIs, H2 blockers, antacids)",Famotidine
+ACID_SUPPRESSANT,"Acid-lowering medicines (PPIs, H2 blockers, antacids)",Lansoprazol
+ACID_SUPPRESSANT,"Acid-lowering medicines (PPIs, H2 blockers, antacids)",Lansoprazole
+ACID_SUPPRESSANT,"Acid-lowering medicines (PPIs, H2 blockers, antacids)",Magaldrate
+ACID_SUPPRESSANT,"Acid-lowering medicines (PPIs, H2 blockers, antacids)",Magnesium Hydroxide
+ACID_SUPPRESSANT,"Acid-lowering medicines (PPIs, H2 blockers, antacids)",Magnesium Trisilicate
+ACID_SUPPRESSANT,"Acid-lowering medicines (PPIs, H2 blockers, antacids)",Omeprazole
+ACID_SUPPRESSANT,"Acid-lowering medicines (PPIs, H2 blockers, antacids)",Pantoprazole Sodium Sesquihydrate
+ACID_SUPPRESSANT,"Acid-lowering medicines (PPIs, H2 blockers, antacids)",Rabeprazole
+ACID_SUPPRESSANT,"Acid-lowering medicines (PPIs, H2 blockers, antacids)",Ranitidine
+ACID_SUPPRESSANT,"Acid-lowering medicines (PPIs, H2 blockers, antacids)",Sodium Bicarbonate
+ACID_SUPPRESSANT,"Acid-lowering medicines (PPIs, H2 blockers, antacids)",Vonoprazan
+PPI,Proton-pump inhibitors,Dexlansoprazole
+PPI,Proton-pump inhibitors,Esomeprazole
+PPI,Proton-pump inhibitors,Esomeprazole Magnesium Trihydrate
+PPI,Proton-pump inhibitors,Esomeprazole Sodium Injection
+PPI,Proton-pump inhibitors,Lansoprazol
+PPI,Proton-pump inhibitors,Lansoprazole
+PPI,Proton-pump inhibitors,Omeprazole
+PPI,Proton-pump inhibitors,Pantoprazole Sodium Sesquihydrate
+PPI,Proton-pump inhibitors,Rabeprazole
+PPI,Proton-pump inhibitors,Vonoprazan
+OMEPRAZOLE,Omeprazole and esomeprazole,Esomeprazole
+OMEPRAZOLE,Omeprazole and esomeprazole,Esomeprazole Magnesium Trihydrate
+OMEPRAZOLE,Omeprazole and esomeprazole,Esomeprazole Sodium Injection
+OMEPRAZOLE,Omeprazole and esomeprazole,Omeprazole
+STATIN_3A4,Simvastatin and atorvastatin,Atorvastatin
+STATIN_3A4,Simvastatin and atorvastatin,Simvastatin
+STATIN,Statins,Atorvastatin
+STATIN,Statins,Fluvastatin
+STATIN,Statins,Pitavastatin
+STATIN,Statins,Pravastatin Sodium
+STATIN,Statins,Rosuvastatin
+STATIN,Statins,Rosuvastatin Calcium
+STATIN,Statins,Simvastatin
+FUSIDIC,Fusidic acid (tablets or injection),Sodium Fusidate (Fusidic Acid)
+FIBRATE_GEM,Gemfibrozil,Gemfibrozil
+COLCHICINE,Colchicine,Colchicine
+ERGOT,Ergot medicines,Ergometrine Maleate
+ERGOT,Ergot medicines,Ergotamine Tartrate
+ERGOT,Ergot medicines,Methyl Ergometrine Maleate
+DOMPERIDONE,Domperidone,Domperidone
+QT_HIGH,Medicines with a known risk of QT prolongation,Amiodarone Hydrochloride
+QT_HIGH,Medicines with a known risk of QT prolongation,Arsenic Trioxide
+QT_HIGH,Medicines with a known risk of QT prolongation,Chloroquine Phosphate
+QT_HIGH,Medicines with a known risk of QT prolongation,Chlorpromazine Hydrochloride
+QT_HIGH,Medicines with a known risk of QT prolongation,Citalopram Hydrobromide
+QT_HIGH,Medicines with a known risk of QT prolongation,Disopyramide
+QT_HIGH,Medicines with a known risk of QT prolongation,Domperidone
+QT_HIGH,Medicines with a known risk of QT prolongation,Escitalopram
+QT_HIGH,Medicines with a known risk of QT prolongation,Flecainide
+QT_HIGH,Medicines with a known risk of QT prolongation,Haloperidol
+QT_HIGH,Medicines with a known risk of QT prolongation,Hydroxychloroquine Sulphate
+QT_HIGH,Medicines with a known risk of QT prolongation,Quinine Dihydrochloride
+QT_HIGH,Medicines with a known risk of QT prolongation,Quinine Sulphate
+QT_HIGH,Medicines with a known risk of QT prolongation,Sotalol Hydrochloride
+QT_HIGH,Medicines with a known risk of QT prolongation,Terfenadine
+QT_HIGH,Medicines with a known risk of QT prolongation,Thioridazine hydrochloride
+QT_HIGH,Medicines with a known risk of QT prolongation,Ziprasidone
+QT_OTHER,"Antibiotics, antifungals and anti-sickness medicines that prolong QT",Azithromycin
+QT_OTHER,"Antibiotics, antifungals and anti-sickness medicines that prolong QT",Ciprofloxacin
+QT_OTHER,"Antibiotics, antifungals and anti-sickness medicines that prolong QT",Clarithromycin
+QT_OTHER,"Antibiotics, antifungals and anti-sickness medicines that prolong QT",Erythromycin
+QT_OTHER,"Antibiotics, antifungals and anti-sickness medicines that prolong QT",Fluconazole
+QT_OTHER,"Antibiotics, antifungals and anti-sickness medicines that prolong QT",Gatifloxacin
+QT_OTHER,"Antibiotics, antifungals and anti-sickness medicines that prolong QT",Gemifloxacin
+QT_OTHER,"Antibiotics, antifungals and anti-sickness medicines that prolong QT",Granisetron
+QT_OTHER,"Antibiotics, antifungals and anti-sickness medicines that prolong QT",Levofloxacin
+QT_OTHER,"Antibiotics, antifungals and anti-sickness medicines that prolong QT",Moxifloxacin
+QT_OTHER,"Antibiotics, antifungals and anti-sickness medicines that prolong QT",Moxifloxacin IV
+QT_OTHER,"Antibiotics, antifungals and anti-sickness medicines that prolong QT",Ofloxacin
+QT_OTHER,"Antibiotics, antifungals and anti-sickness medicines that prolong QT",Ondansetron
+QT_OTHER,"Antibiotics, antifungals and anti-sickness medicines that prolong QT",Roxithromycin
+QT_OTHER,"Antibiotics, antifungals and anti-sickness medicines that prolong QT",Sparfloxacin
+QT_OTHER,"Antibiotics, antifungals and anti-sickness medicines that prolong QT",Voriconazole
+AMIODARONE,Amiodarone,Amiodarone Hydrochloride
+ANTIARRHYTHMIC,Antiarrhythmics,Amiodarone Hydrochloride
+ANTIARRHYTHMIC,Antiarrhythmics,Disopyramide
+ANTIARRHYTHMIC,Antiarrhythmics,Flecainide
+ANTIARRHYTHMIC,Antiarrhythmics,Propafenone Hydrochloride
+ANTIARRHYTHMIC,Antiarrhythmics,Sotalol Hydrochloride
+ADRENALINE,Adrenaline (including local anaesthetic with adrenaline),Adrenaline
+ADRENALINE,Adrenaline (including local anaesthetic with adrenaline),Adrenaline (Epinephrine)
+ADRENALINE,Adrenaline (including local anaesthetic with adrenaline),Epinephrine
+LOCAL_ANAESTHETIC,Local anaesthetic injections,Articaine Hydrochloride
+LOCAL_ANAESTHETIC,Local anaesthetic injections,Bupivacaine
+LOCAL_ANAESTHETIC,Local anaesthetic injections,Lidocaine
+LOCAL_ANAESTHETIC,Local anaesthetic injections,Lidocaine (Lignocaine) Hydrochloride
+LOCAL_ANAESTHETIC,Local anaesthetic injections,Lidocaine Hydrochloride
+LOCAL_ANAESTHETIC,Local anaesthetic injections,Ropivacaine
+SYMPATHOMIMETIC,"Decongestants (pseudoephedrine, phenylephrine, ephedrine)",Ephedrine Hydrochloride
+SYMPATHOMIMETIC,"Decongestants (pseudoephedrine, phenylephrine, ephedrine)",Phenylephrine
+SYMPATHOMIMETIC,"Decongestants (pseudoephedrine, phenylephrine, ephedrine)",Phenylephrine HCl
+SYMPATHOMIMETIC,"Decongestants (pseudoephedrine, phenylephrine, ephedrine)",Pseudoephedrine HCL
+SYMPATHOMIMETIC,"Decongestants (pseudoephedrine, phenylephrine, ephedrine)",Pseudoephedrine Hydrochloride
+SYMPATHOMIMETIC,"Decongestants (pseudoephedrine, phenylephrine, ephedrine)",Pseudoephedrine Sulphate
+HALOTHANE,Halothane,Halothane
+SULFONYLUREA,Sulfonylureas,Glibenclamide
+SULFONYLUREA,Sulfonylureas,Gliclazide
+SULFONYLUREA,Sulfonylureas,Glimepiride
+SULFONYLUREA,Sulfonylureas,Glipizide
+ANTIDIABETIC,Diabetes medicines,Acarbose
+ANTIDIABETIC,Diabetes medicines,Alogliptin
+ANTIDIABETIC,Diabetes medicines,Canagliflozin
+ANTIDIABETIC,Diabetes medicines,Dapagliflozin propanediol
+ANTIDIABETIC,Diabetes medicines,Dulaglutide
+ANTIDIABETIC,Diabetes medicines,Empagliflozin
+ANTIDIABETIC,Diabetes medicines,Ertugliflozin
+ANTIDIABETIC,Diabetes medicines,Glibenclamide
+ANTIDIABETIC,Diabetes medicines,Gliclazide
+ANTIDIABETIC,Diabetes medicines,Glimepiride
+ANTIDIABETIC,Diabetes medicines,Glipizide
+ANTIDIABETIC,Diabetes medicines,Insulin (Human) Isophane (pre mixed)
+ANTIDIABETIC,Diabetes medicines,Insulin (Human) N
+ANTIDIABETIC,Diabetes medicines,Insulin (Human) R
+ANTIDIABETIC,Diabetes medicines,Insulin (Human) Regular
+ANTIDIABETIC,Diabetes medicines,Insulin Aspart
+ANTIDIABETIC,Diabetes medicines,Insulin aspart 70/30 premixed
+ANTIDIABETIC,Diabetes medicines,Insulin Aspart Biphasic (Insulin Aspart
+ANTIDIABETIC,Diabetes medicines,Insulin Aspart protamine)
+ANTIDIABETIC,Diabetes medicines,Insulin Degludec
+ANTIDIABETIC,Diabetes medicines,Insulin degludec
+ANTIDIABETIC,Diabetes medicines,Insulin Detemir
+ANTIDIABETIC,Diabetes medicines,Insulin Glargine
+ANTIDIABETIC,Diabetes medicines,Insulin Glulisine
+ANTIDIABETIC,Diabetes medicines,Insulin Lispro
+ANTIDIABETIC,Diabetes medicines,Linagliptin
+ANTIDIABETIC,Diabetes medicines,Liraglutide
+ANTIDIABETIC,Diabetes medicines,Metformin
+ANTIDIABETIC,Diabetes medicines,Metformin Hydrochloride
+ANTIDIABETIC,Diabetes medicines,Miglitol
+ANTIDIABETIC,Diabetes medicines,Nateglinide
+ANTIDIABETIC,Diabetes medicines,Pioglitazone
+ANTIDIABETIC,Diabetes medicines,Repaglinide
+ANTIDIABETIC,Diabetes medicines,Saxagliptin
+ANTIDIABETIC,Diabetes medicines,Semaglutide for Diabetes
+ANTIDIABETIC,Diabetes medicines,Sitagliptin
+ANTIDIABETIC,Diabetes medicines,Teneligliptin
+ANTIDIABETIC,Diabetes medicines,Vildagliptin
+ANTIDIABETIC,Diabetes medicines,Voglibose
+ALLOPURINOL,Allopurinol,Allopurinol
+THIOPURINE,Azathioprine and mercaptopurine,Azathioprine
+THIOPURINE,Azathioprine and mercaptopurine,Mercaptopurine
+RETINOID,Oral retinoids,Acitretin
+RETINOID,Oral retinoids,Isotretinoin
+VITAMIN_A,Vitamin A,Vitamin A
+VITAMIN_A,Vitamin A,Vitamin A (Retinol)
+LEVOTHYROXINE,Levothyroxine,Levothyroxine Sodium
+PDE5,"Sildenafil, tadalafil and similar",Avanafil
+PDE5,"Sildenafil, tadalafil and similar",Sildenafil
+PDE5,"Sildenafil, tadalafil and similar",Tadalafil
+PDE5,"Sildenafil, tadalafil and similar",Vardenafil
+NITRATE,Nitrates,Glyceryl Trinitrate (nitroglycerine)
+NITRATE,Nitrates,Isosorbide Dinitrate
+NITRATE,Nitrates,Isosorbide Mononitrate
+NITRATE,Nitrates,Nicorandil
+RITONAVIR,Ritonavir-boosted antivirals,Lopinavir
+RITONAVIR,Ritonavir-boosted antivirals,Nelfinavir
+RITONAVIR,Ritonavir-boosted antivirals,Nirmatrelvir
+RITONAVIR,Ritonavir-boosted antivirals,Ritonavir
+TRANEXAMIC,Tranexamic acid,Tranexamic Acid
+HORMONAL_CONTRACEPTIVE,Combined hormonal contraceptives,Ethinyl Estradiol
+HORMONAL_CONTRACEPTIVE,Combined hormonal contraceptives,Ethinyl estradiol
+HORMONAL_CONTRACEPTIVE,Combined hormonal contraceptives,Ethinylestradiol
+VITAMIN_K,Vitamin K,Phytomenadione (Vitamin K1)
+VITAMIN_K,Vitamin K,Vitamin K2-7
+PENTOXIFYLLINE,Pentoxifylline,Pentoxifylline
+FLUOROURACIL,Fluorouracil and capecitabine,5-Fluorouracil (5-FU)
+FLUOROURACIL,Fluorouracil and capecitabine,Capecitabine
+BUSULFAN,Busulfan,Busulphan
+PHENOBARBITAL,Phenobarbital,Phenobarbitone (Phenobarbital)
+PHENOBARBITAL,Phenobarbital,Phenobarbitone Sodium inj
+PHENOBARBITAL,Phenobarbital,Primidone

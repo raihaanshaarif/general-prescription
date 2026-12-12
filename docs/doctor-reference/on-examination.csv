@@ -1,0 +1,77 @@
+name,category
+Deep carious lesion,Caries
+Shallow carious lesion,Caries
+Moderate carious lesion,Caries
+Pulp exposure,Caries
+Secondary caries under filling,Caries
+Root caries,Caries
+Cervical caries,Caries
+Rampant caries,Caries
+Tender on percussion (TOP),Pulp and periapical
+Non-tender on percussion,Pulp and periapical
+Tender on palpation,Pulp and periapical
+Sinus tract,Pulp and periapical
+Pus discharge,Pulp and periapical
+Discolored tooth (non-vital),Pulp and periapical
+Periapical swelling,Pulp and periapical
+Bleeding on probing,Periodontal
+Calculus present,Periodontal
+Plaque present,Periodontal
+Stains present,Periodontal
+Periodontal pocket,Periodontal
+Gingival recession,Periodontal
+Gingival swelling,Periodontal
+Gingival enlargement,Periodontal
+Furcation involvement,Periodontal
+Mobility Grade I,Periodontal
+Mobility Grade II,Periodontal
+Mobility Grade III,Periodontal
+Fractured tooth,Tooth structure
+Cracked tooth,Tooth structure
+Attrition,Tooth structure
+Abrasion,Tooth structure
+Erosion,Tooth structure
+Enamel hypoplasia,Tooth structure
+Fluorosis,Tooth structure
+Missing tooth,"Missing, retained and erupting teeth"
+Root stump,"Missing, retained and erupting teeth"
+Retained deciduous tooth,"Missing, retained and erupting teeth"
+Impacted tooth,"Missing, retained and erupting teeth"
+Partially erupted tooth,"Missing, retained and erupting teeth"
+Inflamed operculum,"Missing, retained and erupting teeth"
+Supernumerary tooth,"Missing, retained and erupting teeth"
+Existing filling,Existing restorations and prosthesis
+Defective / leaking filling,Existing restorations and prosthesis
+Existing crown / bridge,Existing restorations and prosthesis
+Defective crown / bridge,Existing restorations and prosthesis
+Existing RCT,Existing restorations and prosthesis
+Existing denture,Existing restorations and prosthesis
+Ill-fitting denture,Existing restorations and prosthesis
+Implant present,Existing restorations and prosthesis
+Crowding,Occlusion and alignment
+Spacing,Occlusion and alignment
+Proclined anterior teeth,Occlusion and alignment
+Deep bite,Occlusion and alignment
+Open bite,Occlusion and alignment
+Crossbite,Occlusion and alignment
+Midline shift,Occlusion and alignment
+Malocclusion,Occlusion and alignment
+Ulcer,Soft tissue
+Aphthous ulcer,Soft tissue
+White patch,Soft tissue
+Red patch,Soft tissue
+Growth / swelling in oral cavity,Soft tissue
+Frictional keratosis,Soft tissue
+Coated tongue,Soft tissue
+Fissured tongue,Soft tissue
+Tongue-tie,Soft tissue
+High frenal attachment,Soft tissue
+Dry mouth (xerostomia),Soft tissue
+Halitosis,Soft tissue
+Extraoral swelling,Extraoral
+Facial asymmetry,Extraoral
+Lymphadenopathy,Extraoral
+Restricted mouth opening,Extraoral
+TMJ tenderness,Extraoral
+TMJ clicking,Extraoral
+Deviation on mouth opening,Extraoral

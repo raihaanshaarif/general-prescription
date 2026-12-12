@@ -1,0 +1,53 @@
+name,category
+Previous filling,Previous treatment
+Previous root canal treatment,Previous treatment
+Previous extraction,Previous treatment
+Previous scaling,Previous treatment
+Previous crown / bridge,Previous treatment
+Previous denture,Previous treatment
+Previous implant,Previous treatment
+Previous orthodontic treatment (braces),Previous treatment
+Previous gum surgery,Previous treatment
+Previous wisdom tooth surgery,Previous treatment
+Previous dental X-ray,Previous treatment
+Bleeding after previous extraction,Problems with past treatment
+Dry socket after extraction,Problems with past treatment
+Swelling after previous treatment,Problems with past treatment
+Local anaesthetic did not work well,Problems with past treatment
+Reaction to local anaesthetic,Problems with past treatment
+Fainted during dental treatment,Problems with past treatment
+Failed root canal treatment,Problems with past treatment
+Filling fell out,Problems with past treatment
+Crown / bridge came off,Problems with past treatment
+Denture never fitted well,Problems with past treatment
+Brushes once a day,Habits
+Brushes twice a day,Habits
+Brushes with charcoal / tooth powder,Habits
+Uses hard toothbrush,Habits
+Brushes too hard,Habits
+Does not floss,Habits
+Uses mouthwash,Habits
+Uses toothpick,Habits
+Teeth grinding / clenching (bruxism),Habits
+Nail / pen biting,Habits
+Thumb sucking,Habits
+Mouth breathing,Habits
+Tongue thrusting,Habits
+Frequent sweets / sugary drinks,Habits
+Frequent tea / coffee,Habits
+Smokes,Tobacco and betel
+Chews tobacco / gul / zarda,Tobacco and betel
+Chews betel nut / paan,Tobacco and betel
+Previous toothache,Past symptoms
+Recurrent gum bleeding,Past symptoms
+Recurrent mouth ulcers,Past symptoms
+Previous dental abscess / swelling,Past symptoms
+Previous facial injury / trauma,Past symptoms
+Jaw joint (TMJ) problem,Past symptoms
+Long-standing sensitivity,Past symptoms
+First dental visit,Visits
+Regular dental check-ups,Visits
+Irregular dental visits,Visits
+Last visit more than 2 years ago,Visits
+Visits only when in pain,Visits
+Dental anxiety / fear,Visits

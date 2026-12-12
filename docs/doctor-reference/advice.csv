@@ -1,0 +1,51 @@
+name,category,language
+Brush twice daily with fluoride toothpaste,oral_hygiene,English
+Use a soft-bristled toothbrush,oral_hygiene,English
+Floss once daily,oral_hygiene,English
+Rinse with lukewarm salt water 3-4 times daily,oral_hygiene,English
+Use the prescribed mouthwash twice daily after brushing,oral_hygiene,English
+Clean your tongue daily,oral_hygiene,English
+Eat soft and cold food for 24 hours,dietary,English
+Avoid hot food and drinks for 24 hours,dietary,English
+Avoid sugary snacks and drinks between meals,dietary,English
+Avoid very hard or sticky food,dietary,English
+Do not chew on the treated side for 24 hours,dietary,English
+Do not smoke,lifestyle,English
+Avoid betel leaf and betel nut and tobacco (jorda),lifestyle,English
+Do not drink through a straw for 24 hours,lifestyle,English
+Avoid heavy exercise for 24 hours,lifestyle,English
+Bite on the gauze for 30-45 minutes,post_operative,English
+Do not rinse or spit for 24 hours,post_operative,English
+Apply an ice pack on the cheek for the first 24 hours,post_operative,English
+Start warm salt water rinses from the next day,post_operative,English
+Do not touch the wound with your tongue or fingers,post_operative,English
+Some bleeding and swelling for 1-2 days is normal,post_operative,English
+Come back after 7 days,follow_up,English
+Come back at once if pain or swelling increases,follow_up,English
+Come for a check-up every 6 months,follow_up,English
+Bring this prescription and your X-rays on your next visit,follow_up,English
+দিনে দুইবার ফ্লোরাইডযুক্ত টুথপেস্ট দিয়ে দাঁত ব্রাশ করবেন,oral_hygiene,Bangla
+নরম ব্রাশ ব্যবহার করবেন,oral_hygiene,Bangla
+দিনে একবার ফ্লস করবেন,oral_hygiene,Bangla
+দিনে ৩-৪ বার হালকা গরম লবণ পানি দিয়ে কুলি করবেন,oral_hygiene,Bangla
+ব্রাশ করার পর দিনে দুইবার মাউথওয়াশ ব্যবহার করবেন,oral_hygiene,Bangla
+প্রতিদিন জিহ্বা পরিষ্কার করবেন,oral_hygiene,Bangla
+২৪ ঘণ্টা নরম ও ঠান্ডা খাবার খাবেন,dietary,Bangla
+২৪ ঘণ্টা গরম খাবার ও গরম পানীয় খাবেন না,dietary,Bangla
+দুই বেলার খাবারের মাঝে মিষ্টি খাবার ও পানীয় খাবেন না,dietary,Bangla
+খুব শক্ত বা আঠালো খাবার খাবেন না,dietary,Bangla
+২৪ ঘণ্টা চিকিৎসা করা পাশে চিবাবেন না,dietary,Bangla
+ধূমপান করবেন না,lifestyle,Bangla
+পান সুপারি ও জর্দা খাবেন না,lifestyle,Bangla
+২৪ ঘণ্টা স্ট্র দিয়ে কিছু পান করবেন না,lifestyle,Bangla
+২৪ ঘণ্টা ভারী ব্যায়াম করবেন না,lifestyle,Bangla
+৩০-৪৫ মিনিট গজ কামড়ে রাখবেন,post_operative,Bangla
+২৪ ঘণ্টা কুলি করবেন না ও থুতু ফেলবেন না,post_operative,Bangla
+প্রথম ২৪ ঘণ্টা গালের বাইরে বরফের সেঁক দিবেন,post_operative,Bangla
+পরের দিন থেকে হালকা গরম লবণ পানি দিয়ে কুলি করবেন,post_operative,Bangla
+জিহ্বা বা আঙুল দিয়ে ক্ষতস্থান ছোঁবেন না,post_operative,Bangla
+১-২ দিন সামান্য রক্ত পড়া ও ফোলা স্বাভাবিক,post_operative,Bangla
+৭ দিন পর আসবেন,follow_up,Bangla
+ব্যথা বা ফোলা বাড়লে সাথে সাথে আসবেন,follow_up,Bangla
+প্রতি ৬ মাস পর পর চেকআপে আসবেন,follow_up,Bangla
+পরের বার এই প্রেসক্রিপশন ও এক্স-রে সাথে আনবেন,follow_up,Bangla
