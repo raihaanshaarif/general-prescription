@@ -1,0 +1,217 @@
+name,category
+Fever,Fever and general
+High fever,Fever and general
+Low-grade fever,Fever and general
+Fever with chills and rigor,Fever and general
+Fever on and off,Fever and general
+Fever for more than 7 days,Fever and general
+Fever with body ache,Fever and general
+Fever with rash,Fever and general
+Fever with headache,Fever and general
+Weakness,Fever and general
+Fatigue,Fever and general
+Body ache,Fever and general
+Loss of appetite,Fever and general
+Weight loss,Fever and general
+Weight gain,Fever and general
+Night sweats,Fever and general
+Excessive sweating,Fever and general
+Dizziness,Fever and general
+Fainting,Fever and general
+Feeling cold,Fever and general
+Excessive thirst,Fever and general
+Swelling of the body,Fever and general
+Cough,Respiratory
+Dry cough,Respiratory
+Cough with sputum,Respiratory
+Cough for more than 2 weeks,Respiratory
+Blood in sputum,Respiratory
+Shortness of breath,Respiratory
+Breathlessness on exertion,Respiratory
+Breathlessness at night,Respiratory
+Wheezing,Respiratory
+Chest tightness,Respiratory
+Sore throat,Respiratory
+Hoarseness of voice,Respiratory
+Runny nose,Respiratory
+Blocked nose,Respiratory
+Sneezing,Respiratory
+Nose bleeding,Respiratory
+Snoring,Respiratory
+Chest pain,Heart and circulation
+Chest pain on exertion,Heart and circulation
+Central chest burning,Heart and circulation
+Palpitation,Heart and circulation
+Leg swelling,Heart and circulation
+Swelling of feet,Heart and circulation
+Pain in calf on walking,Heart and circulation
+High blood pressure reading,Heart and circulation
+Low blood pressure reading,Heart and circulation
+Abdominal pain,Stomach and digestion
+Upper abdominal pain,Stomach and digestion
+Upper abdominal burning,Stomach and digestion
+Lower abdominal pain,Stomach and digestion
+Right upper abdominal pain,Stomach and digestion
+Pain around the navel,Stomach and digestion
+Heartburn,Stomach and digestion
+Sour belching,Stomach and digestion
+Indigestion,Stomach and digestion
+Gas and bloating,Stomach and digestion
+Nausea,Stomach and digestion
+Vomiting,Stomach and digestion
+Vomiting of blood,Stomach and digestion
+Loose motion,Stomach and digestion
+Watery diarrhoea,Stomach and digestion
+Rice-water stool,Stomach and digestion
+Bloody diarrhoea,Stomach and digestion
+Mucus in stool,Stomach and digestion
+Constipation,Stomach and digestion
+Black stool,Stomach and digestion
+Blood with stool,Stomach and digestion
+Pain during defecation,Stomach and digestion
+Itching around the anus,Stomach and digestion
+Worms in stool,Stomach and digestion
+Difficulty swallowing,Stomach and digestion
+Yellow eyes,Stomach and digestion
+Yellow urine,Stomach and digestion
+Abdominal swelling,Stomach and digestion
+Hiccups,Stomach and digestion
+Burning urination,Urinary and kidney
+Frequent urination,Urinary and kidney
+Urgency to pass urine,Urinary and kidney
+Passing urine at night,Urinary and kidney
+Blood in urine,Urinary and kidney
+Reduced urine output,Urinary and kidney
+Difficulty passing urine,Urinary and kidney
+Poor urine stream,Urinary and kidney
+Dribbling of urine,Urinary and kidney
+Loin pain,Urinary and kidney
+Flank pain radiating to groin,Urinary and kidney
+Puffy face in the morning,Urinary and kidney
+Frothy urine,Urinary and kidney
+Headache,Brain and nerves
+One-sided headache,Brain and nerves
+Headache with vomiting,Brain and nerves
+Vertigo,Brain and nerves
+Numbness,Brain and nerves
+Tingling of hands and feet,Brain and nerves
+Burning feet,Brain and nerves
+Weakness of one side of the body,Brain and nerves
+Facial deviation,Brain and nerves
+Slurred speech,Brain and nerves
+Convulsion,Brain and nerves
+Tremor,Brain and nerves
+Memory problem,Brain and nerves
+Confusion,Brain and nerves
+Loss of consciousness,Brain and nerves
+Sleeplessness,Brain and nerves
+Excessive sleepiness,Brain and nerves
+Joint pain,"Bones, joints and muscles"
+Multiple joint pain,"Bones, joints and muscles"
+Knee pain,"Bones, joints and muscles"
+Low back pain,"Bones, joints and muscles"
+Back pain radiating to leg,"Bones, joints and muscles"
+Neck pain,"Bones, joints and muscles"
+Neck pain radiating to arm,"Bones, joints and muscles"
+Shoulder pain,"Bones, joints and muscles"
+Heel pain,"Bones, joints and muscles"
+Joint swelling,"Bones, joints and muscles"
+Morning stiffness,"Bones, joints and muscles"
+Muscle pain,"Bones, joints and muscles"
+Muscle cramps,"Bones, joints and muscles"
+Pain in the big toe,"Bones, joints and muscles"
+Fall or injury,"Bones, joints and muscles"
+Sprain,"Bones, joints and muscles"
+Itching,Skin and hair
+Itching worse at night,Skin and hair
+Skin rash,Skin and hair
+Red raised itchy patches,Skin and hair
+Ring-like patches,Skin and hair
+White patches,Skin and hair
+Dark patches on face,Skin and hair
+Pimples,Skin and hair
+Boils,Skin and hair
+Skin ulcer,Skin and hair
+Wound not healing,Skin and hair
+Burn,Skin and hair
+Dog bite,Skin and hair
+Cat bite,Skin and hair
+Snake bite,Skin and hair
+Insect bite,Skin and hair
+Hair fall,Skin and hair
+Dandruff,Skin and hair
+Nail infection,Skin and hair
+Sweating of palms,Skin and hair
+Thickened skin of palms and soles,Skin and hair
+Ear pain,"Ear, nose, throat and mouth"
+Ear discharge,"Ear, nose, throat and mouth"
+Ear blockage,"Ear, nose, throat and mouth"
+Hearing loss,"Ear, nose, throat and mouth"
+Ringing in the ear,"Ear, nose, throat and mouth"
+Pain in the face and forehead,"Ear, nose, throat and mouth"
+Mouth ulcer,"Ear, nose, throat and mouth"
+Bad breath,"Ear, nose, throat and mouth"
+Toothache,"Ear, nose, throat and mouth"
+Swelling in the neck,"Ear, nose, throat and mouth"
+Red eye,Eye
+Itchy eyes,Eye
+Watery eyes,Eye
+Eye discharge,Eye
+Eye pain,Eye
+Blurred vision,Eye
+Reduced vision at night,Eye
+Something in the eye,Eye
+Irregular periods,Women's health
+Painful periods,Women's health
+Heavy periods,Women's health
+Missed period,Women's health
+Bleeding between periods,Women's health
+White discharge,Women's health
+Foul-smelling discharge,Women's health
+Lower abdominal pain in women,Women's health
+Breast lump,Women's health
+Breast pain,Women's health
+Hot flushes,Women's health
+Infertility,Women's health
+Nausea and vomiting in pregnancy,Women's health
+Bleeding in pregnancy,Women's health
+Reduced baby movement,Women's health
+Swelling of legs in pregnancy,Women's health
+Scrotal swelling,Men's health
+Testicular pain,Men's health
+Erectile difficulty,Men's health
+Discharge from penis,Men's health
+Genital ulcer,Men's health
+Child not eating,Children
+Child not gaining weight,Children
+Child crying excessively,Children
+Fever with convulsion in child,Children
+Fast breathing in child,Children
+Diarrhoea in child,Children
+Bed wetting,Children
+Delayed walking or talking,Children
+Neonatal jaundice,Children
+Lump in the body,Glands and swelling
+Swelling of glands,Glands and swelling
+Neck swelling (goitre),Glands and swelling
+Swelling in the groin,Glands and swelling
+Swelling in the armpit,Glands and swelling
+Anxiety,Mind and mood
+Low mood,Mind and mood
+Stress,Mind and mood
+Panic attacks,Mind and mood
+Loss of interest,Mind and mood
+Irritability,Mind and mood
+Suicidal thoughts,Mind and mood
+Substance use problem,Mind and mood
+Routine check-up,Follow-up and check-up
+Follow-up visit,Follow-up and check-up
+To show reports,Follow-up and check-up
+Blood pressure check,Follow-up and check-up
+Blood sugar check,Follow-up and check-up
+Medical fitness certificate,Follow-up and check-up
+Pre-employment check-up,Follow-up and check-up
+Medicine refill,Follow-up and check-up
+Vaccination advice,Follow-up and check-up
+Hajj and Umrah check-up,Follow-up and check-up
+Pre-operative fitness,Follow-up and check-up

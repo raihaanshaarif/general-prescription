@@ -1,0 +1,197 @@
+name,category,language
+Take adequate rest,general,English
+Drink plenty of water (2-3 litres daily),general,English
+Drink boiled or safe water,general,English
+Use arsenic-free tube-well water,general,English
+Take medicines regularly as advised,general,English
+Do not stop medicines without asking the doctor,general,English
+Complete the full course of antibiotics,general,English
+Do not take medicines from the pharmacy without a prescription,general,English
+Sponge the body with lukewarm water if fever rises,general,English
+Take paracetamol for fever; avoid other painkillers,general,English
+Wash hands with soap before eating and after using the toilet,general,English
+Sleep under a mosquito net,general,English
+Remove stagnant water around the house,general,English
+Cover nose and mouth when coughing or sneezing,general,English
+Wear a mask in crowded places,general,English
+Keep the wound clean and dry,general,English
+Use warm saline gargle 3-4 times daily,general,English
+Take steam inhalation twice daily,general,English
+Apply a warm compress on the painful area,general,English
+Apply an ice pack for 15 minutes 3 times daily,general,English
+Keep the skin dry and wear loose cotton clothes,general,English
+Wash all clothes and bedding of the family in hot water,general,English
+Treat all family members at the same time,general,English
+"Do not share towels, combs or clothes",general,English
+Take the inhaler as shown; rinse the mouth after use,general,English
+Carry the inhaler with you at all times,general,English
+Check feet daily for wounds; never walk barefoot,general,English
+Keep sugar or glucose with you in case of low sugar,general,English
+Use a pillow under the knees and a firm mattress,general,English
+Avoid lifting heavy weights,general,English
+Avoid sitting cross-legged or squatting on the floor,general,English
+Use a high commode instead of a low toilet,general,English
+Clean the ear only from outside; do not insert anything,general,English
+Keep water out of the ear,general,English
+Do not rub the eyes,general,English
+Come back at once if the condition gets worse,danger_signs,English
+"Go to hospital at once if there is bleeding, severe abdominal pain or vomiting (dengue)",danger_signs,English
+Go to hospital at once if there is chest pain or breathlessness,danger_signs,English
+Go to hospital at once if there is weakness of one side or slurred speech,danger_signs,English
+Come back at once if the child cannot drink or feed,danger_signs,English
+Come back at once if there is blood in stool or the child becomes drowsy,danger_signs,English
+Go to hospital at once if there is bleeding or severe headache in pregnancy,danger_signs,English
+After a snake bite keep the limb still and go to hospital; do not tie or cut,danger_signs,English
+After an animal bite wash with soap and water for 15 minutes and take the rabies vaccine,danger_signs,English
+Avoid oily and spicy food,dietary,English
+Reduce salt; do not take extra salt with rice,dietary,English
+"Avoid sugar, sweets and soft drinks",dietary,English
+Eat less rice; eat more vegetables,dietary,English
+"Eat more vegetables, fruits and lentils",dietary,English
+Eat small meals at regular times,dietary,English
+Do not stay hungry for long,dietary,English
+Do not lie down within 2 hours of eating,dietary,English
+"Avoid tea, coffee and cola at night",dietary,English
+"Avoid red meat, organ meat and shrimp",dietary,English
+Avoid fast food and bakery items,dietary,English
+Avoid street food and cut fruits from outside,dietary,English
+Take oral saline after each loose stool,dietary,English
+Continue normal food and breastfeeding during diarrhoea,dietary,English
+Take zinc for 10 days for the child's diarrhoea,dietary,English
+"Drink plenty of fluids: water, soup, coconut water, fruit juice",dietary,English
+"Eat iron-rich food: green leafy vegetables, liver, eggs, lentils",dietary,English
+"Eat high-fibre food: vegetables, fruits, whole grains",dietary,English
+Drink milk or eat yoghurt daily for calcium,dietary,English
+Limit water and salt as advised (kidney or heart),dietary,English
+"Eat a protein-rich diet: egg, fish, lentils, milk",dietary,English
+Avoid foods that cause your allergy,dietary,English
+Give only breast milk to the baby for the first 6 months,dietary,English
+Walk briskly 30 minutes daily,lifestyle,English
+Do not smoke,lifestyle,English
+"Stop jarda, gul, betel leaf and betel nut",lifestyle,English
+Avoid alcohol,lifestyle,English
+Sleep 7-8 hours at night,lifestyle,English
+Keep body weight under control,lifestyle,English
+Avoid stress; practise relaxation,lifestyle,English
+Check blood pressure regularly,lifestyle,English
+Check blood sugar regularly and keep a record,lifestyle,English
+"Avoid dust, smoke and cold air",lifestyle,English
+Avoid direct sunlight,lifestyle,English
+Limit mobile phone and screen time before bed,lifestyle,English
+Do the exercises shown regularly,lifestyle,English
+Talk to the doctor before fasting in Ramadan,lifestyle,English
+During Ramadan take the medicines at sehri and iftar as advised,lifestyle,English
+Break the fast if sugar falls below 3.9 mmol/L,lifestyle,English
+Take all childhood vaccines on time (EPI),lifestyle,English
+Take the hepatitis B vaccine,lifestyle,English
+Follow up after 3 days,follow_up,English
+Follow up after 7 days,follow_up,English
+Follow up after 14 days,follow_up,English
+Follow up after 1 month,follow_up,English
+Follow up after 3 months,follow_up,English
+Follow up with the test reports,follow_up,English
+Bring all previous prescriptions and reports,follow_up,English
+Do the tests in a fasting state (8-10 hours),follow_up,English
+Check CBC daily during dengue fever,follow_up,English
+Check HbA1c every 3 months,follow_up,English
+"Check eyes, kidneys and feet once a year (diabetes)",follow_up,English
+Attend antenatal check-ups regularly,follow_up,English
+Consult a specialist as referred,follow_up,English
+পর্যাপ্ত বিশ্রাম নিন,general,Bangla
+প্রতিদিন ২-৩ লিটার পানি পান করুন,general,Bangla
+ফুটানো বা নিরাপদ পানি পান করুন,general,Bangla
+আর্সেনিকমুক্ত টিউবওয়েলের পানি ব্যবহার করুন,general,Bangla
+পরামর্শ অনুযায়ী নিয়মিত ওষুধ খাবেন,general,Bangla
+ডাক্তারের পরামর্শ ছাড়া ওষুধ বন্ধ করবেন না,general,Bangla
+অ্যান্টিবায়োটিকের পুরো কোর্স শেষ করবেন,general,Bangla
+প্রেসক্রিপশন ছাড়া ফার্মেসি থেকে ওষুধ খাবেন না,general,Bangla
+জ্বর বাড়লে কুসুম গরম পানি দিয়ে শরীর মুছে দিন,general,Bangla
+"জ্বরের জন্য শুধু প্যারাসিটামল খাবেন, অন্য ব্যথার ওষুধ খাবেন না",general,Bangla
+খাওয়ার আগে ও টয়লেটের পরে সাবান দিয়ে হাত ধুবেন,general,Bangla
+মশারি টানিয়ে ঘুমাবেন,general,Bangla
+বাড়ির আশেপাশে জমে থাকা পানি পরিষ্কার করুন,general,Bangla
+হাঁচি-কাশির সময় নাক-মুখ ঢেকে রাখুন,general,Bangla
+ভিড়ের মধ্যে মাস্ক পরবেন,general,Bangla
+ক্ষতস্থান পরিষ্কার ও শুকনো রাখুন,general,Bangla
+দিনে ৩-৪ বার কুসুম গরম লবণ পানি দিয়ে গড়গড়া করুন,general,Bangla
+দিনে ২ বার গরম পানির ভাপ নিন,general,Bangla
+ব্যথার জায়গায় গরম সেঁক দিন,general,Bangla
+দিনে ৩ বার ১৫ মিনিট বরফ সেঁক দিন,general,Bangla
+ত্বক শুকনো রাখুন ও ঢিলেঢালা সুতি কাপড় পরুন,general,Bangla
+পরিবারের সবার কাপড় ও বিছানাপত্র গরম পানিতে ধুয়ে দিন,general,Bangla
+পরিবারের সবার একসাথে চিকিৎসা করাবেন,general,Bangla
+"তোয়ালে, চিরুনি বা কাপড় অন্যের সাথে ভাগ করবেন না",general,Bangla
+"দেখানো নিয়মে ইনহেলার নিন, ব্যবহারের পর মুখ কুলি করুন",general,Bangla
+সবসময় ইনহেলার সাথে রাখবেন,general,Bangla
+"প্রতিদিন পা পরীক্ষা করুন, খালি পায়ে হাঁটবেন না",general,Bangla
+সুগার কমে গেলে খাওয়ার জন্য চিনি বা গ্লুকোজ সাথে রাখুন,general,Bangla
+শক্ত বিছানায় শোবেন ও হাঁটুর নিচে বালিশ দিবেন,general,Bangla
+ভারী জিনিস তুলবেন না,general,Bangla
+মেঝেতে আসন করে বা উবু হয়ে বসবেন না,general,Bangla
+নিচু টয়লেটের বদলে উঁচু কমোড ব্যবহার করুন,general,Bangla
+"কানের ভিতরে কিছু ঢুকাবেন না, শুধু বাইরে পরিষ্কার করুন",general,Bangla
+কানে পানি ঢুকতে দিবেন না,general,Bangla
+চোখ ঘষবেন না,general,Bangla
+অবস্থার অবনতি হলে দ্রুত যোগাযোগ করুন,danger_signs,Bangla
+"রক্তপাত, তীব্র পেট ব্যথা বা বমি হলে দ্রুত হাসপাতালে যান (ডেঙ্গু)",danger_signs,Bangla
+বুকে ব্যথা বা শ্বাসকষ্ট হলে দ্রুত হাসপাতালে যান,danger_signs,Bangla
+শরীরের এক পাশ দুর্বল বা কথা জড়িয়ে গেলে দ্রুত হাসপাতালে যান,danger_signs,Bangla
+শিশু পান করতে বা খেতে না পারলে দ্রুত আসবেন,danger_signs,Bangla
+পায়খানায় রক্ত গেলে বা শিশু নিস্তেজ হয়ে পড়লে দ্রুত আসবেন,danger_signs,Bangla
+গর্ভাবস্থায় রক্তপাত বা তীব্র মাথাব্যথা হলে দ্রুত হাসপাতালে যান,danger_signs,Bangla
+"সাপে কাটলে অঙ্গ নাড়াবেন না, বাঁধন বা কাটাকাটি না করে দ্রুত হাসপাতালে যান",danger_signs,Bangla
+কুকুর-বিড়াল কামড়ালে ১৫ মিনিট সাবান-পানি দিয়ে ধুয়ে জলাতঙ্কের টিকা নিন,danger_signs,Bangla
+তৈলাক্ত ও ঝাল খাবার এড়িয়ে চলুন,dietary,Bangla
+"লবণ কম খান, পাতে আলাদা লবণ খাবেন না",dietary,Bangla
+"চিনি, মিষ্টি ও কোমল পানীয় এড়িয়ে চলুন",dietary,Bangla
+"ভাত কম খান, শাকসবজি বেশি খান",dietary,Bangla
+"বেশি করে শাকসবজি, ফল ও ডাল খান",dietary,Bangla
+অল্প অল্প করে নির্দিষ্ট সময়ে খাবার খান,dietary,Bangla
+বেশিক্ষণ খালি পেটে থাকবেন না,dietary,Bangla
+খাওয়ার ২ ঘণ্টার মধ্যে শোবেন না,dietary,Bangla
+"রাতে চা, কফি ও কোলা এড়িয়ে চলুন",dietary,Bangla
+"গরু-খাসির মাংস, কলিজা ও চিংড়ি এড়িয়ে চলুন",dietary,Bangla
+ফাস্টফুড ও বেকারির খাবার এড়িয়ে চলুন,dietary,Bangla
+বাইরের খোলা খাবার ও কাটা ফল খাবেন না,dietary,Bangla
+প্রতিবার পাতলা পায়খানার পর খাবার স্যালাইন খান,dietary,Bangla
+ডায়রিয়ার সময় স্বাভাবিক খাবার ও বুকের দুধ চালিয়ে যান,dietary,Bangla
+শিশুর ডায়রিয়ায় ১০ দিন জিংক খাওয়াবেন,dietary,Bangla
+"প্রচুর তরল খাবার খান: পানি, স্যুপ, ডাবের পানি, ফলের রস",dietary,Bangla
+"আয়রনযুক্ত খাবার খান: শাক, কলিজা, ডিম, ডাল",dietary,Bangla
+"আঁশযুক্ত খাবার খান: শাকসবজি, ফল, লাল আটা",dietary,Bangla
+ক্যালসিয়ামের জন্য প্রতিদিন দুধ বা দই খান,dietary,Bangla
+পরামর্শ অনুযায়ী পানি ও লবণ সীমিত রাখুন (কিডনি বা হার্ট),dietary,Bangla
+"আমিষযুক্ত খাবার খান: ডিম, মাছ, ডাল, দুধ",dietary,Bangla
+যে খাবারে এলার্জি হয় তা এড়িয়ে চলুন,dietary,Bangla
+প্রথম ৬ মাস শিশুকে শুধু বুকের দুধ খাওয়াবেন,dietary,Bangla
+প্রতিদিন ৩০ মিনিট দ্রুত হাঁটুন,lifestyle,Bangla
+ধূমপান করবেন না,lifestyle,Bangla
+"জর্দা, গুল, পান-সুপারি খাওয়া বন্ধ করুন",lifestyle,Bangla
+মদ্যপান করবেন না,lifestyle,Bangla
+রাতে ৭-৮ ঘণ্টা ঘুমান,lifestyle,Bangla
+ওজন নিয়ন্ত্রণে রাখুন,lifestyle,Bangla
+"দুশ্চিন্তা এড়িয়ে চলুন, মানসিক প্রশান্তির চর্চা করুন",lifestyle,Bangla
+নিয়মিত রক্তচাপ মাপুন,lifestyle,Bangla
+নিয়মিত রক্তের সুগার মাপুন ও লিখে রাখুন,lifestyle,Bangla
+"ধুলাবালি, ধোঁয়া ও ঠান্ডা বাতাস এড়িয়ে চলুন",lifestyle,Bangla
+সরাসরি রোদ এড়িয়ে চলুন,lifestyle,Bangla
+ঘুমানোর আগে মোবাইল ও স্ক্রিন কম ব্যবহার করুন,lifestyle,Bangla
+দেখানো ব্যায়ামগুলো নিয়মিত করুন,lifestyle,Bangla
+রমজানে রোজা রাখার আগে ডাক্তারের সাথে পরামর্শ করুন,lifestyle,Bangla
+রমজানে পরামর্শ অনুযায়ী সেহরি ও ইফতারে ওষুধ খাবেন,lifestyle,Bangla
+সুগার ৩.৯ মিলিমোলের নিচে নামলে রোজা ভেঙে ফেলবেন,lifestyle,Bangla
+শিশুর সব টিকা সময়মতো দিন (ইপিআই),lifestyle,Bangla
+হেপাটাইটিস বি এর টিকা নিন,lifestyle,Bangla
+৩ দিন পর আবার দেখা করুন,follow_up,Bangla
+৭ দিন পর আবার দেখা করুন,follow_up,Bangla
+১৪ দিন পর আবার দেখা করুন,follow_up,Bangla
+১ মাস পর আবার দেখা করুন,follow_up,Bangla
+৩ মাস পর আবার দেখা করুন,follow_up,Bangla
+রিপোর্টসহ আবার দেখা করুন,follow_up,Bangla
+আগের সব প্রেসক্রিপশন ও রিপোর্ট সাথে আনবেন,follow_up,Bangla
+খালি পেটে (৮-১০ ঘণ্টা) পরীক্ষাগুলো করাবেন,follow_up,Bangla
+ডেঙ্গু জ্বরে প্রতিদিন সিবিসি পরীক্ষা করাবেন,follow_up,Bangla
+প্রতি ৩ মাস পর পর HbA1c পরীক্ষা করাবেন,follow_up,Bangla
+"বছরে একবার চোখ, কিডনি ও পা পরীক্ষা করাবেন (ডায়াবেটিস)",follow_up,Bangla
+নিয়মিত গর্ভকালীন চেকআপ করাবেন,follow_up,Bangla
+রেফার অনুযায়ী বিশেষজ্ঞ ডাক্তার দেখাবেন,follow_up,Bangla

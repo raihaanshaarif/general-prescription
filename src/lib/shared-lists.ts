@@ -40,6 +40,12 @@ export const SCOPE_LABELS: Record<ItemScope, string> = {
   doctor: "A doctor's",
 };
 
+/** Shared lists the super admin may empty at once (to clear demo data before importing). */
+export const CLEARABLE_LISTS = [
+  "chief-complaints", "on-examination", "medical-history", "systemic-alerts", "diagnosis", "investigations",
+  "suggestions", "medicine-dosages", "medicine-meals", "medicine-durations",
+];
+
 /** Whether this kind of user may add to this list. */
 export function canAddTo(entity: string, userType: string | undefined): boolean {
   const kind = LIST_KINDS[entity];

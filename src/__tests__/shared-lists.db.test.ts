@@ -22,7 +22,7 @@ run("shared lists (database)", () => {
   async function as(who: string, method: "GET" | "POST" | "PATCH" | "DELETE", entity: string, body?: unknown, id?: number) {
     const p = people[who];
     signedIn = p.user;
-    const url = `http://localhost/api/settings/${entity}${id ? `?id=${id}` : ""}`;
+    const url = `http://localhost/api/settings/${entity}${id === -1 ? "?all=1" : id ? `?id=${id}` : ""}`;
     const req = new NextRequest(url, { method, body: body ? JSON.stringify(body) : undefined, headers: { "Content-Type": "application/json" } });
     const params = { params: Promise.resolve({ entity }) };
     const call = () => api[method](req, params);
@@ -110,6 +110,12 @@ run("shared lists (database)", () => {
     expect((await as("doc2A", "DELETE", "suggestions", undefined, mine.body.id)).status).toBe(404);
     expect((await as("staffA", "POST", "suggestions", { name: `Staff ${stamp}`, type: "dietary" })).status).toBe(403);
     expect((await as("doc1A", "DELETE", "suggestions", undefined, mine.body.id)).status).toBe(200);
+  });
+
+  it("only the super admin can empty a shared list, and only the lists made for it", async () => {
+    expect((await as("adminA", "DELETE", "chief-complaints", undefined, -1)).status).toBe(403);
+    expect((await as("doc1A", "DELETE", "suggestions", undefined, -1)).status).toBe(403);
+    expect((await as("superadmin", "DELETE", "inventory-categories", undefined, -1)).status).toBe(400);
   });
 
   it("each clinic sets its own investigation prices", async () => {

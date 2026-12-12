@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma, rawPrisma, currentLicenseId } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { validateBody, settingsItemSchema } from "@/lib/validations";
-import { LIST_KINDS, canAddTo, canSetInvestigationPrices, type ItemScope } from "@/lib/shared-lists";
+import { LIST_KINDS, CLEARABLE_LISTS, canAddTo, canSetInvestigationPrices, type ItemScope } from "@/lib/shared-lists";
 import { LANGUAGE_LISTS, DEFAULT_RX_LANGUAGE, isRxLanguage, languageOf, type RxLanguage } from "@/lib/rx-language";
 
 /**
@@ -227,6 +227,15 @@ export async function DELETE(req: NextRequest, props: { params: Promise<{ entity
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const kind = LIST_KINDS[entity];
   if (!kind) return NextResponse.json({ error: "Invalid entity" }, { status: 400 });
+
+  // ?all=1: the super admin empties a shared list. Clinics' own rows (their advice) stay.
+  if (new URL(req.url).searchParams.get("all") === "1") {
+    if (user.userType !== "superadmin") return forbidden(SHARED_ONLY);
+    if (!CLEARABLE_LISTS.includes(entity)) return NextResponse.json({ error: "This list can't be emptied at once" }, { status: 400 });
+    const where = kind === "sharedWithDoctor" ? { licenseId: null, doctorId: null } : {};
+    const { count } = await delegates[entity](rawPrisma).deleteMany({ where });
+    return NextResponse.json({ success: true, deleted: count });
+  }
 
   const itemId = parseInt(new URL(req.url).searchParams.get("id") ?? "");
   if (!Number.isInteger(itemId)) return NextResponse.json({ error: "ID is required" }, { status: 400 });

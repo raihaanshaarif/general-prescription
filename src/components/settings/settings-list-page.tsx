@@ -1,6 +1,6 @@
 "use client";
 
-import { GROUPED_LISTS } from "@/lib/shared-lists";
+import { CLEARABLE_LISTS, GROUPED_LISTS } from "@/lib/shared-lists";
 import { ImportNames } from "@/components/settings/import-names";
 import { useState, useEffect } from "react";
 import { Plus, Trash2, Settings, ArrowRight } from "lucide-react";
@@ -160,6 +160,14 @@ export function SettingsListPage({
     fetchItems();
   };
 
+  // Super admin: empty the shared list (demo data) before importing a new one
+  const handleDeleteAll = async () => {
+    if (!confirm(`Delete all ${items.length} items in ${title}? Prescriptions already written keep their text. This can't be undone.`)) return;
+    const res = await fetch(`/api/settings/${entity}?all=1`, { method: "DELETE" });
+    if (!res.ok) alert((await res.json().catch(() => null))?.error || "Could not delete the list");
+    fetchItems();
+  };
+
   return (
     <div className="space-y-6">
       {/* ─── Header ─── */}
@@ -288,9 +296,17 @@ export function SettingsListPage({
       </motion.div>
       )}
 
-      {(grouped || byLanguage) && access.manageShared && (
-        <div className="bento-card-premium p-4">
-          <ImportNames entity={entity} onDone={fetchItems} withLanguage={byLanguage} />
+      {(grouped || languageList) && access.manageShared && (
+        <div className="bento-card-premium p-4 space-y-3">
+          <ImportNames entity={entity} onDone={fetchItems} withLanguage={languageList} />
+          {CLEARABLE_LISTS.includes(entity) && (
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+              <p className="text-xs text-slate-500 dark:text-slate-400">Clear the whole list, e.g. the demo items, before importing your own.</p>
+              <button type="button" onClick={handleDeleteAll} disabled={items.length === 0} className="btn-secondary text-xs h-9 text-red-600 disabled:opacity-50">
+                <Trash2 size={14} /> Delete all ({items.length})
+              </button>
+            </div>
+          )}
         </div>
       )}
 
