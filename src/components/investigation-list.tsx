@@ -56,6 +56,10 @@ export function InvestigationList({
     else update(index, { doneHere: true, price: investigationCharge(optionFor(item.name)) });
   };
 
+  // Kept on today's visit as a hidden marker, so the order stops showing as pending from now on
+  const dismissPending = (p: PendingInvestigation) =>
+    onUpdate([...items, { name: p.name, orderedOn: p.orderedOn, dismissed: true }]);
+
   const recordResult = (p: PendingInvestigation) => {
     onUpdate([...items, { name: p.name, orderedOn: p.orderedOn, result: "" }]);
     setEditingResult(items.length);
@@ -73,7 +77,7 @@ export function InvestigationList({
   const quick = typed
     ? []
     : options.filter(
-        (o) => (!inGroup || o.group === group) && !items.some((i) => i.name.toLowerCase() === o.name.toLowerCase())
+        (o) => (!inGroup || o.group === group) && !items.some((i) => !i.dismissed && i.name.toLowerCase() === o.name.toLowerCase())
       );
 
   const add = (rawName: string) => {
@@ -82,9 +86,9 @@ export function InvestigationList({
     if (!name) return;
     const option = options.find((o) => o.name.toLowerCase() === name.toLowerCase());
     const finalName = option?.name ?? name;
-    // A test only needs to be listed once
-    if (items.some((i) => i.name.toLowerCase() === finalName.toLowerCase())) return;
-    onUpdate([...items, { name: finalName }]);
+    // A test only needs to be listed once; ordering a dismissed one again replaces the marker
+    if (items.some((i) => !i.dismissed && i.name.toLowerCase() === finalName.toLowerCase())) return;
+    onUpdate([...items.filter((i) => i.name.toLowerCase() !== finalName.toLowerCase()), { name: finalName }]);
   };
 
   const update = (index: number, patch: Partial<InvestigationItem>) =>
@@ -127,6 +131,14 @@ export function InvestigationList({
                 <button type="button" onClick={() => recordResult(p)} className="btn-secondary btn-sm shrink-0 text-[11px]">
                   Record result
                 </button>
+                <button
+                  type="button"
+                  onClick={() => dismissPending(p)}
+                  className="btn-ghost btn-sm shrink-0 text-[11px] text-slate-500"
+                  title="Stop showing this test as pending"
+                >
+                  Dismiss
+                </button>
               </li>
             ))}
           </ul>
@@ -134,6 +146,16 @@ export function InvestigationList({
       )}
       <ul className="space-y-1 mb-1">
         {items.map((item, i) => {
+          if (item.dismissed)
+            return (
+              <li key={i} className="flex items-center gap-2 px-3 text-[11px] text-slate-400">
+                <span className="min-w-0 flex-1 line-through">{item.name}</span>
+                <span>dismissed, not printed</span>
+                <button type="button" onClick={() => remove(i)} className="underline hover:text-slate-600 dark:hover:text-slate-200">
+                  Undo
+                </button>
+              </li>
+            );
           return (
             <li
               key={i}

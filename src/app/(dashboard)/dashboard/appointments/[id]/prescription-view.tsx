@@ -371,7 +371,7 @@ export function PrescriptionView({
 
   const nav: { id: CardId; label: string; count: number; icon: typeof Pill; warn?: boolean }[] = [
     { id: "clinical", label: "Clinical", count: clinicalCount, icon: Stethoscope },
-    { id: "investigations", label: "Tests", count: data.investigations.length, icon: FlaskConical, warn: pendingCount > 0 },
+    { id: "investigations", label: "Tests", count: data.investigations.filter((i) => !i.dismissed).length, icon: FlaskConical, warn: pendingCount > 0 },
     { id: "medicines", label: "Medicines", count: data.medicines.length, icon: Pill },
     { id: "advice", label: "Advice", count: data.suggestions.length, icon: ClipboardList },
     { id: "followup", label: "Follow-up", count: followUpCount, icon: CalendarClock },
@@ -496,27 +496,6 @@ export function PrescriptionView({
             <span className="text-[12px] text-slate-400">Type, then ↓ and Enter to pick. Tab goes to the next field.</span>
           </div>
           <div className="grid gap-x-4 gap-y-3.5 p-4 md:grid-cols-2">
-            <div data-rx-field="cc">
-              <TagInput
-                id="rx-cc"
-                label="Chief complaint"
-                items={data.chiefComplaints}
-                options={options.chiefComplaints}
-                groups={options.groups.chiefComplaints}
-                onChange={(items) => setData({ ...data, chiefComplaints: items })}
-              />
-            </div>
-            <div data-rx-field="medical">
-              <TagInput
-                id="rx-medical"
-                label="Medical history / alerts"
-                tone="alert"
-                items={data.medicalHistory}
-                options={options.medicalHistory}
-                groups={options.groups.medicalHistory}
-                onChange={(items) => setData({ ...data, medicalHistory: items })}
-              />
-            </div>
             <div data-rx-field="vitals" className="md:col-span-2">
               <span className="rx-label">Vitals</span>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
@@ -556,6 +535,27 @@ export function PrescriptionView({
                   );
                 })}
               </div>
+            </div>
+            <div data-rx-field="cc">
+              <TagInput
+                id="rx-cc"
+                label="Chief complaint"
+                items={data.chiefComplaints}
+                options={options.chiefComplaints}
+                groups={options.groups.chiefComplaints}
+                onChange={(items) => setData({ ...data, chiefComplaints: items })}
+              />
+            </div>
+            <div data-rx-field="medical">
+              <TagInput
+                id="rx-medical"
+                label="Medical history / alerts"
+                tone="alert"
+                items={data.medicalHistory}
+                options={options.medicalHistory}
+                groups={options.groups.medicalHistory}
+                onChange={(items) => setData({ ...data, medicalHistory: items })}
+              />
             </div>
             <div data-rx-field="oe">
               <TagInput

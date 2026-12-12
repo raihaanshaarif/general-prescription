@@ -177,7 +177,7 @@ export function PrescriptionPaper({
           {/* Reports brought in (tests with a result), then tests advised */}
           {[
             { title: "Investigation Reports", items: data.investigations.filter((inv) => inv.result?.trim()) },
-            { title: "Investigations", items: data.investigations.filter((inv) => !inv.result?.trim()) },
+            { title: "Investigations", items: data.investigations.filter((inv) => !inv.result?.trim() && !inv.dismissed) },
           ]
             .filter((group) => group.items.length > 0)
             .map((group) =>

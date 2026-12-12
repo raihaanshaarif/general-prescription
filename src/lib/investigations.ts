@@ -13,6 +13,8 @@ export interface InvestigationItem {
   doneHere?: boolean;
   /** What was charged for it when done in the chamber. */
   price?: number;
+  /** The doctor dismissed this earlier order at this visit: it stops showing as pending and is not printed. */
+  dismissed?: boolean;
 }
 
 /** A test ordered at an earlier visit that has no result yet. */
@@ -60,11 +62,12 @@ export function normalizeInvestigations(raw: unknown): InvestigationItem[] {
       continue;
     }
     if (!entry || typeof entry !== "object") continue;
-    const { name, result, orderedOn, doneHere, price } = entry as Record<string, unknown>;
+    const { name, result, orderedOn, doneHere, price, dismissed } = entry as Record<string, unknown>;
     if (typeof name !== "string" || !name.trim()) continue;
     const item: InvestigationItem = { name: name.trim().slice(0, 200) };
     if (typeof result === "string" && result.trim()) item.result = result.trim().slice(0, 2000);
     if (typeof orderedOn === "string" && /^\d{4}-\d{2}-\d{2}$/.test(orderedOn)) item.orderedOn = orderedOn;
+    if (dismissed === true && !item.result) item.dismissed = true;
     if (doneHere === true) {
       item.doneHere = true;
       const amount = typeof price === "string" ? parseFloat(price) : price;
@@ -101,7 +104,7 @@ export function investigationKey(item: InvestigationItem): string {
 /**
  * Tests ordered at earlier visits that never got a result.
  * `visits` must be newest first; a result recorded at any later visit
- * (or the same visit) clears the order.
+ * (or the same visit) clears the order, and so does dismissing it.
  */
 export function pendingInvestigations(
   visits: { date: string; investigations: InvestigationItem[] }[]
@@ -112,7 +115,7 @@ export function pendingInvestigations(
   const pending: PendingInvestigation[] = [];
   for (const visit of visits) {
     for (const item of visit.investigations) {
-      if (item.result?.trim()) done.add(investigationKey(item));
+      if (item.result?.trim() || item.dismissed) done.add(investigationKey(item));
       if (item.doneHere) billed.add(investigationKey(item));
     }
     for (const item of visit.investigations) {
