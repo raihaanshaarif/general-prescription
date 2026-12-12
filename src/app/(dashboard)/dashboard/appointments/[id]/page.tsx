@@ -201,6 +201,7 @@ export default async function AppointmentDetailPage(
       doctor={{
         name: `${appointment.doctor.firstName} ${appointment.doctor.lastName}`,
         designation: appointment.doctor.designation || "",
+        signature: appointment.doctor.signature,
       }}
       prescription={
         appointment.prescription

@@ -200,6 +200,8 @@ model User {
   practicesAsDoctor      Boolean    @default(false) @map("practices_as_doctor")
   // A doctor's prescription language, "en" or "bn": which dose, meal, duration and advice items they see
   rxLanguage             String     @default("en") @map("rx_language")
+  /// Signature image as a PNG data URL, printed above the doctor's name on prescriptions
+  signature              String?
   // The hidden login the platform's support works as inside this clinic: never listed, never signs in
   isSupport              Boolean    @default(false) @map("is_support")
   // Super admin staff: owner (empty = owner), manager, finance or support. Given by the owner only.
@@ -328,7 +330,7 @@ model Prescription {
   investigations  Json      @default("[]") // [{ name, result?, doneHere? }], see src/lib/investigations.ts
   diagnosis       String[]  @default([])
   onExamination   String[]  @default([]) @map("on_examination")
-  vitals          Json? // { bp, pulse, temperature, bloodSugar, weight }, see src/lib/prescription-extras.ts
+  vitals          Json? // { bp, pulse, temperature, bloodSugar, weight, height, spo2, respRate }, see src/lib/prescription-extras.ts
   referral        Json? // { to, specialty, reason }
   anaesthetic     Json? // { agent, cartridges, volume, note }: the local anaesthetic given, see src/lib/rx-safety.ts
   specialNote     String?   @map("special_note")

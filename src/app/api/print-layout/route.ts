@@ -5,6 +5,7 @@ import { isAdmin, DOCTOR_WHERE } from "@/lib/access";
 import { sanitizeHtml } from "@/lib/sanitize-html";
 import { chamberPrintLayout, DEFAULT_HEADER_HEIGHT } from "@/lib/print-layout";
 import { isRxLanguage, DEFAULT_RX_LANGUAGE } from "@/lib/rx-language";
+import { isSignature } from "@/lib/signature";
 
 type Me = { id?: unknown; userType?: string };
 
@@ -73,7 +74,7 @@ export async function GET(req: NextRequest) {
   const requested = Number(searchParams.get("chamberId") ?? me.activeChamberId);
   const link = links.find((l) => l.chamberId === requested) ?? links[0] ?? null;
 
-  const doctor = await prisma.user.findUnique({ where: { id: doctorId }, select: { rxLanguage: true } });
+  const doctor = await prisma.user.findUnique({ where: { id: doctorId }, select: { rxLanguage: true, signature: true } });
   const rxLanguage = isRxLanguage(doctor?.rxLanguage) ? doctor.rxLanguage : DEFAULT_RX_LANGUAGE;
 
   let layout = null;
@@ -90,6 +91,7 @@ export async function GET(req: NextRequest) {
     layout,
     isOwn: link?.printLayoutSet ?? false,
     rxLanguage,
+    signature: doctor?.signature ?? null,
   });
 }
 
@@ -97,6 +99,7 @@ export async function GET(req: NextRequest) {
  * PUT /api/print-layout  { doctorId?, chamberId, ...layout }  saves the doctor's own layout for that chamber.
  * PUT /api/print-layout  { doctorId?, chamberId, useChamberDefault: true }  goes back to the chamber's layout.
  * PUT /api/print-layout  { doctorId?, rxLanguage: "en" | "bn" }  sets the doctor's prescription language.
+ * PUT /api/print-layout  { doctorId?, signature: "data:image/png;base64,..." | null }  sets or removes the doctor's signature.
  */
 export async function PUT(req: NextRequest) {
   const session = await auth();
@@ -115,6 +118,14 @@ export async function PUT(req: NextRequest) {
     const { count } = await prisma.user.updateMany({ where: { id: doctorId, ...DOCTOR_WHERE }, data: { rxLanguage: body.rxLanguage } });
     if (count === 0) return NextResponse.json({ error: "Doctor not found" }, { status: 404 });
     return NextResponse.json({ success: true, rxLanguage: body.rxLanguage });
+  }
+  // The doctor's signature image (one for all their chambers); null removes it
+  if (body?.signature !== undefined) {
+    if (body.signature !== null && !isSignature(body.signature))
+      return NextResponse.json({ error: "Upload a small PNG image of the signature" }, { status: 400 });
+    const { count } = await prisma.user.updateMany({ where: { id: doctorId, ...DOCTOR_WHERE }, data: { signature: body.signature } });
+    if (count === 0) return NextResponse.json({ error: "Doctor not found" }, { status: 404 });
+    return NextResponse.json({ success: true });
   }
   if (!Number.isInteger(chamberId)) return NextResponse.json({ error: "Choose a chamber" }, { status: 400 });
 

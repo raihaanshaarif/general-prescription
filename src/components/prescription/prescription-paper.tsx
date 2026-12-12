@@ -4,7 +4,7 @@ import type { CSSProperties, ReactNode, RefObject } from "react";
 import { formatDate } from "@/lib/utils";
 import { sanitizeHtml } from "@/lib/sanitize-html";
 import { isTapered, taperSteps, taperTotal, toBanglaDigits, usesBangla } from "@/lib/medicine-taper";
-import { VITAL_FIELDS, formatMeal, formatReferralTarget, hasReferral } from "@/lib/prescription-extras";
+import { VITAL_FIELDS, bmi, formatMeal, formatReferralTarget, hasReferral } from "@/lib/prescription-extras";
 import type { Medicine, PrescriptionData } from "@/lib/types";
 
 /** Parts of the paper that can be clicked to jump to their field in the editor. */
@@ -23,7 +23,7 @@ export type RxSection =
 
 interface Props {
   patient: { id: number; patientNo: number; name: string; gender: string; phone: string; bloodGroup: string; age: number | null };
-  doctor: { name: string; designation: string };
+  doctor: { name: string; designation: string; signature?: string | null };
   appointment: { id: number; datetime: string };
   data: PrescriptionData;
   settings: {
@@ -110,6 +110,7 @@ export function PrescriptionPaper({
   const weight = data.vitals.weight.trim();
   const vitalRows = VITAL_FIELDS.filter((f) => f.key !== "weight" && data.vitals[f.key].trim());
   const vitals = vitalRows.length > 0;
+  const bodyMass = bmi(data.vitals.weight, data.vitals.height);
 
   return (
       <div ref={paperRef} className="prescription-paper rx-paper overflow-hidden rounded-lg border border-slate-200 bg-white text-slate-900 shadow-elevated" style={paperStyle}>
@@ -170,6 +171,12 @@ export function PrescriptionPaper({
                     {data.vitals[f.key].trim()} {f.unit}
                   </li>
                 ))}
+                {bodyMass && (
+                  <li>
+                    <span style={{ color: MUTED }}>BMI: </span>
+                    {bodyMass.value}
+                  </li>
+                )}
               </ul>
             )}
           {data.onExamination.length > 0 && block("oe", vitals ? null : "O/E", bullets(data.onExamination))}
@@ -291,8 +298,14 @@ export function PrescriptionPaper({
                 <p style={{ fontSize: "9.5px", color: MUTED, margin: "2px 0 0" }}>{qr.note}</p>
               </div>
             ) : <span />}
-            <div style={{ borderTop: `1px solid ${MUTED}`, padding: "4px 28px 0", textAlign: "center", fontSize: "12.5px", fontWeight: 600, color: INK }}>
-              {doctor.name}
+            <div style={{ textAlign: "center" }}>
+              {doctor.signature && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={doctor.signature} alt="Doctor's signature" style={{ display: "block", maxHeight: "46px", maxWidth: "160px", margin: "0 auto 2px" }} />
+              )}
+              <div style={{ borderTop: `1px solid ${MUTED}`, padding: "4px 28px 0", fontSize: "12.5px", fontWeight: 600, color: INK }}>
+                {doctor.name}
+              </div>
             </div>
           </div>
         </div>

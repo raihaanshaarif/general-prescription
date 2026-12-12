@@ -7,6 +7,8 @@ import type { Medicine } from "@/lib/types";
 import { DEFAULT_RX_LANGUAGE, defaultMeal, toBanglaDigits, type RxLanguage } from "@/lib/rx-language";
 import { MedicineSearch } from "./medicine-search";
 import { isTapered, taperSteps, type TaperStep } from "@/lib/medicine-taper";
+import { childDose, childDoseText } from "@/lib/child-dose";
+import { weightKg } from "@/lib/rx-safety";
 
 export const EMPTY_MEDICINE: Medicine = {
   name: "",
@@ -37,6 +39,8 @@ export function MedicineTable({
   mealOptions,
   durationOptions,
   language = DEFAULT_RX_LANGUAGE,
+  weight = "",
+  child = false,
 }: {
   medicines: Medicine[];
   onChange: (medicines: Medicine[]) => void;
@@ -48,7 +52,17 @@ export function MedicineTable({
   durationOptions: string[];
   /** The doctor's prescription language: sets the default meal, and Bangla doses use Bangla digits */
   language?: RxLanguage;
+  /** Weight from the vitals, as typed */
+  weight?: string;
+  /** The patient is a child: offers the dose-by-weight helper */
+  child?: boolean;
 }) {
+  // Child dose helper: the doctor types the mg/kg, the app does the arithmetic
+  const [perKg, setPerKg] = useState("");
+  const [basis, setBasis] = useState<"dose" | "day">("dose");
+  const [times, setTimes] = useState("3");
+  const kg = weightKg(weight);
+  const worked = kg ? childDose({ kg, mgPerKg: Number(perKg), basis, timesPerDay: Number(times), name: draft.name }) : null;
   // A new row starts with this language's meal; Bangla doses and durations are typed in Bangla digits
   const blank = (): Medicine => ({ ...EMPTY_MEDICINE, meal: defaultMeal(language) });
   const digits = (v: string) => (language === "bn" ? toBanglaDigits(v) : v);
@@ -296,6 +310,36 @@ export function MedicineTable({
           </button>
         </span>
       </div>
+
+      {child && (
+        <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 px-3 py-2 text-[12px] text-slate-600 dark:border-slate-800 dark:text-slate-300">
+          <span className="text-[11px] text-slate-400">Child dose</span>
+          {!kg ? (
+            <span>Enter the weight in Vitals to work out a dose.</span>
+          ) : (
+            <>
+              <span className="font-medium">{kg} kg ×</span>
+              <input type="text" inputMode="decimal" value={perKg} onChange={(e) => setPerKg(e.target.value)} placeholder="mg/kg" aria-label="Dose in mg per kg" className={clsx(input, "w-16")} />
+              <select value={basis} onChange={(e) => setBasis(e.target.value as "dose" | "day")} aria-label="mg per kg is for one dose or the whole day" className={clsx(input, "w-auto")}>
+                <option value="dose">mg/kg per dose</option>
+                <option value="day">mg/kg per day</option>
+              </select>
+              <input type="text" inputMode="numeric" value={times} onChange={(e) => setTimes(e.target.value)} aria-label="Times a day" className={clsx(input, "w-10")} />
+              <span>times a day</span>
+              {worked && (
+                <>
+                  <span className="font-semibold text-slate-800 dark:text-slate-100">
+                    = {worked.mgPerDose} mg{worked.ml !== null ? ` (${worked.ml} ml)` : ""} per dose
+                  </span>
+                  <button type="button" onClick={() => set({ dose: digits(childDoseText(worked, Number(times), language)) })} className="rx-chip">
+                    Use as dose
+                  </button>
+                </>
+              )}
+            </>
+          )}
+        </div>
+      )}
 
       {/* The dropdowns list only what is not already a quick-pick chip, so nothing shows twice */}
       <datalist id="rx-dose-list">

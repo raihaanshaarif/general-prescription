@@ -39,6 +39,7 @@ import {
   ON_EXAMINATION_OPTIONS,
   REFERRAL_SPECIALTIES,
   VITAL_FIELDS,
+  bmi,
   hasReferral,
   vitalFlag,
 } from "@/lib/prescription-extras";
@@ -62,6 +63,7 @@ interface Props {
   doctor: {
     name: string;
     designation: string;
+    signature?: string | null;
   };
   appointment: {
     id: number;
@@ -107,8 +109,8 @@ const PAPER_WIDTH = 794;
 /** Height of one A4 page at that width. */
 const PAGE_HEIGHT = Math.round(PAPER_WIDTH * 1.414);
 
-/** Short labels so the five vitals fit on one row. */
-const VITAL_SHORT: Partial<Record<string, string>> = { bloodSugar: "RBS", temperature: "Temp" };
+/** Short labels so the vitals fit four to a row. */
+const VITAL_SHORT: Partial<Record<string, string>> = { bloodSugar: "RBS", temperature: "Temp", respRate: "RR" };
 
 type CardId = "clinical" | "investigations" | "medicines" | "advice" | "followup";
 
@@ -358,6 +360,7 @@ export function PrescriptionView({
     window.setTimeout(() => document.getElementById(target.focus)?.focus({ preventScroll: true }), 50);
   };
 
+  const bodyMass = bmi(data.vitals.weight, data.vitals.height);
   const currentKeys = new Set(data.investigations.map(investigationKey));
   const pendingCount = pendingInvestigations.filter((p) => !currentKeys.has(investigationKey(p))).length;
 
@@ -497,8 +500,15 @@ export function PrescriptionView({
           </div>
           <div className="grid gap-x-4 gap-y-3.5 p-4 md:grid-cols-2">
             <div data-rx-field="vitals" className="md:col-span-2">
-              <span className="rx-label">Vitals</span>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+              <span className="rx-label">
+                Vitals
+                {bodyMass && (
+                  <span className="ml-2 font-medium normal-case tracking-normal text-slate-600 dark:text-slate-300">
+                    BMI {bodyMass.value}{patient.age === null || patient.age >= 18 ? ` (${bodyMass.label})` : ""}
+                  </span>
+                )}
+              </span>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {VITAL_FIELDS.map((f) => {
                   const flag = vitalFlag(f.key, data.vitals[f.key]);
                   return (
@@ -659,6 +669,8 @@ export function PrescriptionView({
             mealOptions={options.medicineMeals}
             durationOptions={options.medicineDurations}
             language={options.rxLanguage}
+            weight={data.vitals.weight}
+            child={patient.age !== null && patient.age < 12}
           />
           <InteractionPanel
             patient={{ id: patient.id, gender: patient.gender, age: patient.age, currentMedicines: patient.currentMedicines ?? [], drugAllergies: patient.drugAllergies ?? [], pregnancyStatus: patient.pregnancyStatus ?? null, pregnancyNotedAt: patient.pregnancyNotedAt ?? null }}

@@ -22,6 +22,7 @@ interface LayoutResponse {
   layout: Layout | null;
   isOwn: boolean;
   rxLanguage?: RxLanguage;
+  signature?: string | null;
   error?: string;
 }
 
@@ -126,6 +127,34 @@ export default function PrintLayoutPage() {
       setData((d) => d && { ...d, rxLanguage: before });
       flash(false, (await res.json().catch(() => null))?.error || "Failed to save");
     } else flash(true, rxLanguage === "bn" ? "Medicine lines and advice are now in Bangla" : "Medicine lines and advice are now in English");
+  };
+
+  // The doctor's signature: shrunk in the browser to a small PNG, saved at once, for all their chambers
+  const saveSignature = async (signature: string | null) => {
+    if (!data?.doctorId) return;
+    const res = await fetch("/api/print-layout", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ doctorId: data.doctorId, signature }),
+    });
+    if (!res.ok) return flash(false, (await res.json().catch(() => null))?.error || "Failed to save");
+    setData((d) => d && { ...d, signature });
+    flash(true, signature ? "Signature saved. It now prints on this doctor's prescriptions" : "Signature removed");
+  };
+
+  const uploadSignature = async (file: File | undefined) => {
+    if (!file) return;
+    try {
+      const image = await createImageBitmap(file);
+      const scale = Math.min(1, 480 / image.width, 180 / image.height);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(image.width * scale);
+      canvas.height = Math.round(image.height * scale);
+      canvas.getContext("2d")!.drawImage(image, 0, 0, canvas.width, canvas.height);
+      await saveSignature(canvas.toDataURL("image/png"));
+    } catch {
+      flash(false, "That file is not an image this browser can read. Use a PNG or JPG");
+    }
   };
 
   // Loads another chamber's layout into the form; nothing is saved until Save is pressed
@@ -267,6 +296,37 @@ export default function PrintLayoutPage() {
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   The prescription editor offers only this language&apos;s doses, meal times, durations and advice, in
                   every chamber. Prescriptions already written keep their words.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {data?.doctorId && (
+            <div className={`${cardClass} p-5`}>
+              <label className="form-label" htmlFor="pl-signature">Signature</label>
+              <div className="flex flex-col md:flex-row md:items-center gap-3">
+                {data.signature && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={data.signature} alt="Saved signature" className="h-14 rounded border border-slate-200 bg-white p-1" />
+                )}
+                <input
+                  id="pl-signature"
+                  type="file"
+                  accept="image/png,image/jpeg"
+                  className="form-input md:w-72"
+                  onChange={(e) => {
+                    uploadSignature(e.target.files?.[0]);
+                    e.target.value = "";
+                  }}
+                />
+                {data.signature && (
+                  <button type="button" className="btn-secondary btn-sm" onClick={() => saveSignature(null)}>
+                    Remove
+                  </button>
+                )}
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  A photo or scan of the signature on white paper, PNG or JPG. Once uploaded it prints above the
+                  doctor&apos;s name on every prescription, in every chamber.
                 </p>
               </div>
             </div>

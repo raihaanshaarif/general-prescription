@@ -60,6 +60,7 @@ export interface AppointmentEditorProps {
   doctor: {
     name: string;
     designation: string;
+    signature?: string | null;
   };
   prescription: PrescriptionData;
   options: {

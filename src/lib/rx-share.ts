@@ -78,7 +78,7 @@ export async function loadPaper(appointmentId: number) {
       bloodGroup: a.patient.bloodGroup || "",
       age,
     },
-    doctor: { name: `${a.doctor.firstName} ${a.doctor.lastName}`.trim(), designation: a.doctor.designation || "" },
+    doctor: { name: `${a.doctor.firstName} ${a.doctor.lastName}`.trim(), designation: a.doctor.designation || "", signature: a.doctor.signature },
     appointment: { id: a.id, datetime: a.datetime.toISOString() },
     data,
     settings: { printHeader: settings?.printHeader || "", ...layout },

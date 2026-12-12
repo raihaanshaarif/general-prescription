@@ -8,6 +8,9 @@ export interface Vitals {
   temperature: string;
   bloodSugar: string;
   weight: string;
+  height: string;
+  spo2: string;
+  respRate: string;
 }
 
 export interface Referral {
@@ -16,7 +19,7 @@ export interface Referral {
   reason: string;
 }
 
-export const EMPTY_VITALS: Vitals = { bp: "", pulse: "", temperature: "", bloodSugar: "", weight: "" };
+export const EMPTY_VITALS: Vitals = { bp: "", pulse: "", temperature: "", bloodSugar: "", weight: "", height: "", spo2: "", respRate: "" };
 export const EMPTY_REFERRAL: Referral = { to: "", specialty: "", reason: "" };
 
 export const VITAL_FIELDS: { key: keyof Vitals; label: string; unit: string; placeholder: string }[] = [
@@ -25,7 +28,20 @@ export const VITAL_FIELDS: { key: keyof Vitals; label: string; unit: string; pla
   { key: "temperature", label: "Temp", unit: "°F", placeholder: "98.6" },
   { key: "bloodSugar", label: "Blood sugar (RBS)", unit: "mmol/L", placeholder: "6.5" },
   { key: "weight", label: "Weight", unit: "kg", placeholder: "60" },
+  { key: "height", label: "Height", unit: "cm", placeholder: "165" },
+  { key: "spo2", label: "SpO2", unit: "%", placeholder: "98" },
+  { key: "respRate", label: "Resp. rate", unit: "/min", placeholder: "16" },
 ];
+
+/** BMI from weight (kg) and height (cm), with the usual adult band. Null when either is missing or unlikely. */
+export function bmi(weight: string, height: string): { value: string; label: string } | null {
+  const kg = Number(weight.trim());
+  const cm = Number(height.trim());
+  if (!(kg > 0) || !(cm >= 30 && cm <= 250)) return null;
+  const n = kg / (cm / 100) ** 2;
+  const label = n < 18.5 ? "underweight" : n < 25 ? "normal" : n < 30 ? "overweight" : "obese";
+  return { value: n.toFixed(1), label };
+}
 
 export const REFERRAL_SPECIALTIES = [
   "Medicine",
@@ -80,6 +96,9 @@ export function normalizeVitals(raw: unknown): Vitals {
     temperature: str(o.temperature, 20),
     bloodSugar: str(o.bloodSugar, 20),
     weight: str(o.weight, 20),
+    height: str(o.height, 20),
+    spo2: str(o.spo2, 20),
+    respRate: str(o.respRate, 20),
   };
 }
 
@@ -138,5 +157,6 @@ export function vitalFlag(key: keyof Vitals, value: string): string {
   if (key === "pulse") return n > 100 ? "high" : n < 60 ? "low" : "";
   if (key === "temperature") return n >= 99.5 ? "fever" : "";
   if (key === "bloodSugar") return n > 7.8 ? "high" : n < 3.9 ? "low" : "";
+  if (key === "spo2") return n < 94 ? "low" : "";
   return "";
 }
