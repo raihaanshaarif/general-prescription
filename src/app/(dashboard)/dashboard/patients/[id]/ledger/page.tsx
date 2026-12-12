@@ -182,7 +182,7 @@ export default function PatientLedgerPage(props: { params: Promise<{ id: string 
   };
   const billStatusLabel: Record<string, string> = { open: 'Open', partial: 'Partly paid', settled: 'Paid', 'written-off': 'Written off', abandoned: 'Abandoned' };
   const billLabel = (bill: any) =>
-    bill.treatmentType === 'investigation' ? 'Investigations' : bill.treatmentDescription || (bill.treatmentType === 'treatment_plan' ? 'Treatment plan' : bill.treatmentType);
+    bill.treatmentType === 'investigation' ? 'Investigations' : bill.treatmentDescription || (bill.treatmentType);
 
   return (
     <div className="space-y-6 text-slate-900 dark:text-slate-200">

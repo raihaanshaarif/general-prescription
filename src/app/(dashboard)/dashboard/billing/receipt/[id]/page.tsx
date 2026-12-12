@@ -63,8 +63,8 @@ export default async function ReceiptPage(props: { params: Promise<{ id: string 
   const what =
     bill.treatmentType === "investigation"
       ? "Investigations"
-      : bill.treatmentType === "treatment_plan"
-        ? "Dental treatment"
+      : bill.treatmentType === "consultation"
+        ? "Consultation"
         : bill.treatmentType;
 
   return (
@@ -91,7 +91,7 @@ export default async function ReceiptPage(props: { params: Promise<{ id: string 
           </div>
         ) : (
           <div className="border-b-2 border-slate-300 pb-3">
-            <div className="text-[18px] font-bold">{settings?.companyName || "Dental Clinic"}</div>
+            <div className="text-[18px] font-bold">{settings?.companyName || "Medical Clinic"}</div>
             {chamber?.address && <div className="text-slate-500">{chamber.address}</div>}
             {chamber?.phone && <div className="text-slate-500">Phone: {chamber.phone}</div>}
           </div>
@@ -129,7 +129,7 @@ export default async function ReceiptPage(props: { params: Promise<{ id: string 
               <td>For</td>
               <td>
                 {what}
-                {bill.treatmentDescription && bill.treatmentDescription !== "Treatment Plan" ? `: ${bill.treatmentDescription}` : ""}
+                {bill.treatmentDescription ? `: ${bill.treatmentDescription}` : ""}
                 <span className="ml-2 font-mono text-[11px] text-slate-500">{bill.billNumber}</span>
               </td>
             </tr>

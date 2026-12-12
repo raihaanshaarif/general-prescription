@@ -2,9 +2,7 @@
 
 import type { CSSProperties, RefObject } from "react";
 import { formatDate } from "@/lib/utils";
-import { TeethCross } from "@/components/teeth-cross";
 import { sanitizeHtml } from "@/lib/sanitize-html";
-import { teethToCross } from "@/lib/investigations";
 import { isTapered, taperSteps, taperTotal, toBanglaDigits, usesBangla } from "@/lib/medicine-taper";
 import { VITAL_FIELDS, formatMeal, formatReferralTarget, hasReferral, hasVitals } from "@/lib/prescription-extras";
 import type { Medicine, PrescriptionData } from "@/lib/types";
@@ -13,7 +11,7 @@ import type { Medicine, PrescriptionData } from "@/lib/types";
 export type RxSection =
   | "cc"
   | "medical"
-  | "dental"
+  | "diagnosis"
   | "oe"
   | "vitals"
   | "investigations"
@@ -42,34 +40,6 @@ interface Props {
   onSectionClick?: (section: RxSection) => void;
   paperRef?: RefObject<HTMLDivElement | null>;
   paperStyle?: CSSProperties;
-}
-
-// Helper to check if a record has valid teeth data
-function hasValidTeeth(record: any): boolean {
-  return !!(record.ult?.trim() || record.urt?.trim() || record.llt?.trim() || record.lrt?.trim());
-}
-
-// Helper to group records by teeth combination
-function groupRecordsByTeeth(records: any[]): Array<{ teeth: any; items: any[] }> {
-  const grouped: Record<string, any[]> = {};
-  
-  records.forEach((record) => {
-    const key = `${record.ult}|${record.urt}|${record.llt}|${record.lrt}`;
-    if (!grouped[key]) {
-      grouped[key] = [];
-    }
-    grouped[key].push(record);
-  });
-
-  return Object.entries(grouped).map(([_, items]) => ({
-    teeth: {
-      ult: items[0].ult,
-      urt: items[0].urt,
-      llt: items[0].llt,
-      lrt: items[0].lrt,
-    },
-    items,
-  }));
 }
 
 /**
@@ -208,20 +178,6 @@ export function PrescriptionPaper({
             </div>
           )}
 
-          {/* Dental History */}
-          {data.dentalHistory.length > 0 && (
-            <div {...sec("dental")} style={{ borderBottom: "1px solid #e5e7eb", padding: "12px" }}>
-              <div style={{ fontSize: "11px", fontWeight: 700, color: "#4b5563", textTransform: "uppercase", marginBottom: "4px" }}>
-                DENTAL HISTORY
-              </div>
-              <ul style={{ fontSize: "11px", color: "#374151", margin: 0, padding: 0, listStyle: "none" }}>
-                {data.dentalHistory.map((d, i) => (
-                  <li key={i}>{d}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-
           {/* On examination */}
           {data.onExamination.length > 0 && (
             <div {...sec("oe")} style={{ borderBottom: "1px solid #e5e7eb", padding: "12px" }}>
@@ -255,24 +211,9 @@ export function PrescriptionPaper({
                         {inv.result.trim()}
                       </span>
                     );
-                    if (inv.teeth.length > 0) {
-                      const cross = teethToCross(inv.teeth);
-                      return (
-                        <li key={i} style={{ display: "flex", alignItems: "center", gap: "8px", margin: "4px 0" }}>
-                          <TeethCross ult={cross.ult} urt={cross.urt} llt={cross.llt} lrt={cross.lrt} size="sm" />
-                          <span>
-                            {inv.name}
-                            <span style={{ display: "block", fontSize: "10px", color: "#6b7280" }}>
-                              {inv.teeth.join(", ")}
-                            </span>
-                            {result}
-                          </span>
-                        </li>
-                      );
-                    }
                     return (
                       <li key={i} style={{ margin: "2px 0" }}>
-                        {inv.region ? `${inv.name} (${inv.region})` : inv.name}
+                        {inv.name}
                         {result}
                       </li>
                     );
@@ -281,50 +222,17 @@ export function PrescriptionPaper({
               </div>
             ))}
 
-          {/* Diagnosis with teeth cross */}
-          {data.treatmentPlans.filter(tp => tp.dental_diagnosis?.trim() && hasValidTeeth(tp)).length > 0 && (
-            <div style={{ borderBottom: "1px solid #e5e7eb", padding: "12px" }}>
-              <div style={{ fontSize: "11px", fontWeight: 700, color: "#4b5563", textTransform: "uppercase", marginBottom: "8px" }}>
+          {/* Diagnosis */}
+          {data.diagnosis.length > 0 && (
+            <div {...sec("diagnosis")} style={{ borderBottom: "1px solid #e5e7eb", padding: "12px" }}>
+              <div style={{ fontSize: "11px", fontWeight: 700, color: "#4b5563", textTransform: "uppercase", marginBottom: "4px" }}>
                 DIAGNOSIS
               </div>
-              <div>
-                {groupRecordsByTeeth(
-                  data.treatmentPlans.filter(tp => tp.dental_diagnosis?.trim() && hasValidTeeth(tp))
-                ).map((group, i) => (
-                  <div key={i} style={{ marginBottom: "12px" }}>
-                    <TeethCross ult={group.teeth.ult} urt={group.teeth.urt} llt={group.teeth.llt} lrt={group.teeth.lrt} size="sm" />
-                    <div style={{ fontSize: "11px", color: "#374151", marginTop: "4px" }}>
-                      {group.items.map(item => item.dental_diagnosis).join(", ")}
-                    </div>
-                  </div>
+              <ul style={{ fontSize: "11px", color: "#374151", margin: 0, padding: 0, listStyle: "none" }}>
+                {data.diagnosis.map((d, i) => (
+                  <li key={i}>{d}</li>
                 ))}
-              </div>
-            </div>
-          )}
-
-          {/* Treatment Plan with teeth cross */}
-          {data.treatmentPlans.filter(tp => tp.treatment_plan?.trim() && hasValidTeeth(tp)).length > 0 && (
-            <div style={{ padding: "12px" }}>
-              <div style={{ fontSize: "11px", fontWeight: 700, color: "#4b5563", textTransform: "uppercase", marginBottom: "8px" }}>
-                TREATMENT PLAN
-              </div>
-              <div>
-                {groupRecordsByTeeth(
-                  data.treatmentPlans.filter(tp => tp.treatment_plan?.trim() && hasValidTeeth(tp))
-                ).map((group, i) => (
-                  <div key={i} style={{ marginBottom: "12px" }}>
-                    <TeethCross ult={group.teeth.ult} urt={group.teeth.urt} llt={group.teeth.llt} lrt={group.teeth.lrt} size="sm" />
-                    <div style={{ fontSize: "11px", color: "#374151", marginTop: "4px" }}>
-                      {group.items
-                        .map((item) => {
-                          const note = item.treatment_items?.[0]?.note;
-                          return note ? `${item.treatment_plan} (${note})` : item.treatment_plan;
-                        })
-                        .join(", ")}
-                    </div>
-                  </div>
-                ))}
-              </div>
+              </ul>
             </div>
           )}
         </div>

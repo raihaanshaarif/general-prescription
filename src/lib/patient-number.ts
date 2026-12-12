@@ -20,9 +20,3 @@ export async function nextAppointmentNo(tx: Tx, licenseId: number): Promise<numb
   return (last._max.appointmentNo ?? 0) + 1;
 }
 
-/** The clinic's next lab case number (LAB-1, LAB-2 ...). */
-export async function nextLabCaseNo(tx: Tx, licenseId: number): Promise<number> {
-  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended('lab-case-no', ${licenseId}::bigint))`;
-  const last = await tx.labCase.aggregate({ where: { licenseId }, _max: { caseNo: true } });
-  return (last._max.caseNo ?? 0) + 1;
-}

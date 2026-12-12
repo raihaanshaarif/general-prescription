@@ -20,8 +20,8 @@ export const CLINIC_MODELS = new Set<string>([
   "User", "Chamber", "DoctorChamber", "StaffChamber", "Patient", "Appointment", "AppointmentLog",
   "Prescription", "PrescriptionShare", "PrescriptionTemplate", "PatientLedger", "Bill",
   "PaymentTransaction", "BillAdjustment", "WriteOff", "LedgerAudit", "InventoryCategory",
-  "InventoryStore", "InventorySupplier", "InventoryItem", "StockIssued", "Expense", "LabCase",
-  "LabVendor", "LabVendorPrice", "LabCaseEvent", "LabPayment", "LabPaymentAllocation", "AuditLog", "RecordVersion", "Settings", "InvestigationPrice",
+  "InventoryStore", "InventorySupplier", "InventoryItem", "StockIssued", "Expense",
+  "AuditLog", "RecordVersion", "Settings", "InvestigationPrice",
 ]);
 
 /**

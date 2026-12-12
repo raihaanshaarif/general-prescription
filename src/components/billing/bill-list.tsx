@@ -30,7 +30,7 @@ const STATUS_BADGE: Record<string, string> = {
 const STATUS_LABEL: Record<string, string> = { partial: "Partly paid", settled: "Paid" };
 
 /**
- * One list for investigation bills and treatment plan bills: search by patient
+ * One list for investigation and other bills: search by patient
  * name, phone, PIDN or bill number, date range, doctor, chamber and status, with
  * totals, export and print.
  */
@@ -40,7 +40,7 @@ export async function BillList({
   title,
   searchParams,
 }: {
-  kind: "investigation" | "treatment";
+  kind: "investigation" | "consultation";
   path: string;
   title: string;
   searchParams: BillListSearch;
@@ -52,7 +52,7 @@ export async function BillList({
   const ids = parseSearch(q);
 
   const where: Prisma.BillWhereInput = {
-    treatmentType: kind === "investigation" ? "investigation" : { not: "investigation" },
+    treatmentType: kind,
     createdAt: filters.dates,
     ...(status === "unpaid" ? { billStatus: { in: ["open", "partial"] } } : status ? { billStatus: status } : {}),
     ...((chamberId || filters.doctorId) && {
@@ -185,7 +185,7 @@ export async function BillList({
                 <th>Date</th>
                 <th>Bill</th>
                 <th>Patient</th>
-                <th>{kind === "investigation" ? "Tests" : "Treatment"}</th>
+                <th>{kind === "investigation" ? "Tests" : "Visit"}</th>
                 <th className="text-right">Net</th>
                 <th className="text-right">Paid</th>
                 <th className="text-right">Due</th>

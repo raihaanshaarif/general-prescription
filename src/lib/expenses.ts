@@ -1,13 +1,11 @@
 import { z } from "zod";
 
-/**
- * Suggested categories; any other text is accepted too. Lab work is not here: paying a lab on
- * Lab Work records it, and it shows on the Expense page as "Lab work".
- */
+/** Suggested categories; any other text is accepted too. */
 export const EXPENSE_CATEGORIES = [
   "Rent",
   "Staff salary",
-  "Dental materials",
+  "Medical supplies",
+  "Lab fees",
   "Utilities (electricity, water, gas)",
   "Internet and phone",
   "Equipment",

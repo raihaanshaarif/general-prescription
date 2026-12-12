@@ -97,8 +97,8 @@ export default function PrescriptionTemplatesPage() {
             className="form-input flex-1"
             placeholder={
               tab === "medicine"
-                ? "e.g. Post-Extraction Kit, RCT Follow-up, Scaling Aftercare"
-                : "e.g. Post-Surgery Advice, Oral Hygiene Set, Braces Care"
+                ? "e.g. Viral fever, Gastritis, Hypertension follow-up"
+                : "e.g. Diabetic Diet, Hypertension Advice, Fever Care"
             }
           />
           <button onClick={handleCreate} className="btn-primary">

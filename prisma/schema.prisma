@@ -69,7 +69,6 @@ model License {
   inventoryItems        InventoryItem[]
   stockIssued           StockIssued[]
   expenses              Expense[]
-  labCases              LabCase[]
   auditLogs             AuditLog[]
   recordVersions        RecordVersion[]
   settings              Settings?
@@ -77,16 +76,11 @@ model License {
   medicines             Medicine[]
   suggestions           Suggestion[]
   investigationPrices   InvestigationPrice[]
-
-  @@map("licenses")
-  labVendors            LabVendor[]
-  labVendorPrices       LabVendorPrice[]
-  labCaseEvents         LabCaseEvent[]
-  labPayments           LabPayment[]
-  labPaymentAllocations LabPaymentAllocation[]
   subscriptions         Subscription[]
   platformInvoices      PlatformInvoice[]
   platformPayments      PlatformPayment[]
+
+  @@map("licenses")
 }
 
 // ==================== CHAMBERS ====================
@@ -118,13 +112,11 @@ model Chamber {
   inventoryItems InventoryItem[]
   stockIssued    StockIssued[]
   expenses       Expense[]
-  labCases       LabCase[]
 
   license License @relation(fields: [licenseId], references: [id], onDelete: Restrict)
 
   @@index([licenseId])
   @@map("chambers")
-  labPayments    LabPayment[]
 }
 
 // Many-to-many: which doctors practice at which chambers
@@ -190,6 +182,10 @@ model User {
   picture                String?    @default("default-avatar.png")
   userType               UserType   @map("user_type")
   designation            String?
+  // What a doctor charges per visit type; 0 means no consultation bill for that visit
+  consultationFee        Decimal    @default(0) @map("consultation_fee") @db.Decimal(10, 2)
+  followUpFee            Decimal    @default(0) @map("follow_up_fee") @db.Decimal(10, 2)
+  reportFee              Decimal    @default(0) @map("report_fee") @db.Decimal(10, 2)
   doctorId               Int?       @map("doctor_id")
   status                 UserStatus @default(active)
   subscriptionPlan       String?    @default("free") @map("subscription_plan")
@@ -223,7 +219,6 @@ model User {
   staffChambers        StaffChamber[]         @relation("StaffChambers")
   templates            PrescriptionTemplate[] @relation("UserTemplates")
   ownedChambers        Chamber[]              @relation("ChamberOwner")
-  labCases             LabCase[]              @relation("LabCaseDoctor")
   suggestions          Suggestion[]           @relation("DoctorSuggestions")
 
   license License? @relation(fields: [licenseId], references: [id], onDelete: Restrict)
@@ -234,31 +229,31 @@ model User {
 
 // ==================== PATIENTS ====================
 model Patient {
-  id         Int       @id @default(autoincrement())
+  id               Int       @id @default(autoincrement())
   // Number shown to the clinic and printed: counts from 1 within each license
-  patientNo  Int       @map("patient_no")
+  patientNo        Int       @map("patient_no")
   // The clinic (license) this row belongs to
-  licenseId  Int       @default(dbgenerated("missing_license_id()")) @map("license_id")
-  name       String
-  phone      String?
-  email      String?
-  gender     String?
-  dob        DateTime? @map("date_of_birth")
-  age        Int?      @map("age_years")
-  bloodGroup String?   @map("blood_group")
-  address    String?
-  occupation String?
+  licenseId        Int       @default(dbgenerated("missing_license_id()")) @map("license_id")
+  name             String
+  phone            String?
+  email            String?
+  gender           String?
+  dob              DateTime? @map("date_of_birth")
+  age              Int?      @map("age_years")
+  bloodGroup       String?   @map("blood_group")
+  address          String?
+  occupation       String?
   // Medicines the patient already takes and drug allergies, checked against each new prescription
-  currentMedicines String[] @default([]) @map("current_medicines")
-  drugAllergies    String[] @default([]) @map("drug_allergies")
+  currentMedicines String[]  @default([]) @map("current_medicines")
+  drugAllergies    String[]  @default([]) @map("drug_allergies")
   // "pregnant" | "breastfeeding" | null, and when it was recorded (it does not stay true for ever)
   pregnancyStatus  String?   @map("pregnancy_status")
   pregnancyNotedAt DateTime? @map("pregnancy_noted_at")
-  picture    String?   @default("default-patient.png")
-  createdBy  Int       @map("created_by")
-  deletedAt  DateTime? @map("deleted_at") // soft delete: medical and financial records must be kept
-  createdAt  DateTime  @default(now()) @map("created_at")
-  updatedAt  DateTime  @updatedAt @map("updated_at")
+  picture          String?   @default("default-patient.png")
+  createdBy        Int       @map("created_by")
+  deletedAt        DateTime? @map("deleted_at") // soft delete: medical and financial records must be kept
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
 
   // Relations
   creator      User          @relation("PatientCreator", fields: [createdBy], references: [id])
@@ -267,7 +262,6 @@ model Patient {
   // Creative Ledger relations
   patientLedger       PatientLedger?
   bills               Bill[]
-  labCases            LabCase[]
   paymentTransactions PaymentTransaction[]
   billAdjustments     BillAdjustment[]
   writeOffs           WriteOff[]
@@ -307,7 +301,6 @@ model Appointment {
   chamber      Chamber?            @relation(fields: [chamberId], references: [id])
   prescription Prescription?
   bills        Bill[]              @relation("BillAppointment")
-  labCases     LabCase[]
   shares       PrescriptionShare[]
 
   license License @relation(fields: [licenseId], references: [id], onDelete: Restrict)
@@ -323,7 +316,6 @@ model Appointment {
 }
 
 // ==================== PRESCRIPTIONS ====================
-// treatmentPlans is an array of objects: {ult, urt, llt, lrt, dental_diagnosis, treatment_plan}
 // medicines is an array of objects: {name, dosage_type, dose, duration, meal, others_instruction}
 // suggestions is an array of objects: {name, type}
 model Prescription {
@@ -333,22 +325,17 @@ model Prescription {
   appointmentId   Int       @unique @map("appointment_id")
   chiefComplaints String[]  @default([]) @map("chief_complaints")
   systemicAlerts  String[]  @default([]) @map("systemic_alerts")
-  dentalHistory   String[]  @default([]) @map("dental_history")
-  investigations  Json      @default("[]") // [{ name, teeth: number[], region? }], see src/lib/investigations.ts
+  investigations  Json      @default("[]") // [{ name, result?, doneHere? }], see src/lib/investigations.ts
   diagnosis       String[]  @default([])
   onExamination   String[]  @default([]) @map("on_examination")
   vitals          Json? // { bp, pulse, temperature, bloodSugar, weight }, see src/lib/prescription-extras.ts
   referral        Json? // { to, specialty, reason }
   anaesthetic     Json? // { agent, cartridges, volume, note }: the local anaesthetic given, see src/lib/rx-safety.ts
   specialNote     String?   @map("special_note")
-  treatmentPlans  Json?     @map("treatment_plans")
   medicines       Json?
   medicineHistory Json?     @map("medicine_history")
   suggestions     Json?
-  teethDrawing    String?   @map("teeth_drawing")
-  teethType       String?   @default("Permanent") @map("teeth_type")
   department      Json?
-  planRecords     Json?     @map("plan_records")
   nextVisitDate   DateTime? @map("next_visit_date")
   createdAt       DateTime  @default(now()) @map("created_at")
   updatedAt       DateTime  @updatedAt @map("updated_at")
@@ -420,20 +407,10 @@ model SystemicAlert {
   @@map("systemic_alerts")
 }
 
-model DentalHistory {
+model Investigation {
   id       Int     @id @default(autoincrement())
   name     String
-  // The group it is listed under in the prescription editor (e.g. "Pain"); optional
   category String?
-
-  @@map("dental_history")
-}
-
-model Investigation {
-  id        Int    @id @default(autoincrement())
-  name      String
-  toothMode String @default("none") @map("tooth_mode") // none | teeth | jaw
-  category  String?
 
   // Whether a clinic does the test itself and what it charges: per clinic, in InvestigationPrice
   prices InvestigationPrice[]
@@ -448,7 +425,7 @@ model InvestigationPrice {
   licenseId       Int      @default(dbgenerated("missing_license_id()")) @map("license_id")
   investigationId Int      @map("investigation_id")
   inChamber       Boolean  @default(false) @map("in_chamber")
-  price           Decimal  @default(0) @db.Decimal(12, 2) // charge for one (per tooth for tooth X-rays)
+  price           Decimal  @default(0) @db.Decimal(12, 2) // charge for one test
   updatedAt       DateTime @updatedAt @map("updated_at")
 
   license       License       @relation(fields: [licenseId], references: [id], onDelete: Restrict)
@@ -464,22 +441,6 @@ model Diagnosis {
   category String?
 
   @@map("diagnosis")
-}
-
-model TreatmentPlan {
-  id       Int     @id @default(autoincrement())
-  name     String
-  category String?
-
-  @@map("treatment_plans")
-}
-
-model TreatmentPlanRecordsSet {
-  id   Int    @id @default(autoincrement())
-  name String
-  type String @default("plan")
-
-  @@map("treatment_plan_records_sets")
 }
 
 model Medicine {
@@ -651,7 +612,7 @@ model Settings {
   // One settings row per clinic
   licenseId        Int      @unique @default(dbgenerated("missing_license_id()")) @map("license_id")
   userId           Int?     @unique @map("user_id")
-  companyName      String   @default("Dental Clinic") @map("company_name")
+  companyName      String   @default("Medical Clinic") @map("company_name")
   companyTagline   String?  @map("company_tagline")
   printHeader      String?  @map("print_header")
   printHeaderLeft  String?  @map("print_header_left")
@@ -724,7 +685,6 @@ model Bill {
 
   // Treatment details
   treatmentType        String    @map("treatment_type") // RootCanal, Filling, Cleaning, etc.
-  treatmentTeeth       String?   @map("treatment_teeth") // "11,12,13"
   treatmentDescription String    @map("treatment_description")
   treatmentStartDate   DateTime  @map("treatment_start_date")
   treatmentEndDate     DateTime? @map("treatment_end_date")
@@ -1024,179 +984,6 @@ model Expense {
   @@map("expenses")
 }
 
-/// Work sent to a dental lab (crown, bridge, denture...) and its way back to the patient.
-model LabCase {
-  id            Int       @id @default(autoincrement())
-  // The clinic (license) this row belongs to
-  licenseId     Int       @default(dbgenerated("missing_license_id()")) @map("license_id")
-  // LAB-1, LAB-2 ... counted per clinic
-  caseNo        Int       @map("case_no")
-  patientId     Int       @map("patient_id")
-  doctorId      Int       @map("doctor_id")
-  appointmentId Int?      @map("appointment_id")
-  chamberId     Int?      @map("chamber_id")
-  vendorId      Int       @map("vendor_id")
-  work          String
-  teeth         String    @default("")
-  shade         String?
-  instructions  String?
-  /// The agreed price of the work
-  cost          Decimal   @default(0) @db.Decimal(12, 2)
-  /// Added by charged remakes
-  extraCharges  Decimal   @default(0) @map("extra_charges") @db.Decimal(12, 2)
-  /// What a cancelled case still costs (work the lab had started); empty unless cancelled
-  cancelCharge  Decimal?  @map("cancel_charge") @db.Decimal(12, 2)
-  /// What the clinic owes the lab for this case: cost + extra charges, or the cancel charge
-  payable       Decimal   @default(0) @db.Decimal(12, 2)
-  /// Paid so far: the sum of this case's payment allocations
-  paid          Decimal   @default(0) @db.Decimal(12, 2)
-  /// sent | trial | received | fitted | cancelled
-  status        String    @default("sent")
-  sentDate      DateTime  @map("sent_date")
-  dueDate       DateTime? @map("due_date")
-  receivedDate  DateTime? @map("received_date")
-  fittedDate    DateTime? @map("fitted_date")
-  remakeCount   Int       @default(0) @map("remake_count")
-  remakeReason  String?   @map("remake_reason")
-  createdBy     Int?      @map("created_by")
-  createdAt     DateTime  @default(now()) @map("created_at")
-  updatedAt     DateTime  @updatedAt @map("updated_at")
-
-  patient     Patient                @relation(fields: [patientId], references: [id], onDelete: Restrict)
-  doctor      User                   @relation("LabCaseDoctor", fields: [doctorId], references: [id], onDelete: Restrict)
-  appointment Appointment?           @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
-  chamber     Chamber?               @relation(fields: [chamberId], references: [id], onDelete: SetNull)
-  vendor      LabVendor              @relation(fields: [vendorId], references: [id], onDelete: Restrict)
-  events      LabCaseEvent[]
-  allocations LabPaymentAllocation[]
-
-  license License @relation(fields: [licenseId], references: [id], onDelete: Restrict)
-
-  @@unique([licenseId, caseNo])
-  @@index([status, dueDate])
-  @@index([patientId])
-  @@index([chamberId, sentDate])
-  @@index([vendorId, sentDate])
-  @@map("lab_cases")
-}
-
-/// A dental lab the clinic sends work to
-model LabVendor {
-  id            Int      @id @default(autoincrement())
-  // The clinic (license) this row belongs to
-  licenseId     Int      @default(dbgenerated("missing_license_id()")) @map("license_id")
-  name          String
-  contactPerson String?  @map("contact_person")
-  phone         String?
-  address       String?
-  notes         String?
-  isActive      Boolean  @default(true) @map("is_active")
-  createdAt     DateTime @default(now()) @map("created_at")
-  updatedAt     DateTime @updatedAt @map("updated_at")
-
-  prices   LabVendorPrice[]
-  cases    LabCase[]
-  payments LabPayment[]
-
-  license License @relation(fields: [licenseId], references: [id], onDelete: Restrict)
-
-  @@unique([licenseId, name])
-  @@map("lab_vendors")
-}
-
-/// A lab's usual price for one kind of work, per unit (tooth)
-model LabVendorPrice {
-  id        Int     @id @default(autoincrement())
-  // The clinic (license) this row belongs to
-  licenseId Int     @default(dbgenerated("missing_license_id()")) @map("license_id")
-  vendorId  Int     @map("vendor_id")
-  work      String
-  price     Decimal @db.Decimal(12, 2)
-
-  vendor LabVendor @relation(fields: [vendorId], references: [id], onDelete: Cascade)
-
-  license License @relation(fields: [licenseId], references: [id], onDelete: Restrict)
-
-  @@unique([vendorId, work])
-  @@index([licenseId])
-  @@map("lab_vendor_prices")
-}
-
-/// One step in a lab case's life: sent, back for trial, received, fitted, remake, cancelled, paid ...
-model LabCaseEvent {
-  id        Int      @id @default(autoincrement())
-  // The clinic (license) this row belongs to
-  licenseId Int      @default(dbgenerated("missing_license_id()")) @map("license_id")
-  caseId    Int      @map("case_id")
-  action    String
-  note      String?
-  amount    Decimal? @db.Decimal(12, 2)
-  createdBy Int?     @map("created_by")
-  createdAt DateTime @default(now()) @map("created_at")
-
-  labCase LabCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
-
-  license License @relation(fields: [licenseId], references: [id], onDelete: Restrict)
-
-  @@index([caseId, createdAt])
-  @@index([licenseId])
-  @@map("lab_case_events")
-}
-
-/// Money paid to a lab. Applied to its cases oldest first; anything left over is credit.
-model LabPayment {
-  id            Int       @id @default(autoincrement())
-  // The clinic (license) this row belongs to
-  licenseId     Int       @default(dbgenerated("missing_license_id()")) @map("license_id")
-  vendorId      Int       @map("vendor_id")
-  // Where the money was paid from; credit not yet applied to a case counts here
-  chamberId     Int?      @map("chamber_id")
-  date          DateTime
-  amount        Decimal   @db.Decimal(12, 2)
-  /// Applied to cases so far; amount - allocated is credit with the lab
-  allocated     Decimal   @default(0) @db.Decimal(12, 2)
-  method        String    @default("Cash")
-  reference     String?
-  note          String?
-  createdBy     Int?      @map("created_by")
-  createdAt     DateTime  @default(now()) @map("created_at")
-  reversedAt    DateTime? @map("reversed_at")
-  reversedBy    Int?      @map("reversed_by")
-  reverseReason String?   @map("reverse_reason")
-
-  vendor      LabVendor              @relation(fields: [vendorId], references: [id], onDelete: Restrict)
-  chamber     Chamber?               @relation(fields: [chamberId], references: [id], onDelete: SetNull)
-  allocations LabPaymentAllocation[]
-
-  license License @relation(fields: [licenseId], references: [id], onDelete: Restrict)
-
-  @@index([licenseId])
-  @@index([vendorId, date])
-  @@index([date])
-  @@map("lab_payments")
-}
-
-/// The part of a payment that pays one case
-model LabPaymentAllocation {
-  id        Int      @id @default(autoincrement())
-  // The clinic (license) this row belongs to
-  licenseId Int      @default(dbgenerated("missing_license_id()")) @map("license_id")
-  paymentId Int      @map("payment_id")
-  caseId    Int      @map("case_id")
-  amount    Decimal  @db.Decimal(12, 2)
-  createdAt DateTime @default(now()) @map("created_at")
-
-  payment LabPayment @relation(fields: [paymentId], references: [id], onDelete: Cascade)
-  labCase LabCase    @relation(fields: [caseId], references: [id], onDelete: Restrict)
-
-  license License @relation(fields: [licenseId], references: [id], onDelete: Restrict)
-
-  @@unique([paymentId, caseId])
-  @@index([caseId])
-  @@index([licenseId])
-  @@map("lab_payment_allocations")
-}
-
 /// A private link that lets a patient open and download one prescription without signing in.
 model PrescriptionShare {
   id            Int       @id @default(autoincrement())
@@ -1248,24 +1035,24 @@ model Package {
 /// A package applied to a clinic for a period. Keeps the terms as sold, so later changes to the
 /// package do not change what the clinic bought.
 model Subscription {
-  id           Int       @id @default(autoincrement())
-  licenseId    Int       @map("license_id")
-  packageId    Int?      @map("package_id")
-  packageName  String    @map("package_name")
-  price        Decimal   @default(0) @db.Decimal(12, 2)
-  startDate    DateTime  @map("start_date")
+  id          Int       @id @default(autoincrement())
+  licenseId   Int       @map("license_id")
+  packageId   Int?      @map("package_id")
+  packageName String    @map("package_name")
+  price       Decimal   @default(0) @db.Decimal(12, 2)
+  startDate   DateTime  @map("start_date")
   /// Empty for lifetime
-  endDate      DateTime? @map("end_date")
-  maxChambers  Int?      @map("max_chambers")
-  maxUsers     Int?      @map("max_users")
-  maxPatients  Int?      @map("max_patients")
-  allFeatures  Boolean   @default(true) @map("all_features")
-  features     String[]  @default([])
+  endDate     DateTime? @map("end_date")
+  maxChambers Int?      @map("max_chambers")
+  maxUsers    Int?      @map("max_users")
+  maxPatients Int?      @map("max_patients")
+  allFeatures Boolean   @default(true) @map("all_features")
+  features    String[]  @default([])
   /// new | renewal | upgrade | change | trial | legacy
-  kind         String    @default("new")
-  note         String?
-  createdBy    Int?      @map("created_by")
-  createdAt    DateTime  @default(now()) @map("created_at")
+  kind        String    @default("new")
+  note        String?
+  createdBy   Int?      @map("created_by")
+  createdAt   DateTime  @default(now()) @map("created_at")
 
   license License  @relation(fields: [licenseId], references: [id], onDelete: Restrict)
   package Package? @relation(fields: [packageId], references: [id], onDelete: SetNull)
@@ -1276,9 +1063,9 @@ model Subscription {
 
 /// Settings for the whole platform (one row)
 model PlatformSettings {
-  id        Int      @id @default(1)
+  id             Int      @id @default(1)
   /// Days a clinic keeps working normally after its subscription ends, before it turns read-only
-  graceDays Int      @default(7) @map("grace_days")
+  graceDays      Int      @default(7) @map("grace_days")
   // Shown on invoices and receipts sent to clinics
   companyName    String?  @map("company_name")
   companyAddress String?  @map("company_address")
@@ -1287,7 +1074,7 @@ model PlatformSettings {
   /// How to pay: bKash number, bank account... printed on invoices
   paymentNote    String?  @map("payment_note")
   invoiceDueDays Int      @default(7) @map("invoice_due_days")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
 
   @@map("platform_settings")
 }
@@ -1426,29 +1213,29 @@ model Announcement {
 /// The medicine database every clinic reads: one row per line of the imported file, with the
 /// file's 21 columns exactly as given. Only the super admin imports it; nobody edits a row.
 model DrugBrand {
-  id                 Int     @id @default(autoincrement())
-  importId           Int     @map("import_id")
-  brandName          String  @map("brand_name")
-  fullName           String  @map("full_name")
-  genericName        String  @map("generic_name")
-  strength           String  @default("")
-  dosageForm         String  @default("") @map("dosage_form")
-  manufacturer       String  @default("")
-  priceBdt           String  @default("") @map("price_bdt")
-  packSize           String  @default("") @map("pack_size")
-  indications        String  @default("")
-  adultDose          String  @default("") @map("adult_dose")
-  childDose          String  @default("") @map("child_dose")
-  renalDose          String  @default("") @map("renal_dose")
-  administration     String  @default("")
-  contraIndications  String  @default("") @map("contra_indications")
-  precautions        String  @default("")
-  pregnancyLactation String  @default("") @map("pregnancy_lactation")
-  interactions       String  @default("")
-  adverseEffects     String  @default("") @map("adverse_effects")
-  mechanismOfAction  String  @default("") @map("mechanism_of_action")
-  note               String  @default("")
-  availableAs        String  @default("") @map("available_as")
+  id                 Int    @id @default(autoincrement())
+  importId           Int    @map("import_id")
+  brandName          String @map("brand_name")
+  fullName           String @map("full_name")
+  genericName        String @map("generic_name")
+  strength           String @default("")
+  dosageForm         String @default("") @map("dosage_form")
+  manufacturer       String @default("")
+  priceBdt           String @default("") @map("price_bdt")
+  packSize           String @default("") @map("pack_size")
+  indications        String @default("")
+  adultDose          String @default("") @map("adult_dose")
+  childDose          String @default("") @map("child_dose")
+  renalDose          String @default("") @map("renal_dose")
+  administration     String @default("")
+  contraIndications  String @default("") @map("contra_indications")
+  precautions        String @default("")
+  pregnancyLactation String @default("") @map("pregnancy_lactation")
+  interactions       String @default("")
+  adverseEffects     String @default("") @map("adverse_effects")
+  mechanismOfAction  String @default("") @map("mechanism_of_action")
+  note               String @default("")
+  availableAs        String @default("") @map("available_as")
 
   @@index([importId])
   @@map("drug_brands")
@@ -1500,11 +1287,11 @@ model ConditionRule {
 
 /// One row: when the interaction lists were last imported, so browsers know to fetch them again.
 model InteractionImport {
-  id         Int      @id @default(autoincrement())
-  groupRows  Int      @default(0) @map("group_rows")
-  ruleRows   Int      @default(0) @map("rule_rows")
-  createdBy  Int?     @map("created_by")
-  createdAt  DateTime @default(now()) @map("created_at")
+  id        Int      @id @default(autoincrement())
+  groupRows Int      @default(0) @map("group_rows")
+  ruleRows  Int      @default(0) @map("rule_rows")
+  createdBy Int?     @map("created_by")
+  createdAt DateTime @default(now()) @map("created_at")
 
   @@map("interaction_imports")
 }

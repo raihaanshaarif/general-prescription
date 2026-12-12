@@ -10,7 +10,7 @@ const LISTS = {
   "on-examination": rawPrisma.examinationFinding,
   "systemic-alerts": rawPrisma.systemicAlert,
   "medical-history": rawPrisma.systemicAlert,
-  "dental-history": rawPrisma.dentalHistory,
+  diagnosis: rawPrisma.diagnosis,
   investigations: rawPrisma.investigation,
 } as const;
 
@@ -43,7 +43,7 @@ const bodySchema = z.object({
  *
  * Dose, meal, duration and advice lists take a language per row ("en"/"English" or
  * "bn"/"Bangla"; left empty, the language the name is written in). A name counts as already
- * there only in the same language. Advice takes its group (oral_hygiene, dietary ...) from the
+ * there only in the same language. Advice takes its group (general, dietary ...) from the
  * category column.
  */
 export async function POST(req: NextRequest, props: { params: Promise<{ entity: string }> }) {

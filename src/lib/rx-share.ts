@@ -54,24 +54,20 @@ export async function loadPaper(appointmentId: number) {
   const data: PrescriptionData = {
     chiefComplaints: p.chiefComplaints,
     medicalHistory: p.systemicAlerts,
-    dentalHistory: (p as any).dentalHistory || [],
     investigations: normalizeInvestigations(p.investigations),
     onExamination: p.onExamination ?? [],
+    diagnosis: p.diagnosis ?? [],
     vitals: normalizeVitals(p.vitals),
     referral: normalizeReferral(p.referral),
     specialNote: p.specialNote ?? "",
-    treatmentPlans: (p.treatmentPlans as any) || [],
     medicines: (p.medicines as any) || [],
     medicineHistory: (p.medicineHistory as any) || [],
     suggestions: (p.suggestions as any) || [],
-    teethDrawing: p.teethDrawing || "",
-    teethType: (p.teethType as any) || "Permanent",
     department: (p.department as any) || {},
-    planRecords: (p.planRecords as any) || {},
     nextVisitDate: p.nextVisitDate?.toISOString().split("T")[0] || "",
   };
   return {
-    clinic: settings?.companyName || "Dental Clinic",
+    clinic: settings?.companyName || "Medical Clinic",
     patient: {
       id: a.patient.id,
       patientNo: a.patient.patientNo,

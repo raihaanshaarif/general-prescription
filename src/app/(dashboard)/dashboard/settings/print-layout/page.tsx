@@ -248,7 +248,7 @@ export default function PrintLayoutPage() {
             )}
           </div>
 
-          {data?.doctorId && (
+          {data?.doctorId && RX_LANGUAGES.length > 1 && (
             <div className={`${cardClass} p-5`}>
               <label className="form-label" htmlFor="pl-language">Prescription language</label>
               <div className="flex flex-col md:flex-row md:items-center gap-3">
@@ -379,7 +379,7 @@ export default function PrintLayoutPage() {
                         key={`right-${editorKey}`}
                         content={layout.printHeaderRight}
                         onChange={(html) => setLayout((l) => ({ ...l, printHeaderRight: html }))}
-                        placeholder="e.g. Dental Care Clinic&#10;BMDC Reg: No.A 32538&#10;Phone: 01700000000"
+                        placeholder="e.g. Medical Care Clinic&#10;BMDC Reg: No.A 32538&#10;Phone: 01700000000"
                       />
                     </div>
                   </div>

@@ -14,11 +14,28 @@ import { dateStamp } from "@/lib/clinic-time";
  */
 export async function syncInvestigationBill(appointmentId: number, patientId: number, items: InvestigationItem[]) {
   const billed = items.filter((item) => item.doneHere);
-  const subtotal = roundCurrency(investigationBillTotal(billed));
+  const description = billed.map(formatInvestigation).join("; ");
+  await syncVisitBill(appointmentId, patientId, "investigation", investigationBillTotal(billed), description);
+}
+
+const BILL_PREFIX = { investigation: "INV", consultation: "CON" } as const;
+
+/**
+ * Keeps one bill of the given kind on a visit at `amount`. An amount of 0 removes
+ * the bill unless money was already collected or adjusted against it.
+ */
+export async function syncVisitBill(
+  appointmentId: number,
+  patientId: number,
+  kind: keyof typeof BILL_PREFIX,
+  amount: number,
+  description: string
+) {
+  const subtotal = roundCurrency(amount);
 
   await prisma.$transaction(async (tx) => {
     const existingBill = await tx.bill.findFirst({
-      where: { appointmentId, treatmentType: "investigation" },
+      where: { appointmentId, treatmentType: kind },
     });
     if (!existingBill && subtotal <= 0) return;
 
@@ -42,8 +59,7 @@ export async function syncInvestigationBill(appointmentId: number, patientId: nu
       return;
     }
 
-    const treatmentDescription = billed.map(formatInvestigation).join("; ").slice(0, 500);
-    const treatmentTeeth = Array.from(new Set(billed.flatMap((item) => item.teeth))).join(",");
+    const treatmentDescription = description.slice(0, 500);
 
     if (existingBill) {
       const paidAmount = roundCurrency(Number(existingBill.paidAmount));
@@ -63,7 +79,6 @@ export async function syncInvestigationBill(appointmentId: number, patientId: nu
       await tx.bill.update({
         where: { id: existingBill.id },
         data: {
-          treatmentTeeth,
           treatmentDescription,
           subtotal,
           discountType: "fixed",
@@ -75,7 +90,7 @@ export async function syncInvestigationBill(appointmentId: number, patientId: nu
       });
     } else {
       const billDate = new Date();
-      const billPrefix = `INV-${dateStamp(billDate)}`;
+      const billPrefix = `${BILL_PREFIX[kind]}-${dateStamp(billDate)}`;
       const lastBill = await tx.bill.findFirst({
         where: { billNumber: { startsWith: billPrefix } },
         orderBy: { billNumber: "desc" },
@@ -88,8 +103,7 @@ export async function syncInvestigationBill(appointmentId: number, patientId: nu
           patientId,
           ledgerId: ledger.id,
           appointmentId,
-          treatmentType: "investigation",
-          treatmentTeeth,
+          treatmentType: kind,
           treatmentDescription,
           treatmentStartDate: billDate,
           subtotal,
@@ -105,4 +119,30 @@ export async function syncInvestigationBill(appointmentId: number, patientId: nu
 
     await syncLedgerTotals(tx, ledger.id);
   });
+}
+
+const VISIT_LABEL: Record<string, string> = { new: "New visit", follow_up: "Follow-up", report: "Report showing" };
+
+/**
+ * Keeps a visit's consultation bill at the doctor's fee for its visit type.
+ * A cancelled visit, or a fee of 0, has no consultation bill.
+ */
+export async function syncConsultationBill(appointmentId: number) {
+  const appt = await prisma.appointment.findUnique({
+    where: { id: appointmentId },
+    select: {
+      patientId: true,
+      visitType: true,
+      status: true,
+      doctor: { select: { firstName: true, lastName: true, consultationFee: true, followUpFee: true, reportFee: true } },
+    },
+  });
+  if (!appt) return;
+  const d = appt.doctor;
+  const fee =
+    appt.status === "Cancelled"
+      ? 0
+      : Number(appt.visitType === "follow_up" ? d.followUpFee : appt.visitType === "report" ? d.reportFee : d.consultationFee);
+  const description = `Consultation (${VISIT_LABEL[appt.visitType] ?? appt.visitType}) - ${`${d.firstName} ${d.lastName}`.trim()}`;
+  await syncVisitBill(appointmentId, appt.patientId, "consultation", fee, description);
 }

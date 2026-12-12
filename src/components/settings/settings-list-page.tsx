@@ -6,7 +6,6 @@ import { useState, useEffect } from "react";
 import { Plus, Trash2, Settings, ArrowRight } from "lucide-react";
 import { motion, type Variants } from "motion/react";
 import { Pagination, usePagination } from "@/components/pagination";
-import { INVESTIGATION_TOOTH_MODES, type InvestigationToothMode } from "@/lib/investigations";
 import type { ItemScope } from "@/lib/shared-lists";
 import { useListAccess, scopeLabel } from "@/components/settings/use-list-access";
 import { LANGUAGE_LISTS, type RxLanguage } from "@/lib/rx-language";
@@ -43,8 +42,8 @@ interface SettingsListPageProps {
   entity: string;
   hasType?: boolean;
   typeOptions?: string[];
-  /** Investigations only: lets each item choose whether the Rx editor asks for teeth or a jaw. */
-  hasToothMode?: boolean;
+  /** Investigations only: whether the chamber does each test itself, and its price. */
+  hasBilling?: boolean;
 }
 
 interface Item {
@@ -52,7 +51,6 @@ interface Item {
   name: string;
   type?: string;
   category?: string | null;
-  toothMode?: string;
   inChamber?: boolean;
   price?: number | string;
   /** From the list API: whose the item is, and whether this user may delete it */
@@ -67,12 +65,11 @@ export function SettingsListPage({
   entity,
   hasType = false,
   typeOptions = [],
-  hasToothMode = false,
+  hasBilling = false,
 }: SettingsListPageProps) {
   const [items, setItems] = useState<Item[]>([]);
   const [newName, setNewName] = useState("");
   const [newType, setNewType] = useState("");
-  const [newToothMode, setNewToothMode] = useState<InvestigationToothMode>("none");
   // Lists with groups: the group of the item being added, and the group shown
   const grouped = GROUPED_LISTS.includes(entity);
   const [newGroup, setNewGroup] = useState("");
@@ -119,7 +116,6 @@ export function SettingsListPage({
 
     const body: any = { name: newName.trim() };
     if (hasType && newType) body.type = newType;
-    if (hasToothMode) body.toothMode = newToothMode;
     if (grouped && newGroup.trim()) body.category = newGroup.trim();
     if (byLanguage) body.language = language;
     else if (languageList && newLanguage) body.language = newLanguage;
@@ -136,18 +132,7 @@ export function SettingsListPage({
 
     setNewName("");
     setNewType("");
-    setNewToothMode("none");
     fetchItems();
-  };
-
-  const handleToothModeChange = async (id: number, toothMode: InvestigationToothMode) => {
-    setItems((prev) => prev.map((item) => (item.id === id ? { ...item, toothMode } : item)));
-    const res = await fetch(`/api/settings/${entity}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, toothMode }),
-    });
-    if (!res.ok) fetchItems();
   };
 
   // Investigations: whether the chamber does the test itself, and what it charges
@@ -288,20 +273,6 @@ export function SettingsListPage({
                   </datalist>
                 </>
               )}
-              {hasToothMode && (
-                <select
-                  value={newToothMode}
-                  onChange={(e) => setNewToothMode(e.target.value as InvestigationToothMode)}
-                  className="form-input w-auto h-10"
-                  aria-label="Teeth on prescription"
-                >
-                  {INVESTIGATION_TOOTH_MODES.map((m) => (
-                    <option key={m.value} value={m.value}>
-                      {m.label}
-                    </option>
-                  ))}
-                </select>
-              )}
               <motion.button
                 type="submit"
                 whileHover={{ scale: 1.03 }}
@@ -377,10 +348,10 @@ export function SettingsListPage({
                   )}
                 </div>
                 <div className="flex items-center gap-2">
-                {hasToothMode && access.canSetPrices && (
+                {hasBilling && access.canSetPrices && (
                   <label
                     className="flex items-center gap-1.5 text-xs text-slate-600 whitespace-nowrap cursor-pointer"
-                    title="Turn on for tests the chamber does itself, such as a portable X-ray. Only these can be billed."
+                    title="Turn on for tests the chamber does itself, such as a blood sugar test or ECG. Only these can be billed."
                   >
                     <input
                       type="checkbox"
@@ -391,7 +362,7 @@ export function SettingsListPage({
                     In chamber
                   </label>
                 )}
-                {hasToothMode && access.canSetPrices && item.inChamber && (
+                {hasBilling && access.canSetPrices && item.inChamber && (
                   <div className="flex items-center gap-1">
                     <span className="text-xs text-slate-400">৳</span>
                     <input
@@ -409,31 +380,11 @@ export function SettingsListPage({
                         if (e.key === "Enter") (e.target as HTMLInputElement).blur();
                       }}
                       placeholder="Price"
-                      aria-label={`Price for ${item.name}${item.toothMode === "teeth" ? " per tooth" : ""}`}
-                      title={item.toothMode === "teeth" ? "Price per tooth" : "Price"}
+                      aria-label={`Price for ${item.name}`}
+                      title="Price"
                       className="form-input w-24 h-8 py-0 text-xs"
                     />
-                    {item.toothMode === "teeth" && <span className="text-[11px] text-slate-400 whitespace-nowrap">per tooth</span>}
                   </div>
-                )}
-                {hasToothMode && !access.manageShared && (
-                  <span className="text-xs text-slate-500 whitespace-nowrap">
-                    {INVESTIGATION_TOOTH_MODES.find((m) => m.value === (item.toothMode ?? "none"))?.label}
-                  </span>
-                )}
-                {hasToothMode && access.manageShared && (
-                  <select
-                    value={item.toothMode ?? "none"}
-                    onChange={(e) => handleToothModeChange(item.id, e.target.value as InvestigationToothMode)}
-                    className="form-input w-auto h-8 py-0 text-xs"
-                    aria-label={`Teeth on prescription for ${item.name}`}
-                  >
-                    {INVESTIGATION_TOOTH_MODES.map((m) => (
-                      <option key={m.value} value={m.value}>
-                        {m.label}
-                      </option>
-                    ))}
-                  </select>
                 )}
                 {item.canEdit !== false && (
                 <button

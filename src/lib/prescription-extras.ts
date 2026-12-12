@@ -28,40 +28,46 @@ export const VITAL_FIELDS: { key: keyof Vitals; label: string; unit: string; pla
 ];
 
 export const REFERRAL_SPECIALTIES = [
-  "Oral & Maxillofacial Surgery",
-  "Orthodontics",
-  "Endodontics",
-  "Periodontics",
-  "Prosthodontics",
-  "Pediatric Dentistry",
-  "Oral Medicine",
   "Medicine",
   "Cardiology",
   "Endocrinology",
+  "Gastroenterology",
+  "Nephrology",
+  "Neurology",
+  "Respiratory Medicine",
+  "General Surgery",
+  "Orthopaedics",
+  "Gynaecology & Obstetrics",
+  "Paediatrics",
   "ENT",
+  "Ophthalmology",
+  "Dermatology",
+  "Psychiatry",
+  "Dentistry",
 ];
 
 // Common findings offered as suggestions; any text can be typed instead.
 export const ON_EXAMINATION_OPTIONS = [
-  "Deep carious lesion",
-  "Tender on percussion (TOP)",
-  "Mobility Grade I",
-  "Mobility Grade II",
-  "Mobility Grade III",
-  "Gingival swelling",
-  "Extraoral swelling",
-  "Pus discharge",
-  "Sinus tract",
-  "Bleeding on probing",
-  "Calculus present",
-  "Periodontal pocket",
-  "Gingival recession",
-  "Fractured tooth",
-  "Impacted tooth",
-  "Root stump",
-  "Restricted mouth opening",
+  "Anaemia: absent",
+  "Anaemia: present",
+  "Jaundice: absent",
+  "Jaundice: present",
+  "Oedema: absent",
+  "Oedema: present",
+  "Cyanosis: absent",
+  "Dehydration: present",
   "Lymphadenopathy",
-  "Ulcer",
+  "Chest: clear",
+  "Crepitations",
+  "Wheeze",
+  "Heart: S1 + S2 normal",
+  "Murmur",
+  "Abdomen: soft, non-tender",
+  "Tenderness in epigastrium",
+  "Hepatomegaly",
+  "Splenomegaly",
+  "Throat: congested",
+  "Tonsils: enlarged",
 ];
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -100,7 +106,7 @@ export function hasReferral(r: Referral): boolean {
   return Boolean(r.to.trim() || r.specialty.trim() || r.reason.trim());
 }
 
-/** "Dr. Karim, Dhaka Dental College (Oral & Maxillofacial Surgery)", or just the specialty. */
+/** "Dr. Karim, Dhaka Medical College (Cardiology)", or just the specialty. */
 export function formatReferralTarget(r: Referral): string {
   const to = r.to.trim();
   const specialty = r.specialty.trim();

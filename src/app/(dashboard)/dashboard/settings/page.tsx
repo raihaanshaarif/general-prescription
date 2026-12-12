@@ -20,7 +20,7 @@ const GROUPS: { title: string; entries: Entry[] }[] = [
       {
         title: "Prescription Data",
         href: "/dashboard/settings/prescription-data",
-        hint: "Complaints, alerts, history, investigations, diagnoses, treatments, medicines, doses, meal and duration options, advice, templates",
+        hint: "Complaints, alerts, history, investigations, diagnoses, medicines, doses, meal and duration options, advice, templates",
         icon: ClipboardList,
       },
     ],

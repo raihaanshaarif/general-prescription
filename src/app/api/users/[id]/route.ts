@@ -31,6 +31,9 @@ export async function GET(req: NextRequest, props: { params: Promise<{ id: strin
       subscriptionExpiration: true,
       doctorId: true,
       practicesAsDoctor: true,
+      consultationFee: true,
+      followUpFee: true,
+      reportFee: true,
     },
   });
 
@@ -84,6 +87,9 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
     }
     delete data.doctorId;
     delete data.practicesAsDoctor;
+    delete data.consultationFee;
+    delete data.followUpFee;
+    delete data.reportFee;
   }
 
   // Disabling your own login would lock you out with nobody signed in to undo it
@@ -111,6 +117,9 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
     if (data.status !== undefined) updateData.status = data.status;
     if (data.doctorId !== undefined) updateData.doctorId = data.doctorId ?? null;
     if (data.practicesAsDoctor !== undefined) updateData.practicesAsDoctor = data.practicesAsDoctor;
+    for (const fee of ["consultationFee", "followUpFee", "reportFee"] as const) {
+      if (data[fee] !== undefined) updateData[fee] = data[fee];
+    }
 
     // Handle password change
     if (data.newPassword && data.newPassword.trim().length > 0) {

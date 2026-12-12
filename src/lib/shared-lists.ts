@@ -14,12 +14,9 @@ export const LIST_KINDS: Record<string, ListKind> = {
   "chief-complaints": "shared",
   "medical-history": "shared",
   "systemic-alerts": "shared",
-  "dental-history": "shared",
   "on-examination": "shared",
   investigations: "shared",
   diagnosis: "shared",
-  "treatment-plans": "shared",
-  "treatment-plan-records-sets": "shared",
   "medicine-dosages": "shared",
   "medicine-meals": "shared",
   "medicine-durations": "shared",
@@ -31,7 +28,7 @@ export const LIST_KINDS: Record<string, ListKind> = {
 };
 
 /** Lists whose items can have a group, shown in the prescription editor, and can be imported from a CSV. */
-export const GROUPED_LISTS = ["chief-complaints", "on-examination", "medical-history", "systemic-alerts", "dental-history", "investigations"];
+export const GROUPED_LISTS = ["chief-complaints", "on-examination", "medical-history", "systemic-alerts", "diagnosis", "investigations"];
 
 /** Whose an item is, as the person looking at it sees it. */
 export type ItemScope = "shared" | "clinic" | "mine" | "doctor";

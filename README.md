@@ -1,6 +1,6 @@
-# e-Prescription Dental Clinic
+# Prescription Management System
 
-A complete dental clinic management solution built with Next.js 14, designed for multi-chamber dental practices. Manage patients, appointments, prescriptions, billing, inventory, and more — all from one place.
+A clinic and prescription management app for general practice, built with Next.js and designed for multi-chamber clinics. It started as a copy of the dental management app, with the teeth, treatment plan and dental lab parts taken out. Manage patients, appointments, prescriptions, billing, inventory, and more — all from one place.
 
 ---
 
@@ -17,7 +17,7 @@ A complete dental clinic management solution built with Next.js 14, designed for
 ```bash
 # Clone the repository
 git clone <your-repo-url>
-cd dental-management
+cd general-prescription
 
 # Install dependencies
 npm install
@@ -54,7 +54,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 Create a `.env` file in the root directory:
 
 ```env
-DATABASE_URL="postgresql://postgres:your_password@localhost:5432/dental_management"
+DATABASE_URL="postgresql://postgres:your_password@localhost:5432/general_prescription"
 NEXTAUTH_SECRET="generate-a-random-32-char-string"
 NEXTAUTH_URL="http://localhost:3000"
 ```
@@ -112,23 +112,11 @@ The dashboard shows:
 - Monthly calendar showing appointments as colored dots
 - Click any appointment to open it
 
-**Appointment Detail (Treatment Plan + Prescription)**
+**Appointment Detail (Prescription)**
 
-The appointment detail has two views:
-
-#### Treatment Plan View
-1. Click **MEDICAL HISTORY**, **DENTAL HISTORY**, **CHIEF COMPLAINT**, **INVESTIGATION** buttons to add clinical data
-2. Select teeth from the **teeth chart** (click tooth images to select/deselect)
-3. Choose **Diagnosis** and **Treatment Plan** from dropdowns
-4. Click **Add** to create a diagnosis record
-5. Expand the record (arrow button) to add **Plan** and **Record** entries per tooth
-6. Use **DRAWING** to annotate teeth on a canvas
-7. Set **NEXT VISIT** date
-8. Assign **DEPARTMENT** (Prosthodontics, Orthodontics, etc.)
-
-#### Medication View (Prescription)
+#### Prescription
 1. Use the editing panel to add:
-   - Chief complaints, medical/dental history, investigations
+   - Chief complaints, medical history, on examination, investigations, diagnosis
    - **Medicines** — search by name, set dose, duration, meal timing, instructions
    - **Suggestions** — advice grouped by type
    - **Next visit date**
@@ -141,7 +129,8 @@ The appointment detail has two views:
 
 ### 5. Billing
 
-**Investigation Bills / Treatment Plan Bills**
+**Consultation Bills / Investigation Bills**
+- A consultation bill is made at booking from the doctor's fee for the visit type (new, follow-up, report)
 - Create bills linked to patients
 - Track total, discount, paid, and due amounts
 
@@ -183,9 +172,8 @@ The appointment detail has two views:
 - Live preview of how prescription will look
 
 **Dynamic Data Settings**
-- Chief Complaints, Medical History, Dental History
-- Investigations, Diagnosis, Treatment Plans
-- Plan Records (separate Plan and Record options)
+- Chief Complaints, Medical History, On Examination
+- Investigations, Diagnosis
 - Medicines, Medicine Dosages, Suggestions
 - Inventory Categories, Suppliers
 - Prescription Templates
@@ -212,7 +200,6 @@ The appointment detail has two views:
 
 - **Patient Ledgers** — Per-patient financial summary
 - **Patient Due Report** — All patients with outstanding dues
-- **Treatment Plan Status** — Track treatment progress
 - **Inventory Report** — Stock by category and store
 
 ---
@@ -234,7 +221,7 @@ The appointment detail has two views:
 The prescription prints with:
 - **Header**: Doctor info on left and right (or blank space for pre-printed pads)
 - **Patient info**: ID, name, gender, age, blood group, phone, visit date, next visit
-- **Left sidebar**: Chief complaint, medical/dental history, investigation, diagnosis (with teeth cross), treatment plan (with teeth cross)
+- **Left sidebar**: Chief complaint, medical history, on examination, investigation, diagnosis
 - **Right content**: Rx symbol → medicines table (name, dose, meal, duration) → Advices → Next visit → Doctor signature
 
 To configure the print layout:
@@ -285,7 +272,7 @@ Click the maximize icon in the navbar for distraction-free fullscreen. State per
 ## Database Backup
 
 Use database-level backups: your host's automatic backups with point-in-time recovery, or a scheduled
-`pg_dump --format=custom "$DATABASE_URL" > dental-$(date +%F).dump`, stored encrypted off the server.
+`pg_dump --format=custom "$DATABASE_URL" > prescription-$(date +%F).dump`, stored encrypted off the server.
 Restore with `pg_restore --clean -d "$DATABASE_URL" file.dump`, and test a restore monthly.
 
 ---

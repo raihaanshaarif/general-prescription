@@ -84,7 +84,7 @@ run("packages and subscriptions (database)", () => {
     signedIn = superAdmin;
     const trial = await json(
       await packagesApi.POST(
-        req({ name: `Trial ${stamp}`, price: 0, durationUnit: "days", durationValue: 14, maxChambers: 1, maxUsers: 2, maxPatients: 2, allFeatures: false, features: ["lab"], isTrial: true })
+        req({ name: `Trial ${stamp}`, price: 0, durationUnit: "days", durationValue: 14, maxChambers: 1, maxUsers: 2, maxPatients: 2, allFeatures: false, features: ["inventory"], isTrial: true })
       )
     );
     expect(trial.status).toBe(201);
@@ -107,14 +107,14 @@ run("packages and subscriptions (database)", () => {
     expect(made.status).toBe(201);
     clinic = made.body.license;
     admin = await db.rawPrisma.user.findUniqueOrThrow({ where: { id: made.body.admin.id } });
-    expect(clinic).toMatchObject({ plan: `Trial ${stamp}`, maxChambers: 1, maxUsers: 2, maxPatients: 2, allFeatures: false, features: ["lab"] });
+    expect(clinic).toMatchObject({ plan: `Trial ${stamp}`, maxChambers: 1, maxUsers: 2, maxPatients: 2, allFeatures: false, features: ["inventory"] });
     expect(new Date(clinic.expiryDate).toLocaleDateString("en-CA")).toBe(
       (await import("../lib/packages")).endDateFor({ durationUnit: "days", durationValue: 14 }, today)
     );
     const detail = await json(await oneClinic.GET(req(), params(clinic.id)));
     expect(detail.body.subscriptions.map((s: any) => [s.packageName, s.kind])).toEqual([[`Trial ${stamp}`, "trial"]]);
     expect(detail.body.status).toBe("active");
-    expect(await licenseCheck.clinicAccess(clinic.id)).toMatchObject({ active: true, readOnly: false, features: ["lab"] });
+    expect(await licenseCheck.clinicAccess(clinic.id)).toMatchObject({ active: true, readOnly: false, features: ["inventory"] });
   });
 
   it("the patient limit stops the next patient, with a clear message", async () => {

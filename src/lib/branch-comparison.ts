@@ -1,5 +1,4 @@
 import { prisma } from "./db";
-import { labExpenses } from "./lab-accounts";
 import { DOCTOR_WHERE, isAdmin, type SessionUser } from "./access";
 import { CLOSED_BILL_STATUSES } from "./patient-dues";
 import { clinicDayStart, dateKey } from "./clinic-time";
@@ -46,7 +45,7 @@ export async function getBranchComparison(user: SessionUser): Promise<BranchComp
   const tomorrowStart = clinicDayStart(dateKey(new Date(todayStart.getTime() + 36 * 3600 * 1000)));
   const monthStart = clinicDayStart(`${today.slice(0, 8)}01`);
 
-  const [todayAppts, payments, monthAppts, dues, expenses, owners, labPaid] = await Promise.all([
+  const [todayAppts, payments, monthAppts, dues, expenses, owners] = await Promise.all([
     prisma.appointment.groupBy({
       by: ["chamberId"],
       where: { chamberId: { in: ids }, datetime: { gte: todayStart, lt: tomorrowStart }, status: { not: "Cancelled" } },
@@ -73,8 +72,6 @@ export async function getBranchComparison(user: SessionUser): Promise<BranchComp
     admin
       ? prisma.user.findMany({ where: { ...DOCTOR_WHERE, status: "active" }, select: { id: true, firstName: true, lastName: true }, orderBy: { firstName: "asc" } })
       : [],
-    // Money paid to labs this month, by the chamber of the work it paid for
-    labExpenses({ gte: monthStart, lt: tomorrowStart }, null),
   ]);
 
   const doctorIds = Array.from(new Set(monthAppts.map((a) => a.doctorId).concat(payments.map((p) => p.bill.appointment?.doctorId ?? 0))));
@@ -102,9 +99,7 @@ export async function getBranchComparison(user: SessionUser): Promise<BranchComp
       patientsToday: todayAppts.find((t) => t.chamberId === c.id)?._count._all ?? 0,
       collectedToday: mine.filter((p) => p.paymentDate >= todayStart).reduce((s, p) => s + Number(p.amount), 0),
       collectedMonth: mine.reduce((s, p) => s + Number(p.amount), 0),
-      expensesMonth:
-        Number(expenses.find((e) => e.chamberId === c.id)?._sum.amount ?? 0) +
-        labPaid.filter((r) => r.chamberId === c.id).reduce((s, r) => s + r.amount, 0),
+      expensesMonth: Number(expenses.find((e) => e.chamberId === c.id)?._sum.amount ?? 0),
       outstanding: dues.filter((b) => b.appointment?.chamberId === c.id).reduce((s, b) => s + Number(b.dueAmount), 0),
       doctors: Array.from(perDoctor.entries())
         .map(([id, g]) => ({ id, name: doctorName.get(id) ?? `Doctor #${id}`, ...g }))

@@ -23,13 +23,13 @@ export async function GET() {
 
   // The super admin has no clinic, so no clinic settings
   if ((session.user as { userType?: string }).userType === "superadmin") {
-    return NextResponse.json({ companyName: "Dental Clinic" });
+    return NextResponse.json({ companyName: "Medical Clinic" });
   }
 
   // The signed-in user's own clinic's settings (the database client adds the clinic)
   const settings = await prisma.settings.findFirst();
 
-  return NextResponse.json(settings || { companyName: "Dental Clinic" });
+  return NextResponse.json(settings || { companyName: "Medical Clinic" });
 }
 
 export async function PUT(req: NextRequest) {
@@ -58,7 +58,7 @@ export async function PUT(req: NextRequest) {
       ...(body.printFooter !== undefined && { printFooter: sanitizeHtml(body.printFooter) }),
     },
     create: {
-      companyName: body.companyName || "Dental Clinic",
+      companyName: body.companyName || "Medical Clinic",
       companyTagline: body.companyTagline || null,
     },
   });

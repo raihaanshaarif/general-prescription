@@ -7,13 +7,13 @@ import Link from "next/link";
 import { formatDateTime } from "@/lib/utils";
 
 const DEPARTMENT_NAMES: Record<string, string> = {
-  prosthodontics: "Prosthodontics",
-  orthodontics: "Orthodontics",
-  endodontics: "Endodontics",
-  conservative: "Conservative Dentistry",
-  oms: "Oral & Maxillofacial Surgery",
-  pediatrics: "Pediatric Dentistry",
-  periodontics: "Periodontics",
+  medicine: "Medicine",
+  cardiology: "Cardiology",
+  paediatrics: "Paediatrics",
+  gynaecology: "Gynaecology & Obstetrics",
+  surgery: "General Surgery",
+  orthopaedics: "Orthopaedics",
+  ent: "ENT",
 };
 
 export default async function DepartmentPage(

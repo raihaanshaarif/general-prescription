@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/db";
 import { auth } from "@/lib/auth";
-import { canViewPatientPage, canWriteClinical } from "@/lib/access";
+import { canViewPatientPage } from "@/lib/access";
 import { redirect, notFound } from "next/navigation";
 import { PatientProfileClient } from "./patient-profile-client";
 import { getPatientTimeline } from "@/lib/patient-timeline";
@@ -36,7 +36,6 @@ export default async function PatientProfilePage(
 
   return (
     <PatientProfileClient
-      canSendToLab={canWriteClinical(session.user as any)}
       patient={{
         id: patient.id,
         patientNo: patient.patientNo,

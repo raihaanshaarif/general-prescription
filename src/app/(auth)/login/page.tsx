@@ -83,16 +83,9 @@ export default function LoginPage() {
 
         <div className="relative flex items-center gap-3">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-primary-300 to-primary-600 shadow-[0_4px_14px_-2px_rgb(67_193_183/0.6)]">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
-              <path
-                d="M7.5 3C5 3 3 5 3 8c0 2.2.8 3.6 1.5 5 .7 1.5.9 3.5 1.3 5.4.3 1.6.9 2.6 2 2.6 1.3 0 1.7-1.4 2-3 .3-1.6.8-3 2.2-3s1.9 1.4 2.2 3c.3 1.6.7 3 2 3 1.1 0 1.7-1 2-2.6.4-1.9.6-3.9 1.3-5.4.7-1.4 1.5-2.8 1.5-5 0-3-2-5-4.5-5-1.7 0-2.8.8-4.5.8S9.2 3 7.5 3Z"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <span aria-hidden className="text-[17px] font-bold leading-none">℞</span>
           </span>
-          <span className="text-[15px] font-semibold tracking-tight">e-Prescription Dental Clinic</span>
+          <span className="text-[15px] font-semibold tracking-tight">Prescription MS</span>
         </div>
 
         <div className="relative max-w-md">
@@ -101,7 +94,7 @@ export default function LoginPage() {
           </h2>
           <ul className="mt-8 space-y-3 text-[14px] text-slate-300">
             {[
-              "Patient charts, prescriptions and treatment plans",
+              "Patient records, prescriptions and billing",
               "Appointments across every chamber",
               "Ledger-accurate billing and due collection",
             ].map((line) => (

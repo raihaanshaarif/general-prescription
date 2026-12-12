@@ -1,7 +1,7 @@
 {
-  "name": "e-Prescription Dental Clinic",
+  "name": "Prescription Management System",
   "short_name": "e-Prescription",
-  "description": "Complete dental clinic management solution",
+  "description": "Clinic and prescription management for general practice",
   "start_url": "/dashboard",
   "display": "standalone",
   "background_color": "#f8fafc",

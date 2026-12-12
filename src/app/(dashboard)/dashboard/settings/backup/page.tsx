@@ -15,7 +15,7 @@ export default function ClinicDataPage() {
           <div className="space-y-3 text-sm text-slate-600 dark:text-slate-300">
             <p>
               Download all of your clinic&apos;s records as one file: patients, appointments,
-              prescriptions, bills and payments, inventory, expenses, lab work, settings and your
+              prescriptions, bills and payments, inventory, expenses, settings and your
               own medicines and advice.
             </p>
             <p>

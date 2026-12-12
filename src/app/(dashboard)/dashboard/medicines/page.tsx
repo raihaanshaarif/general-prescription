@@ -6,8 +6,8 @@ import { GUIDE_PAGE, GUIDE_SCOPES, GUIDE_SORTS, currentImport, findDrugs, listCo
 import { BrandTable, GuideTabs, LetterBar, Pager, companyHref, genericHref } from "@/components/medicines/medicine-parts";
 import { GuideSearch, SavedAndRecent } from "@/components/medicines/guide-client";
 
-/** Conditions a dentist looks up most: each searches the "used for" text. */
-const COMMON_USES = ["Toothache", "Dental abscess", "Gingivitis", "Periodontitis", "Mouth ulcer", "Oral candidiasis", "Dental pain", "Dry socket", "Trigeminal neuralgia", "Anaerobic infection", "Fever", "Hyperacidity"];
+/** Conditions a general practitioner looks up most: each searches the "used for" text. */
+const COMMON_USES = ["Fever", "Hypertension", "Diabetes", "Asthma", "Hyperacidity", "Urinary tract infection", "Allergic rhinitis", "Diarrhoea", "Pain", "Migraine", "Anaemia", "Cough"];
 
 type Params = { q?: string; scope?: string; form?: string; sort?: string; company?: string; view?: string; letter?: string; page?: string };
 

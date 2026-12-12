@@ -65,18 +65,16 @@ run("importing a shared list (database)", () => {
     expect((await db.rawPrisma.chiefComplaint.findFirst({ where: { name: "toothache" } }))?.category).toBe("Pain");
   });
 
-  it("the other lists take a file too: on examination, medical history, dental history, investigations", async () => {
+  it("the other lists take a file too: on examination, medical history, diagnosis, investigations", async () => {
     signedIn = { id: 0, userType: "superadmin", licenseId: null };
     const stamp = Date.now();
-    for (const [entity, table] of [["on-examination", "examinationFinding"], ["medical-history", "systemicAlert"], ["dental-history", "dentalHistory"], ["investigations", "investigation"]] as const) {
+    for (const [entity, table] of [["on-examination", "examinationFinding"], ["medical-history", "systemicAlert"], ["diagnosis", "diagnosis"], ["investigations", "investigation"]] as const) {
       const r = await post(entity, { rows: [{ name: `Item ${stamp}`, category: "Group A" }, { name: `Other ${stamp}` }] });
       expect([entity, r.body]).toEqual([entity, { added: 2, updated: 0, skipped: 0 }]);
       const saved = await (db.rawPrisma[table] as unknown as typeof db.rawPrisma.chiefComplaint).findFirst({ where: { name: `Item ${stamp}` } });
       expect([entity, saved?.category]).toEqual([entity, "Group A"]);
     }
-    // An imported investigation asks for no teeth until the super admin says otherwise
-    expect((await db.rawPrisma.investigation.findFirst({ where: { name: `Item ${stamp}` } }))?.toothMode).toBe("none");
     // The findings the editor always offered are still there
-    expect(await db.rawPrisma.examinationFinding.findFirst({ where: { name: "Tender on percussion (TOP)" } })).not.toBeNull();
+    expect(await db.rawPrisma.examinationFinding.findFirst({ where: { name: "Chest clear" } })).not.toBeNull();
   });
 });

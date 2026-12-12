@@ -69,7 +69,7 @@ export default async function QueueDisplayPage() {
 
   return (
     <QueueBoard
-      clinic={settings?.companyName || "Dental Clinic"}
+      clinic={settings?.companyName || "Medical Clinic"}
       chamber={chamber?.name ?? ""}
       doctors={[...byDoctor.values()].sort((a, b) => a.name.localeCompare(b.name))}
     />

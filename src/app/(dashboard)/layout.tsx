@@ -97,8 +97,8 @@ export default function DashboardLayout({
           activeChamberName: user?.activeChamberName || null,
           activeChamberId: user?.activeChamberId || null,
         }}
-        companyName="Dental Care Clinic"
-        companyTagline="Your Smile, Our Priority"
+        companyName="Medical Clinic"
+        companyTagline="Caring for your health"
         sidebarCollapsed={sidebarCollapsed}
         onToggleSidebar={() => {
           // On mobile: toggle mobile menu. On desktop: collapse sidebar.

@@ -17,7 +17,7 @@ export async function GET(req: NextRequest, props: { params: Promise<{ id: strin
   const appointmentId = parseInt(params.id);
 
   try {
-    // Every bill of this visit: the treatment plan and any investigations done here
+    // Every bill of this visit, such as the investigations done here
     const bills = await prisma.bill.findMany({
       where: { appointmentId },
       include: { paymentTransactions: { orderBy: { paymentDate: "desc" } } },
@@ -97,16 +97,12 @@ export async function POST(req: NextRequest, props: { params: Promise<{ id: stri
       );
     }
 
-    // The money is applied to this visit's bills: the treatment plan first, then
-    // investigations done here, each up to what it still owes.
+    // The money is applied to this visit's bills, oldest first, each up to what it still owes.
     const bills = await prisma.bill.findMany({
       where: { appointmentId, dueAmount: { gt: 0 }, billStatus: { in: ["open", "partial"] } },
       select: { id: true, dueAmount: true, treatmentType: true, createdAt: true },
     });
-    bills.sort((x, y) => {
-      const rank = (t: string) => (t === "treatment_plan" ? 0 : 1);
-      return rank(x.treatmentType) - rank(y.treatmentType) || x.createdAt.getTime() - y.createdAt.getTime();
-    });
+    bills.sort((x, y) => x.createdAt.getTime() - y.createdAt.getTime());
     if (bills.length === 0) {
       return NextResponse.json({ error: "This visit has no bill with an amount due" }, { status: 404 });
     }

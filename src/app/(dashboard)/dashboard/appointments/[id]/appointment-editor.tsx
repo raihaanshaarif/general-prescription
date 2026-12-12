@@ -2,12 +2,10 @@
 
 import { QUIET_SAVE } from "@/components/live-refresh";
 import type { Anaesthetic } from "@/lib/rx-safety";
-import type { PatientHistory } from "@/lib/tooth-history";
 import type { RxLanguage } from "@/lib/rx-language";
 import type { PreviousPrescription } from "@/lib/previous-prescriptions";
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import TreatmentPlanForm from "@/components/treatment-plan/TreatmentPlanForm";
 import { PrescriptionView } from "./prescription-view";
 import {
   AlertTriangle,
@@ -30,65 +28,8 @@ import type { Vitals, Referral } from "@/lib/prescription-extras";
 import type { TaperStep } from "@/lib/medicine-taper";
 import { dateKey } from "@/lib/clinic-time";
 
-export interface DiagnosisRecord {
-  ult: string;
-  urt: string;
-  llt: string;
-  lrt: string;
-  dental_diagnosis: string;
-  treatment_plan: string;
-}
-
-export interface Medicine {
-  name: string;
-  dosage_type: string;
-  dose: string;
-  duration: string;
-  meal: string;
-  others_instruction: string;
-  /** Tapering: steps after the first dose/duration, see src/lib/medicine-taper.ts */
-  taper?: TaperStep[];
-}
-
-export interface SuggestionItem {
-  name: string;
-  type: string;
-}
-
-export interface PrescriptionData {
-  chiefComplaints: string[];
-  medicalHistory: string[];
-  dentalHistory: string[];
-  investigations: InvestigationItem[];
-  onExamination: string[];
-  vitals: Vitals;
-  referral: Referral;
-  anaesthetic?: Anaesthetic;
-  specialNote: string;
-  treatmentPlans: DiagnosisRecord[];
-  medicines: Medicine[];
-  medicineHistory: MedicineHistoryEntry[];
-  suggestions: SuggestionItem[];
-  teethDrawing: string;
-  teethType: "Permanent" | "Primary";
-  department: Record<string, boolean>;
-  nextVisitDate: string;
-  planRecords?: Record<number, PlanRecord[]>;
-}
-
-export interface MedicineHistoryEntry {
-  date: string;
-  medicines: Medicine[];
-}
-
-export interface PlanRecord {
-  teethPosition: string;
-  teethNumber: string;
-  plan: string;
-  record: string;
-  recordDetail: string;
-  date: string;
-}
+export type { Medicine, SuggestionItem, PrescriptionData, MedicineHistoryEntry } from "@/lib/types";
+import type { Medicine, PrescriptionData } from "@/lib/types";
 
 export interface AppointmentEditorProps {
   appointment: {
@@ -124,12 +65,10 @@ export interface AppointmentEditorProps {
   options: {
     chiefComplaints: string[];
     onExamination: string[];
-    groups: Record<"chiefComplaints" | "onExamination" | "medicalHistory" | "dentalHistory", Record<string, string>>;
+    groups: Record<"chiefComplaints" | "onExamination" | "medicalHistory" | "diagnosis", Record<string, string>>;
     medicalHistory: string[];
-    dentalHistory: string[];
     investigations: InvestigationOption[];
     diagnoses: string[];
-    treatmentPlans: string[];
     medicines: string[];
     medicineDosages: string[];
     medicineMeals: string[];
@@ -137,8 +76,6 @@ export interface AppointmentEditorProps {
     /** The doctor's prescription language: the lists above are already only this language */
     rxLanguage: RxLanguage;
     suggestions: { name: string; type: string }[];
-    planRecordsSets: string[];
-    recordSets: string[];
   };
   settings: {
     companyName: string;
@@ -156,20 +93,15 @@ export interface AppointmentEditorProps {
   /** Date (YYYY-MM-DD) of the patient's previous visit, if any. */
   lastVisitDate: string | null;
   lastRx: { date: string; medicines: Medicine[] } | null;
-  history: PatientHistory;
   /** What the patient still owes across all bills */
   patientDue?: number;
   previousPrescriptions: PreviousPrescription[];
-  initialView?: "treatment_plan" | "medication";
   /** False for staff and supervisors: they may change the appointment status but not the prescription. */
   canEditClinical?: boolean;
 }
 
 export function AppointmentEditor(props: AppointmentEditorProps) {
   const router = useRouter();
-  const [view, setView] = useState<"treatment_plan" | "medication">(
-    props.initialView ?? "treatment_plan",
-  );
   const [data, setData] = useState<PrescriptionData>(props.prescription);
   // The header's height feeds the sticky offsets of the panels below it (--eh)
   const headerRef = useRef<HTMLDivElement>(null);
@@ -271,7 +203,6 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
             ...nextData,
             medicineHistory: updatedHistory,
             nextVisitDate: nextData.nextVisitDate || null,
-            planRecords: nextData.planRecords || {},
           }),
         },
       );
@@ -323,7 +254,6 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
     if (props.canEditClinical === false) return;
     if (JSON.stringify(data) === savedJson.current) return;
     setSaveState((s) => (s === "saving" ? s : "dirty"));
-    if (view !== "medication") return;
     const timer = setTimeout(() => {
       saveQueue.current = saveQueue.current.then(() => {
         if (JSON.stringify(dataRef.current) === savedJson.current) return;
@@ -333,7 +263,7 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
     return () => clearTimeout(timer);
     // persistPrescription reads only refs and the current status
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, view]);
+  }, [data]);
 
   // Warn before closing the tab with changes that have not reached the server
   useEffect(() => {
@@ -419,8 +349,8 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
           role="note"
           className="no-print rounded-md border border-amber-200 bg-amber-50 px-3.5 py-2 text-[12.5px] text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200"
         >
-          View only. Only a doctor or admin can change the prescription and
-          treatment plan. You can still change the appointment status and print.
+          View only. Only a doctor or admin can change the
+          prescription. You can still change the appointment status and print.
         </div>
       )}
 
@@ -579,50 +509,11 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
               <option value="Cancelled">Cancelled</option>
             </select>
 
-            {/* View switcher */}
-            <div
-              role="group"
-              aria-label="Encounter view"
-              className="inline-flex h-9 rounded-md border border-slate-300 bg-slate-50 p-0.5 dark:border-slate-700 dark:bg-slate-800"
-            >
-              {(
-                [
-                  ["treatment_plan", "Treatment plan"],
-                  ["medication", "Prescription"],
-                ] as const
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setView(key)}
-                  aria-pressed={view === key}
-                  className={`rounded px-3 text-[13px] font-medium transition-colors ${
-                    view === key
-                      ? "bg-white text-slate-900 shadow-soft dark:bg-slate-950 dark:text-white"
-                      : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
           </div>
         </div>
       </div>
 
-      {/* View content */}
-      {view === "treatment_plan" ? (
-        <TreatmentPlanForm
-          initialData={data}
-          history={props.history}
-          appointmentId={props.appointment.id}
-          options={props.options}
-          onSave={async (updatedData) => {
-            await persistPrescription(updatedData, true);
-          }}
-        />
-      ) : (
-        <PrescriptionView
+      <PrescriptionView
           pendingInvestigations={props.pendingInvestigations}
           lastRx={props.lastRx}
           previousPrescriptions={props.previousPrescriptions}
@@ -637,7 +528,6 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
             if (props.canEditClinical !== false && saveState !== "saved") await persistPrescription(data, true);
           }}
         />
-      )}
     </div>
   );
 }

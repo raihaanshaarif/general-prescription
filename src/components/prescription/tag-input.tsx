@@ -112,7 +112,7 @@ export function TagInput({
             <button
               type="button"
               onClick={() => startEdit(i)}
-              title="Click to edit, e.g. add the tooth number"
+              title="Click to edit, e.g. add the duration or side"
               className="cursor-text text-left"
             >
               {item}

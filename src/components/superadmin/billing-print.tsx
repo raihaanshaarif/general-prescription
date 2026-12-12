@@ -6,7 +6,7 @@ export async function BillingLetterhead({ title, number }: { title: string; numb
   return (
     <div className="flex items-start justify-between border-b-2 border-slate-800 pb-3">
       <div>
-        <p className="text-xl font-bold">{s?.companyName || "Dental Clinic Software"}</p>
+        <p className="text-xl font-bold">{s?.companyName || "Prescription Management Software"}</p>
         {s?.companyAddress && <p className="whitespace-pre-line text-[12px] text-slate-600">{s.companyAddress}</p>}
         <p className="text-[12px] text-slate-600">{[s?.companyPhone, s?.companyEmail].filter(Boolean).join(" · ")}</p>
       </div>

@@ -7,7 +7,7 @@ export default function SuggestionsPage() {
       title="Advice"
       entity="suggestions"
       hasType
-      typeOptions={["oral_hygiene", "dietary", "lifestyle", "post_operative", "follow_up"]}
+      typeOptions={["general", "dietary", "lifestyle", "follow_up"]}
     />
   );
 }

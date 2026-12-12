@@ -19,7 +19,7 @@ export async function GET() {
   const secret = me.totpSecret ?? newSecret();
   if (!me.totpSecret) await rawPrisma.user.update({ where: { id: caller.id }, data: { totpSecret: secret } });
   const settings = await rawPrisma.platformSettings.findUnique({ where: { id: 1 }, select: { companyName: true } });
-  const uri = otpauthUri(secret, me.username, settings?.companyName || "Dental Super Admin");
+  const uri = otpauthUri(secret, me.username, settings?.companyName || "Prescription Super Admin");
   return NextResponse.json({ enabled: false, secret, qr: await QRCode.toDataURL(uri, { margin: 1, width: 220 }) });
 }
 

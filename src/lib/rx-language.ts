@@ -10,7 +10,6 @@ export type RxLanguage = "en" | "bn";
 
 export const RX_LANGUAGES: { value: RxLanguage; label: string }[] = [
   { value: "en", label: "English" },
-  { value: "bn", label: "বাংলা (Bangla)" },
 ];
 
 export const DEFAULT_RX_LANGUAGE: RxLanguage = "en";
@@ -18,7 +17,8 @@ export const DEFAULT_RX_LANGUAGE: RxLanguage = "en";
 /** Lists that are kept in both languages, one set each. */
 export const LANGUAGE_LISTS = ["medicine-dosages", "medicine-meals", "medicine-durations", "suggestions"];
 
-export const isRxLanguage = (v: unknown): v is RxLanguage => v === "en" || v === "bn";
+// Prescriptions are English only for now; "bn" stays in the type for rows written before.
+export const isRxLanguage = (v: unknown): v is RxLanguage => v === "en";
 
 const BANGLA = /[ঀ-৿]/;
 

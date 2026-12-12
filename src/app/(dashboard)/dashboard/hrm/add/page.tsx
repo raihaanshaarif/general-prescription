@@ -30,6 +30,11 @@ export default function AddStaffPage() {
       phone: formData.get("phone"),
       userType: formData.get("userType"),
       designation: formData.get("designation"),
+      ...(role === "doctor" && {
+        consultationFee: formData.get("consultationFee") || 0,
+        followUpFee: formData.get("followUpFee") || 0,
+        reportFee: formData.get("reportFee") || 0,
+      }),
       chamberIds,
     };
 
@@ -116,6 +121,17 @@ export default function AddStaffPage() {
             <label className="form-label">Designation</label>
             <input name="designation" type="text" className="form-input" />
           </div>
+          {role === "doctor" && (
+            <div className="md:col-span-2">
+              <label className="form-label">Visit fees (৳)</label>
+              <div className="grid grid-cols-3 gap-3">
+                <input name="consultationFee" type="number" min={0} className="form-input" placeholder="New visit" aria-label="New visit fee" />
+                <input name="followUpFee" type="number" min={0} className="form-input" placeholder="Follow-up" aria-label="Follow-up fee" />
+                <input name="reportFee" type="number" min={0} className="form-input" placeholder="Report showing" aria-label="Report showing fee" />
+              </div>
+              <p className="text-[11px] text-slate-400 mt-1">Each booking gets a consultation bill for its visit type. Leave 0 for no bill.</p>
+            </div>
+          )}
           <div className="md:col-span-2">
             <ChamberPicker value={chamberIds} onChange={setChamberIds} hint={CHAMBER_HINTS[role]} />
           </div>

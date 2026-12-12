@@ -28,6 +28,9 @@ export default function EditStaffPage() {
     status: "active",
     newPassword: "",
     practicesAsDoctor: false,
+    consultationFee: "0",
+    followUpFee: "0",
+    reportFee: "0",
   });
 
   useEffect(() => {
@@ -44,6 +47,9 @@ export default function EditStaffPage() {
           status: data.status || "active",
           newPassword: "",
           practicesAsDoctor: !!data.practicesAsDoctor,
+          consultationFee: String(Number(data.consultationFee ?? 0)),
+          followUpFee: String(Number(data.followUpFee ?? 0)),
+          reportFee: String(Number(data.reportFee ?? 0)),
         });
         setChamberIds(Array.isArray(data.chamberIds) ? data.chamberIds : []);
         setFetching(false);
@@ -160,6 +166,30 @@ export default function EditStaffPage() {
               className="form-input"
             />
           </div>
+          {isAdmin && (form.userType === "doctor" || form.practicesAsDoctor) && (
+            <div className="md:col-span-2">
+              <label className="form-label">Visit fees (৳)</label>
+              <div className="grid grid-cols-3 gap-3">
+                {([
+                  ["consultationFee", "New visit"],
+                  ["followUpFee", "Follow-up"],
+                  ["reportFee", "Report showing"],
+                ] as const).map(([key, label]) => (
+                  <label key={key} className="text-xs text-slate-500">
+                    {label}
+                    <input
+                      type="number"
+                      min={0}
+                      value={form[key]}
+                      onChange={(e) => setForm({ ...form, [key]: e.target.value })}
+                      className="form-input mt-1"
+                    />
+                  </label>
+                ))}
+              </div>
+              <p className="text-[11px] text-slate-400 mt-1">Each booking gets a consultation bill for its visit type. Leave 0 for no bill. A new fee applies to bookings made after saving.</p>
+            </div>
+          )}
           <div>
             <label className="form-label">Status</label>
             <select

@@ -17,7 +17,6 @@ import {
   Settings,
   ChevronDown,
   ShieldCheck,
-  FlaskConical,
   ListChecks, Package as PackageIcon, ScrollText, Wallet, Settings2, BarChart3, Megaphone, Pill, ShieldAlert } from "lucide-react";
 
 interface SidebarProps {
@@ -92,15 +91,6 @@ const SECTIONS: MenuSection[] = [
           { title: "Next Visit List", href: "/dashboard/appointments/next-visit" },
         ],
       },
-      {
-        title: "Lab Work",
-        icon: FlaskConical,
-        children: [
-          { title: "Send to Lab", href: "/dashboard/lab-work/new", roles: ["admin", "doctor"] },
-          { title: "Lab Work List", href: "/dashboard/lab-work" },
-          { title: "Labs and Payments", href: "/dashboard/lab-work/labs", roles: ["admin", "doctor"] },
-        ],
-      },
       { title: "Medicine Guide", icon: Pill, href: "/dashboard/medicines", roles: ["admin", "doctor"] },
     ],
   },
@@ -112,8 +102,8 @@ const SECTIONS: MenuSection[] = [
         icon: DollarSign,
         roles: ["admin", "doctor"],
         children: [
+          { title: "Consultation", href: "/dashboard/billing/consultation" },
           { title: "Investigation", href: "/dashboard/billing/investigation" },
-          { title: "Treatment Plan", href: "/dashboard/billing/treatment-plan" },
           { title: "Due Collection", href: "/dashboard/billing/due-collection" },
           { title: "Adjustments", href: "/dashboard/billing/adjustments" },
         ],
@@ -135,7 +125,6 @@ const SECTIONS: MenuSection[] = [
           { title: "Patient Ledgers", href: "/dashboard/reports/patient-ledgers" },
           { title: "Patient Due Report", href: "/dashboard/reports/patient-due" },
           { title: "Inventory Report", href: "/dashboard/reports/inventory" },
-          { title: "Treatment Plan Status", href: "/dashboard/reports/treatment-status" },
         ],
       },
     ],
@@ -267,12 +256,12 @@ export function Sidebar({ userType, features = null, platformRole = null, collap
       {/* Brand */}
       <div className="flex h-[56px] flex-shrink-0 items-center gap-3 border-b border-sidebar-border px-4">
         <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#2DD4BF] to-[#0F766E] text-white shadow-[0_8px_18px_-6px_rgb(45_212_191/0.6)]">
-          <ToothMark />
+          <RxMark />
         </div>
         {!collapsed && (
           <div className="min-w-0 leading-tight">
             <p className="truncate font-display text-[16px] font-bold tracking-tight text-white">e-Prescription</p>
-            <p className="truncate text-[11.5px] text-[#8FB5B4]">Dental Clinic</p>
+            <p className="truncate text-[11.5px] text-[#8FB5B4]">Medical Clinic</p>
           </div>
         )}
       </div>
@@ -444,16 +433,11 @@ function ActiveBar() {
   );
 }
 
-/** Simple tooth glyph for the brand mark. */
-function ToothMark() {
+/** Simple ℞ glyph for the brand mark. */
+function RxMark() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path
-        d="M7.5 3C5 3 3 5 3 8c0 2.2.8 3.6 1.5 5 .7 1.5.9 3.5 1.3 5.4.3 1.6.9 2.6 2 2.6 1.3 0 1.7-1.4 2-3 .3-1.6.8-3 2.2-3s1.9 1.4 2.2 3c.3 1.6.7 3 2 3 1.1 0 1.7-1 2-2.6.4-1.9.6-3.9 1.3-5.4.7-1.4 1.5-2.8 1.5-5 0-3-2-5-4.5-5-1.7 0-2.8.8-4.5.8S9.2 3 7.5 3Z"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <span aria-hidden className="font-display text-[15px] font-bold leading-none">
+      ℞
+    </span>
   );
 }

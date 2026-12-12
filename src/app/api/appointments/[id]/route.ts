@@ -3,6 +3,7 @@ import { isVisitType } from "@/lib/visit-type";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { auth } from "@/lib/auth";
+import { syncConsultationBill, syncVisitBill } from "@/lib/investigation-billing";
 import { denyPatientAccess } from "@/lib/access";
 
 export async function GET(req: NextRequest, props: { params: Promise<{ id: string }> }) {
@@ -96,6 +97,7 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
       }),
     },
   });
+  if (body.status || isVisitType(body.visitType)) await syncConsultationBill(id);
 
   return NextResponse.json(appointment);
 }
@@ -123,10 +125,12 @@ export async function DELETE(req: NextRequest, props: { params: Promise<{ id: st
   }
 
   // Medical and billing records must be retained: only an empty appointment (booked by mistake) can be deleted.
-  if (
-    hasClinicalContent(appointment.prescription) ||
-    appointment._count.bills > 0
-  ) {
+  // The consultation bill made at booking goes with it, as long as nothing was paid on it.
+  const emptyVisit = !hasClinicalContent(appointment.prescription);
+  if (emptyVisit && appointment._count.bills > 0) {
+    await syncVisitBill(id, appointment.patientId, "consultation", 0, "");
+  }
+  if (!emptyVisit || (await prisma.bill.count({ where: { appointmentId: id } })) > 0) {
     return NextResponse.json(
       { error: "This appointment has clinical or billing records and can't be deleted. Set its status to Cancelled instead." },
       { status: 409 }
@@ -144,20 +148,16 @@ export async function DELETE(req: NextRequest, props: { params: Promise<{ id: st
 type PrescriptionRow = {
   chiefComplaints: string[];
   systemicAlerts: string[];
-  dentalHistory: string[];
   investigations: unknown;
   onExamination: string[];
   vitals: unknown;
   referral: unknown;
   specialNote: string | null;
   diagnosis: string[];
-  treatmentPlans: unknown;
   medicines: unknown;
   medicineHistory: unknown;
   suggestions: unknown;
-  teethDrawing: string | null;
   department: unknown;
-  planRecords: unknown;
   nextVisitDate: Date | null;
 };
 
@@ -174,8 +174,8 @@ function hasClinicalContent(p: PrescriptionRow | null): boolean {
     !(Array.isArray(v) && v.length === 0) &&
     !(typeof v === "object" && !Array.isArray(v) && Object.keys(v as object).length === 0);
   return [
-    p.chiefComplaints, p.systemicAlerts, p.dentalHistory, p.investigations, p.diagnosis,
-    p.treatmentPlans, p.medicines, p.medicineHistory, p.suggestions, p.teethDrawing,
-    p.department, p.planRecords, p.nextVisitDate, p.onExamination, p.specialNote,
+    p.chiefComplaints, p.systemicAlerts, p.investigations, p.diagnosis,
+    p.medicines, p.medicineHistory, p.suggestions,
+    p.department, p.nextVisitDate, p.onExamination, p.specialNote,
   ].some(filled) || hasAnyValue(p.vitals) || hasAnyValue(p.referral);
 }

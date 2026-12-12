@@ -42,7 +42,6 @@ interface PatientProfileProps {
     totalDue: number;
   };
   timeline: TimelineEvent[];
-  canSendToLab?: boolean;
 }
 
 export function PatientProfileClient({
@@ -50,7 +49,6 @@ export function PatientProfileClient({
   appointments,
   financials,
   timeline,
-  canSendToLab = false,
 }: PatientProfileProps) {
   return (
     <div className="space-y-6">
@@ -70,11 +68,6 @@ export function PatientProfileClient({
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            {canSendToLab && (
-              <Link href={`/dashboard/lab-work/new?patient=${patient.id}`} className="btn-secondary text-sm">
-                Send to Lab
-              </Link>
-            )}
             <Link
               href={`/dashboard/patients/${patient.id}/edit`}
               className="btn-secondary text-sm"

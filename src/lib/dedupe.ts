@@ -12,7 +12,7 @@ export function uniqueBy<T>(items: T[], key: (item: T) => string): T[] {
   });
 }
 
-/** Case and spacing do not make a different entry: "Tooth  Pain" equals "tooth pain". */
+/** Case and spacing do not make a different entry: "Chest  Pain" equals "chest pain". */
 export function sameText(value: unknown): string {
   return typeof value === "string" ? value.trim().replace(/\s+/g, " ").toLowerCase() : "";
 }

@@ -78,7 +78,7 @@ export default function AddStockPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="md:col-span-2">
             <label className="form-label">Item Name <span className="text-red-500">*</span></label>
-            <input name="name" type="text" className="form-input" placeholder="e.g. Dental Composite, Gloves" required />
+            <input name="name" type="text" className="form-input" placeholder="e.g. Glucose strips, Gloves" required />
           </div>
           <div>
             <label className="form-label">Category</label>

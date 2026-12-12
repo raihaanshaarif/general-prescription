@@ -56,6 +56,10 @@ export const createUserSchema = z.object({
   chamberIds: z.array(z.coerce.number().int().positive()).max(100).optional(),
   /** Admin only: this admin also sees patients as a doctor */
   practicesAsDoctor: z.boolean().optional(),
+  /** Admin only: the doctor's fee for a new visit, a follow-up and a report showing */
+  consultationFee: z.coerce.number().min(0).max(1_000_000).optional(),
+  followUpFee: z.coerce.number().min(0).max(1_000_000).optional(),
+  reportFee: z.coerce.number().min(0).max(1_000_000).optional(),
 });
 
 export const updateUserSchema = z.object({
@@ -72,6 +76,10 @@ export const updateUserSchema = z.object({
   chamberIds: z.array(z.coerce.number().int().positive()).max(100).optional(),
   /** Admin only: this admin also sees patients as a doctor */
   practicesAsDoctor: z.boolean().optional(),
+  /** Admin only: the doctor's fee for a new visit, a follow-up and a report showing */
+  consultationFee: z.coerce.number().min(0).max(1_000_000).optional(),
+  followUpFee: z.coerce.number().min(0).max(1_000_000).optional(),
+  reportFee: z.coerce.number().min(0).max(1_000_000).optional(),
 });
 
 // ==================== INVENTORY ====================

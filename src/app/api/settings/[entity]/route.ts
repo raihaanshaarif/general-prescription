@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma, rawPrisma, currentLicenseId } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { validateBody, settingsItemSchema } from "@/lib/validations";
-import { isToothMode } from "@/lib/investigations";
 import { LIST_KINDS, canAddTo, canSetInvestigationPrices, type ItemScope } from "@/lib/shared-lists";
 import { LANGUAGE_LISTS, DEFAULT_RX_LANGUAGE, isRxLanguage, languageOf, type RxLanguage } from "@/lib/rx-language";
 
@@ -20,12 +19,9 @@ const delegates: Record<string, (c: Client) => any> = {
   "chief-complaints": (c) => c.chiefComplaint,
   "medical-history": (c) => c.systemicAlert,
   "systemic-alerts": (c) => c.systemicAlert,
-  "dental-history": (c) => c.dentalHistory,
   "on-examination": (c) => c.examinationFinding,
   investigations: (c) => c.investigation,
   diagnosis: (c) => c.diagnosis,
-  "treatment-plans": (c) => c.treatmentPlan,
-  "treatment-plan-records-sets": (c) => c.treatmentPlanRecordsSet,
   medicines: (c) => c.medicine,
   "medicine-dosages": (c) => c.medicineDosage,
   "medicine-meals": (c) => c.medicineMeal,
@@ -141,7 +137,7 @@ export async function POST(req: NextRequest, props: { params: Promise<{ entity: 
     // Refuse a name already in the list this user sees (ignoring case). Entries that also
     // have a type or company only clash when that matches too.
     const duplicateWhere: any = { name: { equals: name, mode: "insensitive" } };
-    if (["suggestions", "treatment-plan-records-sets"].includes(entity) && validData.type) {
+    if (entity === "suggestions" && validData.type) {
       duplicateWhere.type = { equals: validData.type, mode: "insensitive" };
     }
     if (language) duplicateWhere.language = language;
@@ -165,7 +161,6 @@ export async function POST(req: NextRequest, props: { params: Promise<{ entity: 
     if (body.address) createData.address = body.address;
     if (body.genericName) createData.genericName = body.genericName;
     if (body.company) createData.company = body.company;
-    if (entity === "investigations" && isToothMode(body.toothMode)) createData.toothMode = body.toothMode;
     // A doctor's advice is their own; an admin's is the clinic's (the database client adds the clinic)
     if (entity === "suggestions" && user.userType === "doctor") createData.doctorId = user.id;
 
@@ -178,8 +173,7 @@ export async function POST(req: NextRequest, props: { params: Promise<{ entity: 
 }
 
 /**
- * Investigations only. The super admin sets whether the prescription editor asks for teeth or a
- * jaw (shared); a clinic sets whether it does the test itself and its price (its own).
+ * Investigations only. A clinic sets whether it does the test itself and its price (its own).
  */
 export async function PATCH(req: NextRequest, props: { params: Promise<{ entity: string }> }) {
   const { entity } = await props.params;
@@ -192,13 +186,6 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ entity:
   if (!Number.isInteger(id)) return NextResponse.json({ error: "id is required" }, { status: 400 });
   const investigation = await rawPrisma.investigation.findUnique({ where: { id } });
   if (!investigation) return NextResponse.json({ error: "Investigation not found" }, { status: 404 });
-
-  if (body?.toothMode !== undefined) {
-    if (user.userType !== "superadmin") return forbidden(SHARED_ONLY);
-    if (!isToothMode(body.toothMode)) return NextResponse.json({ error: "Invalid toothMode" }, { status: 400 });
-    const item = await rawPrisma.investigation.update({ where: { id }, data: { toothMode: body.toothMode } });
-    return NextResponse.json(item);
-  }
 
   const data: { inChamber?: boolean; price?: number } = {};
   if (body?.inChamber !== undefined) {

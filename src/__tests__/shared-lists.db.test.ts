@@ -89,7 +89,7 @@ run("shared lists (database)", () => {
   });
 
   it("advice: shared defaults, the clinic's own, and each doctor's own", async () => {
-    await as("superadmin", "POST", "suggestions", { name: `Default ${stamp}`, type: "oral_hygiene" });
+    await as("superadmin", "POST", "suggestions", { name: `Default ${stamp}`, type: "general" });
     await as("adminA", "POST", "suggestions", { name: `Clinic A ${stamp}`, type: "dietary" });
     const mine = await as("doc1A", "POST", "suggestions", { name: `Doc1 ${stamp}`, type: "follow_up" });
     expect(mine.body).toMatchObject({ scope: "mine", canEdit: true });
@@ -113,7 +113,7 @@ run("shared lists (database)", () => {
   });
 
   it("each clinic sets its own investigation prices", async () => {
-    const test = await as("superadmin", "POST", "investigations", { name: `IOPA ${stamp}`, toothMode: "teeth" });
+    const test = await as("superadmin", "POST", "investigations", { name: `ECG ${stamp}` });
     expect(test.status).toBe(201);
     const id = test.body.id;
     expect((await as("adminA", "PATCH", "investigations", { id, inChamber: true, price: 250 })).status).toBe(200);
@@ -122,12 +122,10 @@ run("shared lists (database)", () => {
 
     const inA = (await as("adminA", "GET", "investigations")).body.find((r: { id: number }) => r.id === id);
     const inB = (await as("adminB", "GET", "investigations")).body.find((r: { id: number }) => r.id === id);
-    expect(inA).toMatchObject({ inChamber: true, price: 275, toothMode: "teeth" });
+    expect(inA).toMatchObject({ inChamber: true, price: 275 });
     expect(inB).toMatchObject({ inChamber: true, price: 400 });
 
     expect((await as("superadmin", "PATCH", "investigations", { id, price: 1 })).status).toBe(403);
-    expect((await as("adminA", "PATCH", "investigations", { id, toothMode: "jaw" })).status).toBe(403);
-    expect((await as("superadmin", "PATCH", "investigations", { id, toothMode: "jaw" })).status).toBe(200);
     // Deleting a shared investigation takes every clinic's price for it with it
     expect((await as("superadmin", "DELETE", "investigations", undefined, id)).status).toBe(200);
     expect(await db.rawPrisma.investigationPrice.count({ where: { investigationId: id } })).toBe(0);

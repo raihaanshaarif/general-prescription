@@ -73,7 +73,7 @@ export default function CreateBillPage() {
                 Manual Billing Disabled
               </h2>
               <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 max-w-lg">
-                Billing now uses the ledger system. Create treatment plans or investigations
+                Billing now uses the ledger system. Create investigations
                 and record payments through the ledger so balances stay consistent across
                 all devices.
               </p>

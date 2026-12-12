@@ -41,8 +41,6 @@ type QueueRow = {
   serial: number | null;
   /** The billed treatment, else the first chief complaint */
   procedure: string;
-  /** Teeth of the billed treatment, e.g. "36, 37" */
-  teeth: string;
 };
 
 export interface DashboardData {
@@ -121,7 +119,7 @@ const STATUS_PILL: Record<string, string> = {
   Completed: "bg-primary-50 text-primary-800 dark:bg-primary-500/10 dark:text-primary-300",
   Cancelled: "bg-red-50 text-red-700 line-through dark:bg-red-500/10 dark:text-red-300",
 };
-const STATUS_LABEL: Record<string, string> = { InProgress: "In chair" };
+const STATUS_LABEL: Record<string, string> = { InProgress: "With doctor" };
 const AVATARS = [
   "bg-primary-50 text-primary-800",
   "bg-indigo-50 text-indigo-800",
@@ -207,7 +205,7 @@ export function DashboardClient({
     <div className="space-y-4 stagger-fade-up">
       {/* ─── Hero ─── */}
       <section aria-label="Today" className="hero-banner !rounded-2xl !px-4 !py-3">
-        <ToothOutline className="pointer-events-none absolute -right-4 -top-8 h-40 w-40 text-white/[0.12]" />
+        <ClinicOutline className="pointer-events-none absolute -right-4 -top-8 h-40 w-40 text-white/[0.12]" />
         <div className="relative flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <div className="min-w-0">
             <h1 className="font-display text-[18px] font-extrabold leading-tight tracking-tight text-white" suppressHydrationWarning>
@@ -384,11 +382,6 @@ export function DashboardClient({
                         </p>
                       </div>
                       <div className="flex min-w-0 flex-[1.4] items-center gap-2">
-                        {apt.teeth && (
-                          <span className="whitespace-nowrap rounded-lg bg-primary-50 px-2 py-1 text-[12px] font-bold text-primary-900 dark:bg-primary-500/10 dark:text-primary-200">
-                            {apt.teeth}
-                          </span>
-                        )}
                         <span className="truncate text-[13px] text-slate-600 dark:text-slate-300">{apt.procedure || "—"}</span>
                       </div>
                       {apt.patientPhone ? (
@@ -696,7 +689,7 @@ function FocusCard({ data }: { data: DashboardData }) {
         </div>
         <div className="mt-3 flex items-center gap-3">
           <span className="relative flex h-14 w-14 flex-none items-center justify-center rounded-full border-[3px] border-primary-200 bg-white dark:border-primary-500/30 dark:bg-slate-900">
-            <ToothOutline className="h-7 w-7 text-primary-700 dark:text-primary-300" fill="currentColor" fillOpacity={0.08} />
+            <ClinicOutline className="h-7 w-7 text-primary-700 dark:text-primary-300" fill="currentColor" fillOpacity={0.08} />
           </span>
           <div className="min-w-0">
             <h2 id="focus-heading" className="truncate font-display text-[16px] font-bold text-slate-900 dark:text-slate-50">
@@ -705,10 +698,8 @@ function FocusCard({ data }: { data: DashboardData }) {
               </Link>
             </h2>
             <p className="card-subtitle">{who.join(" · ")}</p>
-            {(row.teeth || row.procedure) && (
+            {row.procedure && (
               <p className="mt-1 text-[12.5px] font-semibold text-primary-900 dark:text-primary-200">
-                {row.teeth ? `Tooth ${row.teeth}` : ""}
-                {row.teeth && row.procedure ? " · " : ""}
                 {row.procedure}
               </p>
             )}
@@ -763,7 +754,6 @@ function FocusCard({ data }: { data: DashboardData }) {
               <span className="block truncate text-[13.5px] font-semibold text-slate-900 group-hover:text-primary-700 dark:text-slate-100">
                 {after.patientName}
                 {after.procedure ? ` — ${after.procedure}` : ""}
-                {after.teeth ? `, ${after.teeth}` : ""}
               </span>
             </span>
             <ChevronRight size={16} aria-hidden className="text-slate-400" />
@@ -1063,11 +1053,7 @@ function EmptyPanel({
   );
 }
 
-/** The tooth outline used on the hero and the patient card. */
-function ToothOutline({ className = "", fill = "none", fillOpacity }: { className?: string; fill?: string; fillOpacity?: number }) {
-  return (
-    <svg viewBox="0 0 24 24" fill={fill} fillOpacity={fillOpacity} stroke="currentColor" strokeWidth=".9" strokeLinejoin="round" aria-hidden className={className}>
-      <path d="M7 4c2-1.5 3.5-.5 5 .3 1.5-.8 3-1.8 5-.3 2 1.6 1 5 .3 7-.7 2-1 9-2.6 9s-1.4-5-2.7-5-1.1 5-2.7 5S7.6 13 7 11C6.2 9 5 5.6 7 4z" />
-    </svg>
-  );
+/** The stethoscope outline used on the hero and the patient card. */
+function ClinicOutline({ className = "" }: { className?: string; fill?: string; fillOpacity?: number }) {
+  return <Stethoscope aria-hidden className={className} strokeWidth={0.9} />;
 }

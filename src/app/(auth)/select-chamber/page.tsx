@@ -44,6 +44,9 @@ export default async function SelectChamberPage() {
     );
   }
 
+  // A new clinic has no chamber yet: send the admin to create the first one instead of an empty picker
+  if (chambers.length === 0) redirect("/dashboard/settings/chambers/add");
+
   // Auto-select if only 1 chamber
   if (chambers.length === 1) {
     // Will redirect via client component after setting session

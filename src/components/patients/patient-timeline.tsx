@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Banknote, CalendarCheck, FlaskConical, Receipt, Scissors, Stethoscope } from "lucide-react";
-import { LAB_STATUS, type LabStatus } from "@/lib/lab-cases";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import type { TimelineEvent } from "@/lib/patient-timeline";
 
@@ -12,7 +11,6 @@ const FILTERS: { key: "all" | TimelineEvent["kind"]; label: string }[] = [
   { key: "visit", label: "Visits" },
   { key: "bill", label: "Bills" },
   { key: "payment", label: "Payments" },
-  { key: "lab", label: "Lab work" },
 ];
 const PAGE = 30;
 
@@ -46,7 +44,6 @@ export function PatientTimeline({ events }: { events: TimelineEvent[] }) {
     visit: events.filter((e) => e.kind === "visit").length,
     bill: events.filter((e) => e.kind === "bill").length,
     payment: events.filter((e) => e.kind === "payment").length,
-    lab: events.filter((e) => e.kind === "lab").length,
   };
 
   // Group by day while keeping order
@@ -63,7 +60,7 @@ export function PatientTimeline({ events }: { events: TimelineEvent[] }) {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-3 dark:border-slate-800">
         <h3 className="font-semibold text-slate-800 dark:text-slate-200">History</h3>
         <div className="flex flex-wrap gap-1.5">
-          {FILTERS.filter((f) => f.key !== "lab" || counts.lab > 0).map((f) => (
+          {FILTERS.map((f) => (
             <button
               key={f.key}
               type="button"
@@ -126,7 +123,7 @@ function Row({ e }: { e: TimelineEvent }) {
             <span className="text-xs text-slate-400">{time(e.at)}</span>
             {e.serial != null && <span className="badge badge-neutral font-mono">SL {e.serial}</span>}
             <span className="badge badge-neutral">{e.visitType}</span>
-            <span className={APPT_BADGE[e.status] ?? "badge badge-neutral"}>{e.status === "InProgress" ? "In chair" : e.status}</span>
+            <span className={APPT_BADGE[e.status] ?? "badge badge-neutral"}>{e.status === "InProgress" ? "With doctor" : e.status}</span>
             {e.chamberName && <span className="text-xs text-slate-400">{e.chamberName}</span>}
           </div>
           {(e.complaints.length > 0 || e.diagnosis.length > 0) && (
@@ -179,31 +176,6 @@ function Row({ e }: { e: TimelineEvent }) {
           <Link href={`/dashboard/billing/receipt/${e.id}`} className="text-xs text-primary-700 hover:underline dark:text-primary-300">
             receipt
           </Link>
-        </div>
-      </div>
-    );
-  }
-  if (e.kind === "lab") {
-    const st = LAB_STATUS[e.status as LabStatus] ?? { label: e.status, badge: "badge badge-neutral" };
-    return (
-      <div className="flex items-start gap-3">
-        <FlaskConical size={16} className="mt-0.5 shrink-0 text-accent-600" aria-hidden />
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-          <Link href={`/dashboard/lab-work/${e.id}`} className="font-medium text-slate-900 hover:underline dark:text-slate-100">
-            {e.work}
-            {e.teeth ? ` (${e.teeth})` : ""} sent to {e.lab}
-          </Link>
-          <span className={st.badge}>{st.label}</span>
-          {e.remakeCount > 0 && <span className="badge badge-warning">Remake {e.remakeCount}</span>}
-          <span className="text-xs text-slate-500">
-            {e.fittedDate
-              ? `fitted ${formatDate(e.fittedDate)}`
-              : e.receivedDate
-                ? `back ${formatDate(e.receivedDate)}`
-                : e.dueDate && e.status === "sent"
-                  ? `due ${formatDate(e.dueDate)}`
-                  : ""}
-          </span>
         </div>
       </div>
     );

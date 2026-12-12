@@ -12,8 +12,8 @@ const display = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["600", "700", "
 const bengali = Noto_Sans_Bengali({ subsets: ["bengali"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: "e-Prescription Dental Clinic",
-  description: "Complete dental clinic management solution",
+  title: "Prescription Management System",
+  description: "Clinic and prescription management",
   manifest: "/manifest.json",
   icons: {
     icon: "/favicon.ico",

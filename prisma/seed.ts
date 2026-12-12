@@ -1,6 +1,5 @@
 import { UserType, UserStatus } from "@prisma/client";
 import bcrypt from "bcryptjs";
-import { DIAGNOSIS_OPTIONS_WITH_CATEGORIES, TREATMENT_OPTIONS_WITH_CATEGORIES } from "@/lib/teeth";
 
 // Demo data is written as clinic 1 (withLicense below); the license and the super admin, who
 // belong to no clinic, go through the unguarded client.
@@ -19,7 +18,7 @@ async function main() {
     update: {},
     create: {
       id: 1,
-      clinicName: "Dental Care Clinic",
+      clinicName: "Medical Care Clinic",
       isActive: true,
       plan: "professional",
       startDate: new Date(),
@@ -32,8 +31,8 @@ async function main() {
     where: { id: 1 },
     update: {},
     create: {
-      companyName: "Dental Care Clinic",
-      companyTagline: "Your Smile, Our Priority",
+      companyName: "Medical Care Clinic",
+      companyTagline: "Your Health, Our Priority",
     },
   });
 
@@ -74,7 +73,7 @@ async function main() {
       password: hashedPassword,
       firstName: "Admin",
       lastName: "User",
-      email: "admin@dentalclinic.com",
+      email: "admin@medicalclinic.local",
       phone: "01700000000",
       userType: UserType.admin,
       designation: "System Administrator",
@@ -92,7 +91,7 @@ async function main() {
       password: hashedPassword,
       firstName: "Dr. Wahidul",
       lastName: "Islam",
-      email: "doctor@dentalclinic.com",
+      email: "doctor@medicalclinic.local",
       phone: "01700000001",
       userType: UserType.doctor,
       designation: "Senior Dentist",
@@ -110,7 +109,7 @@ async function main() {
       password: hashedPassword,
       firstName: "Dr. Sarah",
       lastName: "Ahmed",
-      email: "doctor2@dentalclinic.com",
+      email: "doctor2@medicalclinic.local",
       phone: "01700000002",
       userType: UserType.doctor,
       designation: "Orthodontist",
@@ -128,10 +127,10 @@ async function main() {
       password: hashedPassword,
       firstName: "Staff",
       lastName: "Member",
-      email: "staff@dentalclinic.com",
+      email: "staff@medicalclinic.local",
       phone: "01700000003",
       userType: UserType.staff,
-      designation: "Dental Assistant",
+      designation: "Clinic Assistant",
       doctorId: doctor1.id,
       status: UserStatus.active,
       subscriptionPlan: "basic",
@@ -147,7 +146,7 @@ async function main() {
       password: hashedPassword,
       firstName: "Staff",
       lastName: "Two",
-      email: "staff2@dentalclinic.com",
+      email: "staff2@medicalclinic.local",
       phone: "01700000004",
       userType: UserType.staff,
       designation: "Receptionist",
@@ -166,7 +165,7 @@ async function main() {
       password: hashedPassword,
       firstName: "Supervisor",
       lastName: "User",
-      email: "supervisor@dentalclinic.com",
+      email: "supervisor@medicalclinic.local",
       phone: "01700000005",
       userType: UserType.supervisor,
       designation: "Clinic Supervisor",
@@ -178,16 +177,16 @@ async function main() {
 
   // Seed Chief Complaints
   const chiefComplaints = [
-    "Toothache",
-    "Bleeding Gums",
-    "Sensitivity",
-    "Broken Tooth",
-    "Swelling",
-    "Bad Breath",
-    "Loose Tooth",
-    "Jaw Pain",
-    "Discoloration",
-    "Missing Tooth",
+    "Fever",
+    "Cough",
+    "Headache",
+    "Abdominal Pain",
+    "Chest Pain",
+    "Shortness of Breath",
+    "Vomiting",
+    "Diarrhoea",
+    "Body Ache",
+    "Weakness",
   ];
   for (const name of chiefComplaints) {
     await prisma.chiefComplaint.create({ data: { name } });
@@ -211,43 +210,38 @@ async function main() {
   }
 
   // Seed Investigations
-  // toothMode: "teeth" asks for teeth in the prescription editor, "jaw" for a jaw, "none" for neither
-  const investigations: { name: string; toothMode: string }[] = [
-    { name: "X-Ray (Periapical)", toothMode: "teeth" },
-    { name: "X-Ray (OPG)", toothMode: "none" },
-    { name: "X-Ray (Bitewing)", toothMode: "teeth" },
-    { name: "X-Ray (Occlusal)", toothMode: "jaw" },
-    { name: "CBCT Scan", toothMode: "teeth" },
-    { name: "Blood Test (CBC)", toothMode: "none" },
-    { name: "Blood Sugar Test", toothMode: "none" },
-    { name: "Biopsy", toothMode: "none" },
-    { name: "Pulp Vitality Test", toothMode: "teeth" },
+  const investigations = [
+    "CBC",
+    "Random Blood Sugar",
+    "HbA1c",
+    "Lipid Profile",
+    "Serum Creatinine",
+    "SGPT",
+    "Urine R/E",
+    "Chest X-Ray (P/A view)",
+    "ECG",
+    "Ultrasonography of Whole Abdomen",
   ];
-  for (const data of investigations) {
-    await prisma.investigation.create({ data });
+  for (const name of investigations) {
+    await prisma.investigation.create({ data: { name } });
   }
 
-  // Seed Diagnosis with the same labels and parent categories currently used in the treatment-plan UI.
-  for (const item of DIAGNOSIS_OPTIONS_WITH_CATEGORIES) {
-    const existing = (await prisma.diagnosis.findFirst({ where: { name: item.name } })) as
-      | { id: number; name: string; category?: string | null }
-      | null;
-    if (!existing) {
-      await prisma.diagnosis.create({ data: { name: item.name, category: item.category } });
-    } else if (!existing.category) {
-      await prisma.diagnosis.update({ where: { id: existing.id }, data: { category: item.category } });
-    }
-  }
-
-  // Seed Treatment Plans with the same grouped option names used in the treatment-plan UI.
-  for (const item of TREATMENT_OPTIONS_WITH_CATEGORIES) {
-    const existing = (await prisma.treatmentPlan.findFirst({ where: { name: item.name } })) as
-      | { id: number; name: string; category?: string | null }
-      | null;
-    if (!existing) {
-      await prisma.treatmentPlan.create({ data: { name: item.name, category: item.category } });
-    } else if (!existing.category) {
-      await prisma.treatmentPlan.update({ where: { id: existing.id }, data: { category: item.category } });
+  // Seed Diagnosis
+  const diagnoses: { name: string; category: string }[] = [
+    { name: "Viral Fever", category: "Infection" },
+    { name: "Upper Respiratory Tract Infection", category: "Infection" },
+    { name: "Urinary Tract Infection", category: "Infection" },
+    { name: "Acute Gastroenteritis", category: "Gastrointestinal" },
+    { name: "Gastritis", category: "Gastrointestinal" },
+    { name: "Hypertension", category: "Cardiovascular" },
+    { name: "Type 2 Diabetes Mellitus", category: "Endocrine" },
+    { name: "Bronchial Asthma", category: "Respiratory" },
+    { name: "Migraine", category: "Neurological" },
+    { name: "Iron Deficiency Anaemia", category: "Haematology" },
+  ];
+  for (const data of diagnoses) {
+    if (!(await prisma.diagnosis.findFirst({ where: { name: data.name } }))) {
+      await prisma.diagnosis.create({ data });
     }
   }
 
@@ -264,18 +258,18 @@ async function main() {
     "Twice Daily",
     "Thrice Daily",
   ];
+  // The migrations ship some of these already
   for (const name of dosages) {
-    await prisma.medicineDosage.create({ data: { name } });
+    if (!(await prisma.medicineDosage.findFirst({ where: { name } }))) await prisma.medicineDosage.create({ data: { name } });
   }
 
   // Meal and duration options for the medicine form (the migration seeds the same lists)
-  const meals = ["খাবার পরে", "খাবার আগে", "খাবারের সাথে", "খালি পেটে", "রাতে ঘুমানোর আগে", "After Meal", "Before Meal"];
+  const meals = ["After Meal", "Before Meal", "With Meal", "Empty Stomach", "At Bedtime"];
   if ((await prisma.medicineMeal.count()) === 0) {
     for (const name of meals) await prisma.medicineMeal.create({ data: { name } });
   }
   const durations = [
     "Once", "1 day", "3 days", "5 days", "7 days", "10 days", "15 days", "1 month", "3 months", "Continue",
-    "৩ দিন", "৫ দিন", "৭ দিন", "১০ দিন", "১৫ দিন", "১ মাস", "চলবে",
   ];
   if ((await prisma.medicineDuration.count()) === 0) {
     for (const name of durations) await prisma.medicineDuration.create({ data: { name } });
@@ -283,16 +277,16 @@ async function main() {
 
   // Seed Medicines
   const medicines = [
-    "Amoxicillin 500mg",
-    "Metronidazole 400mg",
-    "Ibuprofen 400mg",
     "Paracetamol 500mg",
-    "Clindamycin 300mg",
-    "Diclofenac 50mg",
-    "Chlorhexidine Mouthwash",
-    "Fluconazole 150mg",
-    "Dexamethasone 0.5mg",
+    "Amoxicillin 500mg",
+    "Azithromycin 500mg",
+    "Cetirizine 10mg",
     "Omeprazole 20mg",
+    "Metformin 500mg",
+    "Amlodipine 5mg",
+    "Salbutamol Inhaler",
+    "Oral Rehydration Salt",
+    "Ibuprofen 400mg",
   ];
   for (const name of medicines) {
     // Shared list, not clinic 1's own: written without a clinic
@@ -301,13 +295,12 @@ async function main() {
 
   // Seed Suggestions
   const suggestions = [
-    { name: "Brush twice daily", type: "oral_hygiene" },
-    { name: "Use soft bristle toothbrush", type: "oral_hygiene" },
-    { name: "Floss daily", type: "oral_hygiene" },
-    { name: "Avoid hard food", type: "dietary" },
-    { name: "Avoid cold drinks", type: "dietary" },
+    { name: "Take adequate rest", type: "general" },
+    { name: "Drink plenty of water", type: "general" },
+    { name: "Avoid oily and spicy food", type: "dietary" },
+    { name: "Reduce salt intake", type: "dietary" },
     { name: "Avoid smoking", type: "lifestyle" },
-    { name: "Use mouthwash after meals", type: "oral_hygiene" },
+    { name: "Walk 30 minutes daily", type: "lifestyle" },
     { name: "Follow up after 7 days", type: "follow_up" },
   ];
   for (const s of suggestions) {
@@ -316,7 +309,7 @@ async function main() {
   }
 
   // Seed Inventory Categories
-  const categories = ["Dental Materials", "Instruments", "Consumables", "Equipment"];
+  const categories = ["Medical Supplies", "Instruments", "Consumables", "Equipment"];
   for (const name of categories) {
     await prisma.inventoryCategory.create({ data: { name } });
   }

@@ -14,11 +14,9 @@ type Search = { tab?: string; page?: string; user?: string; patient?: string; fr
 const FIELD_LABELS: Record<string, string> = {
   chiefComplaints: "Chief complaints",
   systemicAlerts: "Medical alerts",
-  dentalHistory: "Dental history",
   investigations: "Investigations",
   onExamination: "On examination",
   diagnosis: "Diagnosis",
-  treatmentPlans: "Treatment plan",
   medicines: "Medicines",
   suggestions: "Advice",
   nextVisitDate: "Next visit",

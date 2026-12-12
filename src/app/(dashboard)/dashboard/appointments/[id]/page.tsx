@@ -5,9 +5,8 @@ import { auth } from "@/lib/auth";
 import { canViewPatientPage, canWriteClinical } from "@/lib/access";
 import { redirect, notFound } from "next/navigation";
 import { AppointmentEditor } from "./appointment-editor";
-import { normalizeInvestigations, isToothMode, pendingInvestigations } from "@/lib/investigations";
+import { normalizeInvestigations, pendingInvestigations } from "@/lib/investigations";
 import { getPatientDues } from "@/lib/patient-dues";
-import { buildPatientHistory } from "@/lib/tooth-history";
 import type { PreviousPrescription } from "@/lib/previous-prescriptions";
 import { normalizeVitals, normalizeReferral, EMPTY_VITALS, EMPTY_REFERRAL } from "@/lib/prescription-extras";
 import { dateKey } from "@/lib/clinic-time";
@@ -20,10 +19,8 @@ const groupsOf = (rows: { name: string; category: string | null }[]) =>
 export default async function AppointmentDetailPage(
   props: {
     params: Promise<{ id: string }>;
-    searchParams?: Promise<{ view?: string }>;
   }
 ) {
-  const searchParams = await props.searchParams;
   const params = await props.params;
   const session = await auth();
   if (!session?.user) redirect("/login");
@@ -48,17 +45,14 @@ export default async function AppointmentDetailPage(
   const [
     chiefComplaints,
     medicalHistory,
-    dentalHistory,
     investigations,
     diagnoses,
-    treatmentPlans,
     medicines,
     medicineDosages,
     medicineMeals,
     medicineDurations,
     suggestions,
     settings,
-    planRecordsSets,
     doctorChambers,
     defaultChamber,
     investigationPrices,
@@ -66,10 +60,8 @@ export default async function AppointmentDetailPage(
   ] = await Promise.all([
     prisma.chiefComplaint.findMany({ orderBy: { name: "asc" } }),
     prisma.systemicAlert.findMany({ orderBy: { name: "asc" } }),
-    prisma.dentalHistory.findMany({ orderBy: { name: "asc" } }),
     prisma.investigation.findMany({ orderBy: { name: "asc" } }),
     prisma.diagnosis.findMany({ orderBy: { name: "asc" } }),
-    prisma.treatmentPlan.findMany({ orderBy: { name: "asc" } }),
     prisma.medicine.findMany({ orderBy: { name: "asc" } }),
     prisma.medicineDosage.findMany({ where: { language: rxLanguage }, orderBy: { id: "asc" } }),
     prisma.medicineMeal.findMany({ where: { language: rxLanguage }, orderBy: { id: "asc" } }),
@@ -80,7 +72,6 @@ export default async function AppointmentDetailPage(
       orderBy: { name: "asc" },
     }),
     prisma.settings.findFirst(),
-    prisma.treatmentPlanRecordsSet.findMany({ orderBy: { name: "asc" } }),
     prisma.doctorChamber.findMany({
       where: { doctorId: appointment.doctorId },
       include: { chamber: true },
@@ -131,7 +122,7 @@ export default async function AppointmentDetailPage(
           investigations: true,
           medicines: true,
           suggestions: true,
-          treatmentPlans: true,
+          diagnosis: true,
           chiefComplaints: true,
           systemicAlerts: true,
         },
@@ -150,23 +141,6 @@ export default async function AppointmentDetailPage(
     (v) => Array.isArray(v.prescription?.medicines) && v.prescription.medicines.length > 0
   );
 
-  // Everything done for this patient before today, for the chart and the Previous visits list
-  const history = buildPatientHistory(
-    previousVisits.map((v) => ({
-      appointmentId: v.id,
-      date: dateKey(v.datetime),
-      visitType: v.visitType,
-      doctor: `${v.doctor.firstName} ${v.doctor.lastName}`.trim(),
-      chiefComplaints: v.prescription?.chiefComplaints ?? [],
-      treatmentPlans: Array.isArray(v.prescription?.treatmentPlans) ? (v.prescription!.treatmentPlans as any) : [],
-      tests: normalizeInvestigations(v.prescription?.investigations).map((i) =>
-        i.teeth?.length ? `${i.name} ${i.teeth.join(", ")}` : i.name
-      ),
-      medicines: Array.isArray(v.prescription?.medicines)
-        ? (v.prescription!.medicines as any[]).map((m) => [m?.name, m?.duration].filter(Boolean).join(", ")).filter(Boolean)
-        : [],
-    }))
-  );
   // Medical alerts belong to the patient, so a new visit starts with the ones already known
   const carriedAlerts = previousVisits.find((v) => (v.prescription?.systemicAlerts?.length ?? 0) > 0)?.prescription?.systemicAlerts ?? [];
 
@@ -180,7 +154,7 @@ export default async function AppointmentDetailPage(
       visitType: v.visitType,
       doctor: `${v.doctor.firstName} ${v.doctor.lastName}`.trim(),
       complaints: v.prescription?.chiefComplaints ?? [],
-      diagnosis: history.visits.find((h) => h.appointmentId === v.id)?.diagnosis ?? [],
+      diagnosis: v.prescription?.diagnosis ?? [],
       medicines: (Array.isArray(v.prescription?.medicines) ? v.prescription!.medicines : []) as any,
       advice: (Array.isArray(v.prescription?.suggestions) ? v.prescription!.suggestions : []) as any,
     }))
@@ -189,10 +163,8 @@ export default async function AppointmentDetailPage(
   return (
     <AppointmentEditor
       canEditClinical={canWriteClinical(session.user as any)}
-      history={history}
       patientDue={patientDue}
       previousPrescriptions={previousPrescriptions}
-      initialView={searchParams?.view === "prescription" ? "medication" : "treatment_plan"}
       lastVisitDate={(previousVisits[0] ? dateKey(previousVisits[0].datetime) : null)}
       lastRx={
         lastRxVisit
@@ -235,42 +207,34 @@ export default async function AppointmentDetailPage(
           ? {
               chiefComplaints: appointment.prescription.chiefComplaints,
               medicalHistory: appointment.prescription.systemicAlerts,
-              dentalHistory: (appointment.prescription as any).dentalHistory || [],
               investigations: normalizeInvestigations(appointment.prescription.investigations),
               onExamination: appointment.prescription.onExamination ?? [],
+              diagnosis: appointment.prescription.diagnosis ?? [],
               vitals: normalizeVitals(appointment.prescription.vitals),
               referral: normalizeReferral(appointment.prescription.referral),
               anaesthetic: normalizeAnaesthetic(appointment.prescription.anaesthetic),
               specialNote: appointment.prescription.specialNote ?? "",
-              treatmentPlans: (appointment.prescription.treatmentPlans as any) || [],
               medicines: (appointment.prescription.medicines as any) || [],
               medicineHistory: (appointment.prescription.medicineHistory as any) || [],
               suggestions: (appointment.prescription.suggestions as any) || [],
-              teethDrawing: appointment.prescription.teethDrawing || "",
-              teethType: (appointment.prescription.teethType as any) || "Permanent",
               department: (appointment.prescription.department as any) || {},
-              planRecords: (appointment.prescription.planRecords as any) || {},
               nextVisitDate:
                 appointment.prescription.nextVisitDate?.toISOString().split("T")[0] || "",
             }
           : {
               chiefComplaints: [],
               medicalHistory: carriedAlerts,
-              dentalHistory: [],
               investigations: [],
               onExamination: [],
+              diagnosis: [],
               vitals: { ...EMPTY_VITALS },
               referral: { ...EMPTY_REFERRAL },
               anaesthetic: { ...EMPTY_ANAESTHETIC },
               specialNote: "",
-              treatmentPlans: [],
               medicines: [],
               medicineHistory: [],
               suggestions: [],
-              teethDrawing: "",
-              teethType: "Permanent",
               department: {},
-              planRecords: {},
               nextVisitDate: "",
             }
       }
@@ -282,19 +246,16 @@ export default async function AppointmentDetailPage(
           chiefComplaints: groupsOf(chiefComplaints),
           onExamination: groupsOf(examinationFindings),
           medicalHistory: groupsOf(medicalHistory),
-          dentalHistory: groupsOf(dentalHistory),
+          diagnosis: groupsOf(diagnoses),
         },
         medicalHistory: medicalHistory.map((s) => s.name),
-        dentalHistory: dentalHistory.map((d) => d.name),
         investigations: investigations.map((i) => ({
           name: i.name,
-          toothMode: isToothMode(i.toothMode) ? i.toothMode : "none",
           inChamber: priceOf.get(i.id)?.inChamber ?? false,
           price: priceOf.get(i.id)?.price ?? 0,
           ...(i.category ? { group: i.category } : {}),
         })),
         diagnoses: diagnoses.map((d) => d.name),
-        treatmentPlans: treatmentPlans.map((t) => t.name),
         medicines: medicines.map((m) => {
           const parts = [m.name];
           if ((m as any).genericName) parts.push(`(${(m as any).genericName})`);
@@ -306,11 +267,9 @@ export default async function AppointmentDetailPage(
         medicineDurations: medicineDurations.map((d) => d.name).sort((a, b) => durationOrder(a) - durationOrder(b)),
         rxLanguage,
         suggestions: suggestions.map((s) => ({ name: s.name, type: s.type })),
-        planRecordsSets: planRecordsSets.filter((p) => p.type === "plan").map((p) => p.name),
-        recordSets: planRecordsSets.filter((p) => p.type === "record").map((p) => p.name),
       }}
       settings={{
-        companyName: settings?.companyName || "Dental Clinic",
+        companyName: settings?.companyName || "Medical Clinic",
         companyTagline: settings?.companyTagline || "",
         printHeader: settings?.printHeader || "",
         ...printLayout,

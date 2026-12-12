@@ -32,7 +32,7 @@ run("ledger, access and rate limits (database)", () => {
     const l = await prisma.patientLedger.create({ data: { patientId: patient.id } });
     const bill = await prisma.bill.create({
       data: {
-        billNumber: `B-${stamp}`, patientId: patient.id, ledgerId: l.id, treatmentType: "treatment_plan",
+        billNumber: `B-${stamp}`, patientId: patient.id, ledgerId: l.id, treatmentType: "consultation",
         treatmentDescription: "t", treatmentStartDate: new Date(), subtotal: 100, netAmount: 100, dueAmount: 100,
       },
     });

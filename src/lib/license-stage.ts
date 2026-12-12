@@ -41,7 +41,6 @@ export const STAGE_LABEL: Record<LicenseStage, { label: string; badge: string }>
  * whose package leaves a feature out doesn't see it in the menu and is refused by the server.
  */
 export const FEATURES = [
-  { key: "lab", label: "Lab work", paths: ["/dashboard/lab-work", "/api/lab-cases", "/api/lab-vendors", "/api/lab-payments"] },
   { key: "inventory", label: "Inventory", paths: ["/dashboard/inventory", "/api/inventory"] },
   { key: "finance", label: "Finance (income and expenses)", paths: ["/dashboard/finance", "/api/expenses"] },
   { key: "reports", label: "Reports", paths: ["/dashboard/reports"] },

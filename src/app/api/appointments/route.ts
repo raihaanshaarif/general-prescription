@@ -5,6 +5,7 @@ import { nextAppointmentNo } from "@/lib/patient-number";
 import { auth } from "@/lib/auth";
 import { denyPatientAccess, auditRequest } from "@/lib/access";
 import { getActiveChamberId } from "@/lib/active-chamber";
+import { syncConsultationBill } from "@/lib/investigation-billing";
 import { validateBody, createAppointmentSchema } from "@/lib/validations";
 
 export async function GET(req: NextRequest) {
@@ -129,6 +130,7 @@ export async function POST(req: NextRequest) {
       await tx.prescription.create({ data: { appointmentId: created.id } });
       return created;
     });
+    await syncConsultationBill(appointment.id);
 
     return NextResponse.json(appointment, { status: 201 });
   } catch (err: any) {

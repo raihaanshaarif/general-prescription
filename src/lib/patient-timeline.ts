@@ -18,12 +18,11 @@ export type TimelineEvent =
     }
   | { kind: "bill"; at: string; id: number; billNumber: string; title: string; amount: number; due: number; status: string; appointmentId: number | null }
   | { kind: "payment"; at: string; id: number; receiptNumber: string; amount: number; method: string; billNumber: string; reversed: boolean; reason: string | null }
-  | { kind: "adjustment"; at: string; id: number; number: string; type: string; amount: number; reason: string; billNumber: string }
-  | { kind: "lab"; at: string; id: number; caseNo: number; lab: string; work: string; teeth: string; status: string; dueDate: string | null; receivedDate: string | null; fittedDate: string | null; remakeCount: number };
+  | { kind: "adjustment"; at: string; id: number; number: string; type: string; amount: number; reason: string; billNumber: string };
 
-/** Visits, bills, payments, adjustments and lab work of a patient, newest first. */
+/** Visits, bills, payments and adjustments of a patient, newest first. */
 export async function getPatientTimeline(patientId: number): Promise<TimelineEvent[]> {
-  const [appointments, bills, payments, adjustments, labCases] = await Promise.all([
+  const [appointments, bills, payments, adjustments] = await Promise.all([
     prisma.appointment.findMany({
       where: { patientId },
       select: {
@@ -48,10 +47,6 @@ export async function getPatientTimeline(patientId: number): Promise<TimelineEve
     prisma.billAdjustment.findMany({
       where: { patientId, status: "approved" },
       select: { id: true, adjustmentNumber: true, adjustmentType: true, adjustmentAmount: true, adjustmentReason: true, createdAt: true, bill: { select: { billNumber: true } } },
-    }),
-    prisma.labCase.findMany({
-      where: { patientId },
-      select: { id: true, caseNo: true, vendor: { select: { name: true } }, work: true, teeth: true, status: true, sentDate: true, dueDate: true, receivedDate: true, fittedDate: true, remakeCount: true },
     }),
   ]);
 
@@ -100,20 +95,6 @@ export async function getPatientTimeline(patientId: number): Promise<TimelineEve
       amount: Number(x.adjustmentAmount),
       reason: x.adjustmentReason,
       billNumber: x.bill.billNumber,
-    })),
-    ...labCases.map((c): TimelineEvent => ({
-      kind: "lab",
-      at: c.sentDate.toISOString(),
-      id: c.id,
-      caseNo: c.caseNo,
-      lab: c.vendor.name,
-      work: c.work,
-      teeth: c.teeth,
-      status: c.status,
-      dueDate: c.dueDate?.toISOString() ?? null,
-      receivedDate: c.receivedDate?.toISOString() ?? null,
-      fittedDate: c.fittedDate?.toISOString() ?? null,
-      remakeCount: c.remakeCount,
     })),
   ];
   return events.sort((a, b) => b.at.localeCompare(a.at));

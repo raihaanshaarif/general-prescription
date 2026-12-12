@@ -23,7 +23,7 @@ import { formatDate } from "@/lib/utils";
 import { TemplateModal } from "@/components/template-modal";
 import type { PrescriptionData, Medicine, SuggestionItem } from "./appointment-editor";
 import { formatTaperSummary, isTapered, taperSteps } from "@/lib/medicine-taper";
-import { ANAESTHETICS, CARTRIDGE_VOLUMES, EMPTY_ANAESTHETIC, anaestheticDose, matchingTemplates, runningCourses, weightKg } from "@/lib/rx-safety";
+import { EMPTY_ANAESTHETIC, matchingTemplates, runningCourses } from "@/lib/rx-safety";
 import { investigationKey, type InvestigationOption, type PendingInvestigation } from "@/lib/investigations";
 import { InvestigationList } from "@/components/investigation-list";
 import { downloadPaperPdf, pdfName, whatsappNumber } from "@/lib/paper-pdf";
@@ -75,9 +75,9 @@ interface Props {
   options: {
     chiefComplaints: string[];
     onExamination: string[];
-    groups: Record<"chiefComplaints" | "onExamination" | "medicalHistory" | "dentalHistory", Record<string, string>>;
+    groups: Record<"chiefComplaints" | "onExamination" | "medicalHistory" | "diagnosis", Record<string, string>>;
     medicalHistory: string[];
-    dentalHistory: string[];
+    diagnoses: string[];
     investigations: InvestigationOption[];
     medicines: string[];
     medicineDosages: string[];
@@ -115,7 +115,7 @@ type CardId = "clinical" | "investigations" | "medicines" | "advice" | "followup
 const SECTION_TARGET: Record<RxSection, { card: CardId; focus: string }> = {
   cc: { card: "clinical", focus: "rx-cc" },
   medical: { card: "clinical", focus: "rx-medical" },
-  dental: { card: "clinical", focus: "rx-dental" },
+  diagnosis: { card: "clinical", focus: "rx-diagnosis" },
   oe: { card: "clinical", focus: "rx-oe" },
   vitals: { card: "clinical", focus: "vital-bp" },
   investigations: { card: "investigations", focus: "rx-investigation-input" },
@@ -303,9 +303,8 @@ export function PrescriptionView({
   // Courses from earlier visits the patient should still be taking: checked against today's medicines
   const recent = useMemo(() => runningCourses(previousPrescriptions, appointment.datetime.slice(0, 10)), [previousPrescriptions, appointment.datetime]);
   const anaesthetic = data.anaesthetic ?? EMPTY_ANAESTHETIC;
-  const laDose = anaestheticDose(anaesthetic, weightKg(data.vitals.weight));
 
-  // The doctor's saved sets, offered when their name matches a diagnosis or treatment of this visit
+  // The doctor's saved sets, offered when their name matches a diagnosis or complaint of this visit
   const [templates, setTemplates] = useState<{ id: number; name: string; type: string; medicines: Medicine[] | null; suggestions: SuggestionItem[] | null }[]>([]);
   useEffect(() => {
     fetch("/api/prescription-templates")
@@ -314,8 +313,8 @@ export function PrescriptionView({
       .catch(() => {});
   }, [templateModal]); // again after the template window closes: one may have been saved or deleted
   const visitNames = useMemo(
-    () => data.treatmentPlans.flatMap((t) => [t.dental_diagnosis, t.treatment_plan, ...((t as { treatment_items?: { name: string }[] }).treatment_items ?? []).map((i) => i.name)]).filter((n): n is string => Boolean(n && n.trim())),
-    [data.treatmentPlans]
+    () => [...data.diagnosis, ...data.chiefComplaints].filter((n) => n.trim()),
+    [data.diagnosis, data.chiefComplaints]
   );
   const suggestedMedicineSets = matchingTemplates(templates.filter((t) => t.type === "medicine" && (t.medicines?.length ?? 0) > 0), visitNames).filter(({ template }) => !template.medicines!.every((m) => data.medicines.some((e) => e.name === m.name)));
   const suggestedAdviceSets = matchingTemplates(templates.filter((t) => t.type !== "medicine" && (t.suggestions?.length ?? 0) > 0), visitNames).filter(({ template }) => !template.suggestions!.every((a) => data.suggestions.some((e) => e.name === a.name && e.type === a.type)));
@@ -335,7 +334,7 @@ export function PrescriptionView({
   const clinicalCount =
     data.chiefComplaints.length +
     data.medicalHistory.length +
-    data.dentalHistory.length +
+    data.diagnosis.length +
     data.onExamination.length +
     VITAL_FIELDS.filter((f) => data.vitals[f.key]).length;
   const followUpCount = (data.nextVisitDate ? 1 : 0) + (hasReferral(data.referral) ? 1 : 0) + (data.specialNote.trim() ? 1 : 0);
@@ -357,8 +356,8 @@ export function PrescriptionView({
 
   const saveTemplate = async (type: "medicine" | "advice") => {
     const name = prompt(
-      (type === "medicine" ? "Template name (e.g. Post-Extraction Kit):" : "Template name (e.g. Post-Extraction Advice):") +
-        "\n\nTip: put a treatment or diagnosis in the name (Extraction, Root canal, Pulpitis). The set is then offered by itself on any visit that has it."
+      (type === "medicine" ? "Template name (e.g. Viral Fever):" : "Template name (e.g. Diabetic Diet):") +
+        "\n\nTip: put a treatment or diagnosis in the name (Viral fever, Hypertension, Gastritis). The set is then offered by itself on any visit that has it."
     );
     if (!name?.trim()) return;
     const res = await fetch("/api/prescription-templates", {
@@ -517,68 +516,6 @@ export function PrescriptionView({
                 })}
               </div>
             </div>
-            <div data-rx-field="anaesthetic" className="md:col-span-2">
-              <span className="rx-label">Local anaesthetic given</span>
-              <div className="flex flex-wrap items-center gap-2">
-                <select
-                  id="rx-anaesthetic"
-                  aria-label="Local anaesthetic"
-                  value={anaesthetic.agent}
-                  onChange={(e) => setData({ ...data, anaesthetic: { ...anaesthetic, agent: e.target.value } })}
-                  className="form-input h-8 w-full max-w-xs px-2 py-1 text-[12.5px]"
-                >
-                  <option value="">None recorded</option>
-                  {ANAESTHETICS.map((a) => (
-                    <option key={a.name} value={a.name}>
-                      {a.name}
-                    </option>
-                  ))}
-                </select>
-                {anaesthetic.agent && (
-                  <>
-                    <input
-                      aria-label="Number of cartridges"
-                      inputMode="decimal"
-                      value={anaesthetic.cartridges}
-                      onChange={(e) => setData({ ...data, anaesthetic: { ...anaesthetic, cartridges: e.target.value.replace(/[^0-9০-৯.]/g, "").slice(0, 5) } })}
-                      placeholder="0"
-                      className="form-input h-8 w-16 px-2 py-1 text-center text-[12.5px] tabular-nums"
-                    />
-                    <span className="text-[12px] text-slate-500">cartridges of</span>
-                    <select aria-label="Cartridge size" value={anaesthetic.volume} onChange={(e) => setData({ ...data, anaesthetic: { ...anaesthetic, volume: e.target.value } })} className="form-input h-8 w-20 px-2 py-1 text-[12.5px]">
-                      {CARTRIDGE_VOLUMES.map((v) => (
-                        <option key={v} value={v}>
-                          {v} ml
-                        </option>
-                      ))}
-                    </select>
-                    <input
-                      aria-label="Anaesthetic note"
-                      value={anaesthetic.note}
-                      onChange={(e) => setData({ ...data, anaesthetic: { ...anaesthetic, note: e.target.value.slice(0, 500) } })}
-                      placeholder="Site or technique, e.g. IANB right"
-                      className="form-input h-8 min-w-[10rem] flex-1 px-2 py-1 text-[12.5px]"
-                    />
-                    <button type="button" onClick={() => setData({ ...data, anaesthetic: { ...EMPTY_ANAESTHETIC } })} className="btn-ghost btn-sm">
-                      Clear
-                    </button>
-                  </>
-                )}
-              </div>
-              {laDose && (
-                <p className={clsx("mt-1 text-[12px]", laDose.over ? "font-semibold text-red-600 dark:text-red-400" : "text-slate-500 dark:text-slate-400")}>
-                  {laDose.givenMg !== null && (
-                    <>
-                      {laDose.givenMg} mg given{laDose.givenPerKg ? ` (${laDose.givenPerKg} mg/kg)` : ""}
-                      {laDose.adrenalineMcg ? `, adrenaline ${laDose.adrenalineMcg} mcg` : ""}.{" "}
-                    </>
-                  )}
-                  Maximum {laDose.byWeight ? `for ${weightKg(data.vitals.weight)} kg` : weightKg(data.vitals.weight) ? "for this patient" : "for an adult (enter the weight in Vitals for a child or a small adult)"}: {laDose.maxMg} mg, about {laDose.maxCartridges} cartridges.
-                  {laDose.over ? " This is above the maximum." : ""}
-                </p>
-              )}
-              <p className="mt-0.5 text-[11px] text-slate-400">Kept in the patient&apos;s record. It does not print on the prescription.</p>
-            </div>
             <div data-rx-field="cc">
               <TagInput
                 id="rx-cc"
@@ -611,15 +548,15 @@ export function PrescriptionView({
                 onChange={(items) => setData({ ...data, medicalHistory: items })}
               />
             </div>
-            <div data-rx-field="dental">
+            <div data-rx-field="diagnosis">
               <TagInput
-                id="rx-dental"
-                label="Dental history"
+                id="rx-diagnosis"
+                label="Diagnosis"
                 tone="neutral"
-                items={data.dentalHistory}
-                options={options.dentalHistory}
-                groups={options.groups.dentalHistory}
-                onChange={(items) => setData({ ...data, dentalHistory: items })}
+                items={data.diagnosis}
+                options={options.diagnoses}
+                groups={options.groups.diagnosis}
+                onChange={(items) => setData({ ...data, diagnosis: items })}
               />
             </div>
           </div>
@@ -635,12 +572,11 @@ export function PrescriptionView({
                 {pendingCount} result{pendingCount > 1 ? "s" : ""} pending
               </span>
             )}
-            <span className="text-[12px] text-slate-400">X-rays ask for the teeth; add the result when the report is back</span>
+            <span className="text-[12px] text-slate-400">Add the result when the report is back</span>
           </div>
           <InvestigationList
             items={data.investigations}
             options={options.investigations}
-            teethType={data.teethType}
             pending={pendingInvestigations}
             onUpdate={(items) => setData({ ...data, investigations: items })}
           />
@@ -932,7 +868,7 @@ export function PrescriptionView({
                   id="special-note"
                   rows={3}
                   value={data.specialNote}
-                  placeholder="e.g. Extraction after HbA1c below 8%. Bring previous X-rays."
+                  placeholder="e.g. Bring previous reports. Check sugar before the next visit."
                   onChange={(e) => setData({ ...data, specialNote: e.target.value })}
                   className="form-input text-[12.5px]"
                 />
@@ -956,7 +892,7 @@ export function PrescriptionView({
                 type="text"
                 list="referral-specialties"
                 value={data.referral.specialty}
-                placeholder="Specialty, e.g. Oral & Maxillofacial Surgery"
+                placeholder="Specialty, e.g. Cardiology"
                 aria-label="Referral specialty"
                 onChange={(e) => setData({ ...data, referral: { ...data.referral, specialty: e.target.value } })}
                 className="form-input text-[12.5px]"

@@ -112,8 +112,8 @@ async function getDashboardData(user: Parameters<typeof patientScope>[0], chambe
           },
         },
         doctor: { select: { firstName: true, lastName: true } },
-        // What the visit is for: the billed treatment and its teeth, else the chief complaint
-        bills: { select: { treatmentType: true, treatmentTeeth: true }, take: 1, orderBy: { id: "asc" } },
+        // What the visit is for: the billed treatment, else the chief complaint
+        bills: { select: { treatmentType: true }, take: 1, orderBy: { id: "asc" } },
         prescription: { select: { chiefComplaints: true } },
       },
       orderBy: { datetime: "asc" },
@@ -249,7 +249,6 @@ async function getDashboardData(user: Parameters<typeof patientScope>[0], chambe
     visitType: a.visitType,
     serial: a.serial,
     procedure: a.bills[0]?.treatmentType ? readableTreatment(a.bills[0].treatmentType) : a.prescription?.chiefComplaints[0] ?? "",
-    teeth: a.bills[0]?.treatmentTeeth?.split(",").map((t) => t.trim()).filter(Boolean).join(", ") ?? "",
   }));
   const waitingStatuses = ["Pending", "Confirmed"];
   const nextPatient = queueRows.find((a) => waitingStatuses.includes(a.status)) ?? null;
