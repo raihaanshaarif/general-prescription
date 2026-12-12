@@ -47,7 +47,7 @@ interface Props {
 }
 
 // Laid out like a Bangladeshi chamber pad: doctor header, one patient line, a narrow left
-// column of findings (C/C, H/O, O/E, Ix, Dx), the Rx on the right, chamber details along the bottom.
+// column of findings (C/C, H/O, O/E, Investigations, Dx), the Rx on the right, chamber details along the bottom.
 const INK = "#111827";
 const MUTED = "#4b5563";
 const ACCENT = "#12395b";
@@ -174,8 +174,8 @@ export function PrescriptionPaper({
 
           {/* Reports brought in (tests with a result), then tests advised */}
           {[
-            { title: "Reports", items: data.investigations.filter((inv) => inv.result?.trim()) },
-            { title: "Ix", items: data.investigations.filter((inv) => !inv.result?.trim()) },
+            { title: "Investigation Reports", items: data.investigations.filter((inv) => inv.result?.trim()) },
+            { title: "Investigations", items: data.investigations.filter((inv) => !inv.result?.trim()) },
           ]
             .filter((group) => group.items.length > 0)
             .map((group) =>
