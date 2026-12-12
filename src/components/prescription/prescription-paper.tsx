@@ -100,8 +100,8 @@ export function PrescriptionPaper({
       ))}
     </ul>
   );
-  const field = (label: string, value: ReactNode, grow = false) => (
-    <span style={grow ? { flex: 1, minWidth: "180px" } : undefined}>
+  const field = (label: string, value: ReactNode) => (
+    <span>
       <span style={{ color: MUTED }}>{label}: </span>
       <span style={{ fontWeight: 600 }}>{value}</span>
     </span>
@@ -142,13 +142,15 @@ export function PrescriptionPaper({
 
         {/* Patient line */}
         <div style={{ display: "flex", flexWrap: "wrap", gap: "2px 18px", borderBottom: `1px solid ${ACCENT}`, padding: "5px 20px", fontSize: "12px", color: INK }}>
-          {field("Name", patient.name, true)}
+          {/* Who the patient is on the left; the rest pushed to the right */}
+          {field("Name", patient.name)}
+          {field("ID", patient.patientNo)}
+          {patient.phone && field("Mobile", patient.phone)}
+          <span style={{ flex: 1 }} />
           {field("Age", patient.age ? `${patient.age} Y` : "—")}
           {field("Sex", patient.gender || "—")}
           {weight && field("Wt", `${weight} kg`)}
           {patient.bloodGroup && field("Blood", patient.bloodGroup)}
-          {field("ID", patient.patientNo)}
-          {patient.phone && field("Mobile", patient.phone)}
           {field("Date", formatDate(appointment.datetime))}
         </div>
 

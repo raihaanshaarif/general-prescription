@@ -121,7 +121,7 @@ const SECTION_TARGET: Record<RxSection, { card: CardId; focus: string }> = {
   vitals: { card: "clinical", focus: "vital-bp" },
   investigations: { card: "investigations", focus: "rx-investigation-input" },
   medicines: { card: "medicines", focus: "rx-medicine-search" },
-  advice: { card: "advice", focus: "rx-advice-custom" },
+  advice: { card: "advice", focus: "rx-advice" },
   note: { card: "followup", focus: "special-note" },
   referral: { card: "followup", focus: "referral-specialty" },
   nextVisit: { card: "followup", focus: "next-visit-date" },
@@ -169,7 +169,9 @@ export function PrescriptionView({
   const [active, setActive] = useState<RxSection | null>(null);
   const [showHistory, setShowHistory] = useState(false);
   const [showPrevious, setShowPrevious] = useState(false);
-  const [customAdvice, setCustomAdvice] = useState({ name: "", type: "" });
+  // Rarely used follow-up fields stay folded until wanted or already filled
+  const [showNote, setShowNote] = useState(!!data.specialNote.trim());
+  const [showReferral, setShowReferral] = useState(hasReferral(data.referral));
 
   // Preview panel
   const [position, setPosition] = useState<"side" | "below">("side");
@@ -402,25 +404,15 @@ export function PrescriptionView({
 
   // ----- Advice -----
   const hasAdvice = (s: SuggestionItem) => data.suggestions.some((x) => x.name === s.name && x.type === s.type);
-  const toggleAdvice = (s: SuggestionItem) =>
+  // Advice is picked by name; the type (general, dietary ...) comes from the list, or stays as saved
+  const adviceGroups = Object.fromEntries(options.suggestions.map((o) => [o.name, o.type.replace(/_/g, " ")]));
+  const setAdviceNames = (names: string[]) =>
     setData({
       ...data,
-      suggestions: hasAdvice(s)
-        ? data.suggestions.filter((x) => !(x.name === s.name && x.type === s.type))
-        : [...data.suggestions, { name: s.name, type: s.type }],
+      suggestions: names.map(
+        (name) => data.suggestions.find((a) => a.name === name) ?? options.suggestions.find((o) => o.name === name) ?? { name, type: "general" }
+      ).map(({ name, type }) => ({ name, type })),
     });
-  const adviceTypes = Array.from(new Set(options.suggestions.map((o) => o.type)));
-  // Advice typed by hand, or saved earlier and since removed from Settings
-  const customAdviceItems = data.suggestions.filter(
-    (s) => !options.suggestions.some((o) => o.name === s.name && o.type === s.type)
-  );
-  const addCustomAdvice = () => {
-    const name = customAdvice.name.trim();
-    if (!name) return;
-    const item = { name, type: customAdvice.type.trim() || "General" };
-    if (!hasAdvice(item)) setData({ ...data, suggestions: [...data.suggestions, item] });
-    setCustomAdvice({ name: "", type: customAdvice.type });
-  };
 
   const followUps: [string, number][] = [
     ["In 3 days", 3],
@@ -501,9 +493,30 @@ export function PrescriptionView({
           <div className="rx-card-header">
             <Stethoscope size={15} className="text-primary-600" aria-hidden />
             <h2 className="rx-card-title">Clinical</h2>
-            <span className="text-[12px] text-slate-400">Type and press Enter, or click a suggestion</span>
+            <span className="text-[12px] text-slate-400">Type, then ↓ and Enter to pick. Tab goes to the next field.</span>
           </div>
           <div className="grid gap-x-4 gap-y-3.5 p-4 md:grid-cols-2">
+            <div data-rx-field="cc">
+              <TagInput
+                id="rx-cc"
+                label="Chief complaint"
+                items={data.chiefComplaints}
+                options={options.chiefComplaints}
+                groups={options.groups.chiefComplaints}
+                onChange={(items) => setData({ ...data, chiefComplaints: items })}
+              />
+            </div>
+            <div data-rx-field="medical">
+              <TagInput
+                id="rx-medical"
+                label="Medical history / alerts"
+                tone="alert"
+                items={data.medicalHistory}
+                options={options.medicalHistory}
+                groups={options.groups.medicalHistory}
+                onChange={(items) => setData({ ...data, medicalHistory: items })}
+              />
+            </div>
             <div data-rx-field="vitals" className="md:col-span-2">
               <span className="rx-label">Vitals</span>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
@@ -544,16 +557,6 @@ export function PrescriptionView({
                 })}
               </div>
             </div>
-            <div data-rx-field="cc">
-              <TagInput
-                id="rx-cc"
-                label="Chief complaint"
-                items={data.chiefComplaints}
-                options={options.chiefComplaints}
-                groups={options.groups.chiefComplaints}
-                onChange={(items) => setData({ ...data, chiefComplaints: items })}
-              />
-            </div>
             <div data-rx-field="oe">
               <TagInput
                 id="rx-oe"
@@ -561,19 +564,8 @@ export function PrescriptionView({
                 items={data.onExamination}
                 options={options.onExamination.length ? options.onExamination : ON_EXAMINATION_OPTIONS}
                 groups={options.groups.onExamination}
-                placeholder="e.g. TOP on 36"
+                placeholder="e.g. Chest: clear"
                 onChange={(items) => setData({ ...data, onExamination: items })}
-              />
-            </div>
-            <div data-rx-field="medical">
-              <TagInput
-                id="rx-medical"
-                label="Medical history / alerts"
-                tone="alert"
-                items={data.medicalHistory}
-                options={options.medicalHistory}
-                groups={options.groups.medicalHistory}
-                onChange={(items) => setData({ ...data, medicalHistory: items })}
               />
             </div>
             <div data-rx-field="diagnosis">
@@ -749,105 +741,17 @@ export function PrescriptionView({
                 ))}
               </div>
             )}
-            {adviceTypes.length > 0 && (
-              <div className="max-h-72 space-y-3 overflow-y-auto pr-1">
-                {adviceTypes.map((type) => {
-                  const items = options.suggestions.filter((o) => o.type === type);
-                  const allOn = items.every(hasAdvice);
-                  return (
-                    <div key={type}>
-                      <div className="mb-1 flex items-center gap-2">
-                        <span className="rx-label mb-0">{type.replace(/_/g, " ")}</span>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setData({
-                              ...data,
-                              suggestions: allOn
-                                ? data.suggestions.filter((s) => !items.some((o) => o.name === s.name && o.type === s.type))
-                                : [...data.suggestions, ...items.filter((o) => !hasAdvice(o))],
-                            })
-                          }
-                          className="text-[11px] font-medium text-primary-700 hover:underline dark:text-primary-300"
-                        >
-                          {allOn ? "Remove all" : "Add all"}
-                        </button>
-                      </div>
-                      <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
-                        {items.map((o) => (
-                          <label
-                            key={o.name}
-                            className="flex cursor-pointer items-start gap-2 rounded px-1 py-0.5 text-[12.5px] text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800/60"
-                          >
-                            <input
-                              type="checkbox"
-                              checked={hasAdvice(o)}
-                              onChange={() => toggleAdvice(o)}
-                              className="mt-0.5 h-3.5 w-3.5 rounded border-slate-300 text-primary-600 focus:ring-primary-500"
-                            />
-                            <span>{o.name}</span>
-                          </label>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-            {customAdviceItems.length > 0 && (
-              <div className="flex flex-wrap gap-1.5">
-                {customAdviceItems.map((s) => (
-                  <span
-                    key={`${s.type}|${s.name}`}
-                    className="inline-flex items-center gap-1 rounded-full bg-primary-50 py-0.5 pl-2.5 pr-1 text-[12px] text-primary-800 dark:bg-primary-500/15 dark:text-primary-200"
-                  >
-                    <span className="text-primary-500">{s.type.replace(/_/g, " ")}:</span> {s.name}
-                    <button
-                      type="button"
-                      onClick={() => toggleAdvice(s)}
-                      aria-label={`Remove ${s.name}`}
-                      className="inline-flex h-4 w-4 items-center justify-center rounded-full text-[13px] leading-none opacity-60 hover:bg-black/10 hover:opacity-100"
-                    >
-                      ×
-                    </button>
-                  </span>
-                ))}
-              </div>
-            )}
-            <div className="flex items-center gap-2">
-              <input
-                id="rx-advice-custom"
-                type="text"
-                value={customAdvice.name}
-                onChange={(e) => setCustomAdvice({ ...customAdvice, name: e.target.value })}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    addCustomAdvice();
-                  }
-                }}
-                placeholder="Write your own advice and press Enter"
-                aria-label="Custom advice"
-                className="form-input min-w-0 flex-1 text-[12.5px]"
-              />
-              <input
-                type="text"
-                list="rx-advice-types"
-                value={customAdvice.type}
-                onChange={(e) => setCustomAdvice({ ...customAdvice, type: e.target.value })}
-                placeholder="Group"
-                aria-label="Advice group"
-                className="form-input w-28 text-[12.5px]"
-              />
-              <datalist id="rx-advice-types">
-                {adviceTypes.map((t) => (
-                  <option key={t} value={t} />
-                ))}
-              </datalist>
-              <button type="button" onClick={addCustomAdvice} className="btn-secondary btn-sm">
-                Add
-              </button>
-            </div>
+            <TagInput
+              id="rx-advice"
+              label="Advice lines"
+              rows
+              tone="neutral"
+              placeholder="Type to search (English or বাংলা), or write your own and press Enter"
+              items={data.suggestions.map((a) => a.name)}
+              options={options.suggestions.map((o) => o.name)}
+              groups={adviceGroups}
+              onChange={setAdviceNames}
+            />
           </div>
         </section>
 
@@ -888,6 +792,11 @@ export function PrescriptionView({
                   )}
                 </div>
               </div>
+              {!showNote && !data.specialNote.trim() ? (
+                <button type="button" onClick={() => setShowNote(true)} className="rx-chip">
+                  + Add special note
+                </button>
+              ) : (
               <div data-rx-field="note">
                 <label htmlFor="special-note" className="rx-label">
                   Special note <span className="font-normal normal-case text-slate-400">(printed in a box)</span>
@@ -901,7 +810,15 @@ export function PrescriptionView({
                   className="form-input text-[12.5px]"
                 />
               </div>
+              )}
             </div>
+            {!showReferral && !hasReferral(data.referral) ? (
+              <div>
+                <button type="button" onClick={() => setShowReferral(true)} className="rx-chip">
+                  + Add referral
+                </button>
+              </div>
+            ) : (
             <div data-rx-field="referral" className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="rx-label mb-0">Referral</span>
@@ -943,12 +860,13 @@ export function PrescriptionView({
                 id="referral-reason"
                 rows={2}
                 value={data.referral.reason}
-                placeholder="Reason, e.g. Surgical removal of impacted 38"
+                placeholder="Reason, e.g. Chest pain on exertion, for ECG and echo"
                 aria-label="Referral reason"
                 onChange={(e) => setData({ ...data, referral: { ...data.referral, reason: e.target.value } })}
                 className="form-input text-[12.5px]"
               />
             </div>
+            )}
           </div>
         </section>
       </div>
