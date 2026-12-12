@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { openShare, loadPaper } from "@/lib/rx-share";
+import { openShare, loadPaper, SHARE_DAYS } from "@/lib/rx-share";
 import { formatDate } from "@/lib/utils";
 import { isLicenseActive } from "@/lib/license-check";
 import { withLicense } from "@/lib/db";
@@ -21,7 +21,7 @@ export default async function SharedPrescriptionPage(props: { params: Promise<{ 
       <main className="flex min-h-screen items-center justify-center bg-slate-50 p-6 text-center">
         <div className="max-w-sm">
           <h1 className="text-lg font-semibold text-slate-900">This link no longer works</h1>
-          <p className="mt-2 text-sm text-slate-600">Links to a prescription last {30} days. Ask the clinic to send it again.</p>
+          <p className="mt-2 text-sm text-slate-600">Links to a prescription last {SHARE_DAYS} days. Ask the clinic to send it again.</p>
         </div>
       </main>
     );

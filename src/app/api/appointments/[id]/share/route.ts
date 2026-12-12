@@ -18,7 +18,7 @@ async function guard(idParam: string) {
 
 /**
  * POST: make a private link to this visit's prescription for the patient to
- * open on their phone, good for 30 days. Says whether the address is one a
+ * open on their phone, good for 90 days (SHARE_DAYS). Says whether the address is one a
  * phone outside the clinic can reach.
  */
 export async function POST(req: NextRequest, props: { params: Promise<{ id: string }> }) {

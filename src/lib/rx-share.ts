@@ -6,7 +6,8 @@ import { normalizeReferral, normalizeVitals } from "@/lib/prescription-extras";
 import type { PrescriptionData } from "@/lib/types";
 
 /** How long a shared prescription link keeps working. */
-export const SHARE_DAYS = 30;
+// Long enough for a pharmacy to scan the printed QR code for a refill.
+export const SHARE_DAYS = 90;
 
 const hash = (token: string) => createHash("sha256").update(token).digest("hex");
 

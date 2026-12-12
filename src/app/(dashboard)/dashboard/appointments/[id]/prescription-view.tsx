@@ -27,6 +27,7 @@ import { EMPTY_ANAESTHETIC, matchingTemplates, runningCourses } from "@/lib/rx-s
 import { investigationKey, type InvestigationOption, type PendingInvestigation } from "@/lib/investigations";
 import { InvestigationList } from "@/components/investigation-list";
 import { downloadPaperPdf, pdfName, whatsappNumber } from "@/lib/paper-pdf";
+import QRCode from "qrcode";
 import { PrescriptionPaper, type RxSection } from "@/components/prescription/prescription-paper";
 import { PreviousPrescriptions } from "@/components/prescription/previous-prescriptions";
 import type { PreviousPrescription } from "@/lib/previous-prescriptions";
@@ -181,7 +182,7 @@ export function PrescriptionView({
   const paperRef = useRef<HTMLDivElement>(null);
 
   // PDF and WhatsApp
-  const [sharing, setSharing] = useState<"" | "pdf" | "whatsapp">("");
+  const [sharing, setSharing] = useState<"" | "pdf" | "whatsapp" | "print">("");
   const [shareNote, setShareNote] = useState<{ text: string; url?: string; local?: boolean } | null>(null);
   const savePdf = async () => {
     if (!paperRef.current) return;
@@ -209,8 +210,8 @@ export function PrescriptionView({
       const greeting = `${patient.name}, your prescription from ${doctor.name}`;
       let text: string;
       if (body.reachable) {
-        text = `${greeting}:\n${body.url}\n\nOpen it to view or download the PDF. The link works for 30 days.`;
-        setShareNote({ text: "Link made. It works for 30 days.", url: body.url });
+        text = `${greeting}:\n${body.url}\n\nOpen it to view or download the PDF. The link works for 90 days.`;
+        setShareNote({ text: "Link made. It works for 90 days.", url: body.url });
       } else {
         // The app is not online yet, so a link would not open on the patient's phone: send the PDF instead
         await savePdf();
@@ -228,9 +229,36 @@ export function PrescriptionView({
       setSharing("");
     }
   };
+  // Print with a QR code that opens this prescription online (for a pharmacy or the patient).
+  // The link is made once per screen; when the app is not online yet the paper prints without it.
+  const [qr, setQr] = useState<{ src: string; note: string } | null>(null);
+  const onPrint = async () => {
+    setSharing("print");
+    try {
+      await onBeforeShare?.();
+      if (!qr) {
+        const res = await fetch(`/api/appointments/${appointment.id}/share`, { method: "POST" });
+        const body = await res.json().catch(() => null);
+        if (res.ok && body?.reachable) {
+          const src = await QRCode.toDataURL(body.url, { margin: 0, width: 168 });
+          const note = options.rxLanguage === "bn" ? "প্রেসক্রিপশন দেখতে স্ক্যান করুন" : "Scan to view this prescription";
+          setQr({ src, note });
+          // Let the QR code reach the paper before the print dialog takes its picture
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          await paperRef.current?.querySelector<HTMLImageElement>("img[data-rx-qr]")?.decode().catch(() => {});
+        }
+      }
+    } catch {
+      // No QR code: print the paper anyway
+    } finally {
+      setSharing("");
+    }
+    window.print();
+  };
   const stopLinks = async () => {
     const res = await fetch(`/api/appointments/${appointment.id}/share`, { method: "DELETE" });
     const body = await res.json().catch(() => null);
+    if (res.ok) setQr(null); // the printed code's link is off too; the next print makes a new one
     setShareNote({ text: res.ok ? `Turned off ${body?.revoked ?? 0} link${body?.revoked === 1 ? "" : "s"} to this prescription.` : "Could not turn the links off" });
   };
 
@@ -1009,9 +1037,9 @@ export function PrescriptionView({
               <MessageCircle size={13} aria-hidden className="text-emerald-600" />
               {sharing === "whatsapp" ? "Preparing..." : "WhatsApp"}
             </button>
-            <button type="button" onClick={() => window.print()} className="btn-primary btn-sm">
+            <button type="button" onClick={onPrint} disabled={!!sharing} className="btn-primary btn-sm">
               <Printer size={13} aria-hidden />
-              Print
+              {sharing === "print" ? "Preparing..." : "Print"}
             </button>
           </div>
         </div>
@@ -1045,6 +1073,7 @@ export function PrescriptionView({
             onSectionClick={goTo}
             paperRef={paperRef}
             paperStyle={{ width: PAPER_WIDTH, zoom, margin: "0 auto" }}
+            qr={qr}
           />
         </div>
         <p className="no-print border-t border-slate-200 bg-white px-3 py-1.5 text-[11px] text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">

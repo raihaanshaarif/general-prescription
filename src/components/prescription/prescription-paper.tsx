@@ -40,6 +40,8 @@ interface Props {
   onSectionClick?: (section: RxSection) => void;
   paperRef?: RefObject<HTMLDivElement | null>;
   paperStyle?: CSSProperties;
+  /** QR code (image data URL) that opens this prescription online, with a line under it. */
+  qr?: { src: string; note: string } | null;
 }
 
 /**
@@ -57,6 +59,7 @@ export function PrescriptionPaper({
   onSectionClick,
   paperRef,
   paperStyle,
+  qr,
 }: Props) {
   const medicines = draftMedicine?.name.trim() ? [...data.medicines, draftMedicine] : data.medicines;
 
@@ -345,8 +348,15 @@ export function PrescriptionPaper({
             </div>
           )}
 
-          {/* Doctor signature (bottom right) */}
-          <div className="mt-8 flex justify-end">
+          {/* QR code (bottom left) and doctor signature (bottom right) */}
+          <div className="mt-8 flex items-end justify-between">
+            {qr ? (
+              <div className="text-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img data-rx-qr src={qr.src} alt="QR code to view this prescription online" width={84} height={84} />
+                <p style={{ fontSize: "10px", color: "#6b7280" }}>{qr.note}</p>
+              </div>
+            ) : <span />}
             <div className="text-center">
               <div className="border-t border-slate-400 pt-2 px-12">
                 <p className="font-medium text-slate-800">{doctor.name}</p>
