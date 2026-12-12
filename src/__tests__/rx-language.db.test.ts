@@ -78,29 +78,63 @@ run("prescription language (database)", () => {
     await db.rawPrisma.$disconnect();
   });
 
-  it("ships English doses, meals and durations only", async () => {
+  it("ships matching English and Bangla sets of doses, meals and durations", async () => {
     const sets = {
-      medicineDosage: ["1+0+1", "1+1+1", "0+0+1", "As needed"],
-      medicineMeal: ["After Meal", "Before Meal", "With Meal", "Empty Stomach", "At Bedtime"],
-      medicineDuration: ["Once", "7 days", "1 month", "Continue"],
+      medicineDosage: [["1+0+1", "1+1+1", "0+0+1", "As needed"], ["১+০+১", "১+১+১", "০+০+১", "প্রয়োজনে"]],
+      medicineMeal: [["After Meal", "Before Meal", "With Meal", "Empty Stomach", "At Bedtime"], ["খাবার পরে", "খাবার আগে", "খাবারের সাথে", "খালি পেটে", "রাতে ঘুমানোর আগে"]],
+      medicineDuration: [["Once", "7 days", "1 month", "Continue"], ["একবার", "৭ দিন", "১ মাস", "চলবে"]],
     } as const;
-    // The Bangla set the dental app shipped is gone
-    expect(await db.rawPrisma.medicineMeal.count({ where: { name: { in: ["খাবার পরে", "খাবার আগে"] } } })).toBe(0);
-    for (const [model, en] of Object.entries(sets)) {
-      const rows: { name: string; language: string }[] = await (db.rawPrisma as any)[model].findMany({ where: { name: { in: [...en] } } });
+    for (const [model, [en, bn]] of Object.entries(sets)) {
+      const rows: { name: string; language: string }[] = await (db.rawPrisma as any)[model].findMany({ where: { name: { in: [...en, ...bn] } } });
       expect(rows.filter((r) => r.language === "en").map((r) => r.name).sort()).toEqual([...en].sort());
+      expect(rows.filter((r) => r.language === "bn").map((r) => r.name).sort()).toEqual([...bn].sort());
     }
   });
 
-  it("doctors write in English; Bangla can't be picked", async () => {
+  it("new doctors write in English; a doctor changes their own, an admin any of the clinic's, staff none", async () => {
     expect((await call("staff", () => mine.GET())).body.rxLanguage).toBe("en");
+
     const set = (who: string, body: unknown) => call(who, () => layout.PUT(req("/api/print-layout", "PUT", body)));
-    expect((await set("doc", { rxLanguage: "bn" })).status).toBe(400);
+    expect((await set("doc", { rxLanguage: "bn" })).status).toBe(200);
+    expect((await call("doc", () => mine.GET())).body.rxLanguage).toBe("bn");
+    // Staff see their doctor's language, but can't change it
+    expect((await call("staff", () => mine.GET())).body.rxLanguage).toBe("bn");
     expect((await set("staff", { rxLanguage: "en" })).status).toBe(403);
+    expect((await set("doc", { rxLanguage: "fr" })).status).toBe(400);
+
+    // The admin picks the doctor; another clinic's doctor is out of reach
     expect((await set("admin", { doctorId: users.doc.id, rxLanguage: "en" })).status).toBe(200);
-    expect((await set("admin", { doctorId: users.otherDoc.id, rxLanguage: "en" })).status).toBe(404);
+    expect((await set("admin", { doctorId: users.otherDoc.id, rxLanguage: "bn" })).status).toBe(404);
+    expect((await db.rawPrisma.user.findUnique({ where: { id: users.otherDoc.id as number } }))?.rxLanguage).toBe("en");
+
     const got = await call("admin", () => layout.GET(req(`/api/print-layout?doctorId=${users.doc.id}`, "GET")));
     expect(got.body.rxLanguage).toBe("en");
+  });
+
+  it("an item added to a list keeps its language; the same words may be in each language once", async () => {
+    const add = (who: string, entity: string, body: unknown) => call(who, () => lists.POST(req(`/api/settings/${entity}`, "POST", body), params(entity)), who === "superadmin" ? null : licA);
+    const bn = await add("superadmin", "medicine-durations", { name: `২১ দিন ${stamp}` });
+    expect(bn.body.language).toBe("bn");
+    const en = await add("superadmin", "medicine-durations", { name: `Dur ${stamp}`, language: "en" });
+    expect(en.body.language).toBe("en");
+    expect((await add("superadmin", "medicine-durations", { name: `Dur ${stamp}`, language: "en" })).status).toBe(409);
+    expect((await add("superadmin", "medicine-durations", { name: `Dur ${stamp}`, language: "bn" })).status).toBe(201);
+
+    // In a clinic, what a doctor adds is in their own language, whatever is sent
+    await db.rawPrisma.user.update({ where: { id: users.doc.id as number }, data: { rxLanguage: "bn" } });
+    const advice = await add("doc", "suggestions", { name: `Own advice ${stamp}`, type: "general", language: "en" });
+    expect(advice.status).toBe(201);
+    expect(advice.body).toMatchObject({ language: "bn", scope: "mine" });
+
+    // The super admin sees both languages; the doctor, their staff and the admin only their own
+    const list = (who: string) =>
+      call<{ language: string; name: string }[]>(who, () => lists.GET(req("/api/settings/medicine-durations", "GET"), params("medicine-durations")), who === "superadmin" ? null : licA);
+    const langs = async (who: string) => new Set(((await list(who)).body as any[]).map((r) => r.language));
+    expect(await langs("superadmin")).toEqual(new Set(["en", "bn"]));
+    expect(await langs("doc")).toEqual(new Set(["bn"]));
+    expect(await langs("staff")).toEqual(new Set(["bn"]));
+    expect(await langs("admin")).toEqual(new Set(["en"]));
+    await db.rawPrisma.user.update({ where: { id: users.doc.id as number }, data: { rxLanguage: "en" } });
   });
 
   it("imports the advice file: both languages, with groups, and nothing twice on a second import", async () => {

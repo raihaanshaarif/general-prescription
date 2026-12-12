@@ -248,7 +248,7 @@ export default function PrintLayoutPage() {
             )}
           </div>
 
-          {data?.doctorId && RX_LANGUAGES.length > 1 && (
+          {data?.doctorId && (
             <div className={`${cardClass} p-5`}>
               <label className="form-label" htmlFor="pl-language">Prescription language</label>
               <div className="flex flex-col md:flex-row md:items-center gap-3">

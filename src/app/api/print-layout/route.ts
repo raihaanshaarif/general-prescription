@@ -110,7 +110,7 @@ export async function PUT(req: NextRequest) {
 
   // The doctor's prescription language (one for all their chambers)
   if (body?.rxLanguage !== undefined) {
-    if (!isRxLanguage(body.rxLanguage)) return NextResponse.json({ error: "Prescriptions are in English" }, { status: 400 });
+    if (!isRxLanguage(body.rxLanguage)) return NextResponse.json({ error: "Choose English or Bangla" }, { status: 400 });
     // The database client limits this to the clinic's own users
     const { count } = await prisma.user.updateMany({ where: { id: doctorId, ...DOCTOR_WHERE }, data: { rxLanguage: body.rxLanguage } });
     if (count === 0) return NextResponse.json({ error: "Doctor not found" }, { status: 404 });
