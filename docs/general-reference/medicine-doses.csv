@@ -1,51 +1,293 @@
 name,language
-1+0+1,English
-1+1+1,English
 1+0+0,English
-0+0+1,English
 0+1+0,English
+0+0+1,English
+1+0+1,English
 1+1+0,English
 0+1+1,English
+1+1+1,English
 1+1+1+1,English
-½+0+½,English
-½+½+½,English
 ½+0+0,English
 0+0+½,English
+½+0+½,English
+½+½+½,English
+1+0+½,English
+½+0+1,English
+1+½+1,English
+1+1+½,English
+2+0+0,English
+0+0+2,English
+2+0+1,English
+1+0+2,English
 2+0+2,English
 2+2+2,English
+2+1+2,English
+1½+0+1½,English
+1½+0+0,English
+¼+0+¼,English
+¼+¼+¼,English
+0+0+0+1,English
 Once daily,English
 Twice daily,English
 Three times daily,English
+Four times daily,English
+Every 4 hours,English
+Every 6 hours,English
+Every 8 hours,English
+Every 12 hours,English
+Once in the morning,English
+Once at night,English
+At bedtime,English
+On alternate days,English
 Once weekly,English
+Twice weekly,English
+Once every 2 weeks,English
+Once monthly,English
+Once every 3 months,English
 Single dose,English
+Single dose now (stat),English
+Two doses 12 hours apart,English
 As needed,English
+As needed for fever (above 100°F),English
+As needed for pain,English
+"As needed, not more than 4 times a day",English
+1 tablet at the start of a headache,English
+1 tablet half an hour before travel,English
+1 tablet under the tongue when chest pain starts,English
+Chew 1 tablet as needed,English
+Chew 2 tablets after meals and at bedtime,English
+Dissolve in half a glass of water,English
+Every Friday,English
+At sehri,English
+At iftar,English
+At iftar and sehri,English
+Taper: reduce by ½ tablet every 3 days,English
+Taper: reduce by 1 tablet every 5 days,English
+Taper as advised,English
+½ tsp three times daily,English
+1 tsp twice daily,English
 1 tsp three times daily,English
+1½ tsp three times daily,English
+2 tsp twice daily,English
 2 tsp three times daily,English
-Rinse with 10 ml twice daily,English
+1 tsp at night,English
+2 tsp at night,English
+1 tbsp three times daily,English
+2 tbsp at night,English
+2.5 ml every 8 hours,English
+5 ml every 8 hours,English
+5 ml every 12 hours,English
+10 ml three times daily,English
+15 ml at night,English
+Shake well before use,English
+0.5 ml twice daily,English
+0.6 ml every 6 hours,English
+1 ml three times daily,English
+1 ml once daily,English
+10 drops three times daily,English
+1 sachet in 500 ml water; sip after each loose stool,English
+1 sachet in half a glass of water at night,English
+1 sachet daily,English
+1 drop in each eye 3 times daily,English
+1 drop in each eye 4 times daily,English
+1 drop in each eye every 2 hours,English
+1 drop in the affected eye 4 times daily,English
+Apply eye ointment at night,English
+3 drops in the affected ear 3 times daily,English
+4 drops in the ear twice daily for 3 days (wax),English
+2 drops in each nostril 3 times daily,English
+2 sprays in each nostril once daily,English
+2 sprays in each nostril twice daily,English
+Nasal saline drops as needed,English
+2 puffs as needed,English
+2 puffs twice daily,English
+1 puff twice daily,English
+2 puffs 4 times daily with spacer,English
+1 capsule inhaled once daily,English
+Nebulise every 6 hours,English
+Nebulise every 8 hours,English
+Nebulise as needed,English
+Injection IM single dose,English
+Injection IM once daily,English
+Injection IV every 8 hours,English
+Injection IV every 12 hours,English
+Injection IV once daily,English
+Injection SC once daily,English
+Injection deep IM once monthly,English
+"Rabies vaccine on day 0, 3, 7 and 28",English
+Tetanus toxoid single dose,English
+Insulin: units before breakfast,English
+Insulin: units before breakfast and dinner,English
+Insulin: units before each meal,English
+Insulin: units at bedtime,English
+Insulin pen: as per sugar chart,English
+Apply on the affected area once daily,English
+Apply on the affected area twice daily,English
 Apply on the affected area 3 times daily,English
 Apply thinly 3-4 times daily,English
-১+০+১,Bangla
-১+১+১,Bangla
+Apply at night,English
+Apply from neck to toe at night; wash off after 8-12 hours; repeat after 7 days,English
+"Apply on the scalp, wash after 5 minutes, twice weekly",English
+Apply around the wound after dressing,English
+Apply the gel on the painful area 3 times daily; massage gently,English
+Dust the powder twice daily,English
+Apply sunscreen every 3 hours outdoors,English
+Rinse with 10 ml twice daily,English
+Gargle 3 times daily,English
+Apply in the mouth 4 times daily,English
+Suck 1 lozenge every 3 hours,English
+1 suppository in the rectum as needed,English
+1 suppository in the rectum at night,English
+Apply ointment around the anus twice daily,English
+1 vaginal tablet at night,English
+1 vaginal pessary at night for 3 nights,English
+Apply vaginal cream at night,English
+Apply 1 patch daily; change every 24 hours,English
+Use as directed,English
+Continue as before,English
 ১+০+০,Bangla
-০+০+১,Bangla
 ০+১+০,Bangla
+০+০+১,Bangla
+১+০+১,Bangla
 ১+১+০,Bangla
 ০+১+১,Bangla
+১+১+১,Bangla
 ১+১+১+১,Bangla
-½+০+½,Bangla
-½+½+½,Bangla
 ½+০+০,Bangla
 ০+০+½,Bangla
+½+০+½,Bangla
+½+½+½,Bangla
+১+০+½,Bangla
+½+০+১,Bangla
+১+½+১,Bangla
+১+১+½,Bangla
+২+০+০,Bangla
+০+০+২,Bangla
+২+০+১,Bangla
+১+০+২,Bangla
 ২+০+২,Bangla
 ২+২+২,Bangla
+২+১+২,Bangla
+১½+০+১½,Bangla
+১½+০+০,Bangla
+¼+০+¼,Bangla
+¼+¼+¼,Bangla
+০+০+০+১,Bangla
 দিনে ১ বার,Bangla
 দিনে ২ বার,Bangla
 দিনে ৩ বার,Bangla
+দিনে ৪ বার,Bangla
+৪ ঘণ্টা পর পর,Bangla
+৬ ঘণ্টা পর পর,Bangla
+৮ ঘণ্টা পর পর,Bangla
+১২ ঘণ্টা পর পর,Bangla
+সকালে ১ বার,Bangla
+রাতে ১ বার,Bangla
+রাতে ঘুমানোর আগে,Bangla
+একদিন পর পর,Bangla
 সপ্তাহে ১ বার,Bangla
+সপ্তাহে ২ বার,Bangla
+২ সপ্তাহে ১ বার,Bangla
+মাসে ১ বার,Bangla
+৩ মাসে ১ বার,Bangla
 একবার মাত্র,Bangla
+এখনই একবার,Bangla
+১২ ঘণ্টা ব্যবধানে ২ বার,Bangla
 প্রয়োজনে,Bangla
+জ্বর ১০০°F এর বেশি হলে,Bangla
+ব্যথা হলে,Bangla
+"প্রয়োজনে, দিনে ৪ বারের বেশি নয়",Bangla
+মাথাব্যথা শুরু হলেই ১টি,Bangla
+যাত্রার আধা ঘণ্টা আগে ১টি,Bangla
+বুকে ব্যথা হলে ১টি জিহ্বার নিচে,Bangla
+প্রয়োজনে ১টি চুষে/চিবিয়ে খাবেন,Bangla
+খাবারের পর ও ঘুমানোর আগে ২টি চিবিয়ে খাবেন,Bangla
+আধা গ্লাস পানিতে গুলিয়ে খাবেন,Bangla
+প্রতি শুক্রবার,Bangla
+সেহরিতে,Bangla
+ইফতারে,Bangla
+ইফতার ও সেহরিতে,Bangla
+টেপার: প্রতি ৩ দিন পর ½টি করে কমাবেন,Bangla
+টেপার: প্রতি ৫ দিন পর ১টি করে কমাবেন,Bangla
+পরামর্শ অনুযায়ী ধীরে ধীরে কমাবেন,Bangla
+½ চামচ করে দিনে ৩ বার,Bangla
+১ চামচ করে দিনে ২ বার,Bangla
 ১ চামচ করে দিনে ৩ বার,Bangla
+১½ চামচ করে দিনে ৩ বার,Bangla
+২ চামচ করে দিনে ২ বার,Bangla
 ২ চামচ করে দিনে ৩ বার,Bangla
-১০ মি.লি. দিয়ে দিনে ২ বার কুলি করবেন,Bangla
+রাতে ১ চামচ,Bangla
+রাতে ২ চামচ,Bangla
+১ টেবিল চামচ করে দিনে ৩ বার,Bangla
+রাতে ২ টেবিল চামচ,Bangla
+২.৫ মি.লি. ৮ ঘণ্টা পর পর,Bangla
+৫ মি.লি. ৮ ঘণ্টা পর পর,Bangla
+৫ মি.লি. ১২ ঘণ্টা পর পর,Bangla
+১০ মি.লি. দিনে ৩ বার,Bangla
+রাতে ১৫ মি.লি.,Bangla
+ব্যবহারের আগে ভালোভাবে ঝাঁকিয়ে নিবেন,Bangla
+০.৫ মি.লি. দিনে ২ বার,Bangla
+০.৬ মি.লি. ৬ ঘণ্টা পর পর,Bangla
+১ মি.লি. দিনে ৩ বার,Bangla
+১ মি.লি. দিনে ১ বার,Bangla
+১০ ফোঁটা দিনে ৩ বার,Bangla
+১ প্যাকেট ৫০০ মি.লি. পানিতে গুলিয়ে প্রতিবার পাতলা পায়খানার পর খাবেন,Bangla
+রাতে ১ প্যাকেট আধা গ্লাস পানিতে গুলিয়ে,Bangla
+দিনে ১ প্যাকেট,Bangla
+প্রতি চোখে ১ ফোঁটা দিনে ৩ বার,Bangla
+প্রতি চোখে ১ ফোঁটা দিনে ৪ বার,Bangla
+প্রতি চোখে ১ ফোঁটা ২ ঘণ্টা পর পর,Bangla
+আক্রান্ত চোখে ১ ফোঁটা দিনে ৪ বার,Bangla
+রাতে চোখে মলম লাগাবেন,Bangla
+আক্রান্ত কানে ৩ ফোঁটা দিনে ৩ বার,Bangla
+"কানে ৪ ফোঁটা দিনে ২ বার, ৩ দিন (খইল)",Bangla
+প্রতি নাকে ২ ফোঁটা দিনে ৩ বার,Bangla
+প্রতি নাকে ২ স্প্রে দিনে ১ বার,Bangla
+প্রতি নাকে ২ স্প্রে দিনে ২ বার,Bangla
+প্রয়োজনে নাকে লবণ-পানির ড্রপ,Bangla
+প্রয়োজনে ২ চাপ,Bangla
+২ চাপ দিনে ২ বার,Bangla
+১ চাপ দিনে ২ বার,Bangla
+স্পেসার দিয়ে ২ চাপ দিনে ৪ বার,Bangla
+দিনে ১টি ক্যাপসুল ইনহেলার দিয়ে টানবেন,Bangla
+৬ ঘণ্টা পর পর নেবুলাইজ করবেন,Bangla
+৮ ঘণ্টা পর পর নেবুলাইজ করবেন,Bangla
+প্রয়োজনে নেবুলাইজ করবেন,Bangla
+মাংসপেশিতে ইনজেকশন একবার,Bangla
+মাংসপেশিতে ইনজেকশন দিনে ১ বার,Bangla
+শিরায় ইনজেকশন ৮ ঘণ্টা পর পর,Bangla
+শিরায় ইনজেকশন ১২ ঘণ্টা পর পর,Bangla
+শিরায় ইনজেকশন দিনে ১ বার,Bangla
+চামড়ার নিচে ইনজেকশন দিনে ১ বার,Bangla
+মাংসপেশির গভীরে ইনজেকশন মাসে ১ বার,Bangla
+"জলাতঙ্কের টিকা ০, ৩, ৭ ও ২৮তম দিনে",Bangla
+টিটেনাস টক্সয়েড একবার,Bangla
+ইনসুলিন: সকালের নাস্তার আগে ইউনিট,Bangla
+ইনসুলিন: সকাল ও রাতের খাবারের আগে ইউনিট,Bangla
+ইনসুলিন: প্রতিবার খাবারের আগে ইউনিট,Bangla
+ইনসুলিন: রাতে ঘুমানোর আগে ইউনিট,Bangla
+ইনসুলিন পেন: সুগার চার্ট অনুযায়ী,Bangla
+আক্রান্ত স্থানে দিনে ১ বার লাগাবেন,Bangla
+আক্রান্ত স্থানে দিনে ২ বার লাগাবেন,Bangla
 আক্রান্ত স্থানে দিনে ৩ বার লাগাবেন,Bangla
 পাতলা করে দিনে ৩-৪ বার লাগাবেন,Bangla
+রাতে লাগাবেন,Bangla
+"রাতে গলা থেকে পা পর্যন্ত লাগাবেন, ৮-১২ ঘণ্টা পর ধুয়ে ফেলবেন, ৭ দিন পর আবার",Bangla
+"মাথার ত্বকে লাগিয়ে ৫ মিনিট পর ধুয়ে ফেলবেন, সপ্তাহে ২ বার",Bangla
+ড্রেসিংয়ের পর ক্ষতের চারপাশে লাগাবেন,Bangla
+ব্যথার জায়গায় দিনে ৩ বার জেল লাগিয়ে আলতো মালিশ করবেন,Bangla
+দিনে ২ বার পাউডার ছিটাবেন,Bangla
+বাইরে গেলে ৩ ঘণ্টা পর পর সানস্ক্রিন লাগাবেন,Bangla
+১০ মি.লি. দিয়ে দিনে ২ বার কুলি করবেন,Bangla
+দিনে ৩ বার গড়গড়া করবেন,Bangla
+দিনে ৪ বার মুখের ভিতরে লাগাবেন,Bangla
+৩ ঘণ্টা পর পর ১টি লজেন্স চুষবেন,Bangla
+প্রয়োজনে পায়ুপথে ১টি সাপোজিটরি,Bangla
+রাতে পায়ুপথে ১টি সাপোজিটরি,Bangla
+দিনে ২ বার পায়ুপথের চারপাশে মলম লাগাবেন,Bangla
+রাতে যোনিপথে ১টি ট্যাবলেট,Bangla
+৩ রাত যোনিপথে ১টি পেসারি,Bangla
+রাতে যোনিপথে ক্রিম লাগাবেন,Bangla
+"দিনে ১টি প্যাচ লাগাবেন, ২৪ ঘণ্টা পর বদলাবেন",Bangla
+নির্দেশনা অনুযায়ী ব্যবহার করবেন,Bangla
+আগের মতো চলবে,Bangla
