@@ -1,10 +1,10 @@
 "use client";
 
-import type { CSSProperties, RefObject } from "react";
+import type { CSSProperties, ReactNode, RefObject } from "react";
 import { formatDate } from "@/lib/utils";
 import { sanitizeHtml } from "@/lib/sanitize-html";
 import { isTapered, taperSteps, taperTotal, toBanglaDigits, usesBangla } from "@/lib/medicine-taper";
-import { VITAL_FIELDS, formatMeal, formatReferralTarget, hasReferral, hasVitals } from "@/lib/prescription-extras";
+import { VITAL_FIELDS, formatMeal, formatReferralTarget, hasReferral } from "@/lib/prescription-extras";
 import type { Medicine, PrescriptionData } from "@/lib/types";
 
 /** Parts of the paper that can be clicked to jump to their field in the editor. */
@@ -32,6 +32,8 @@ interface Props {
     printHeaderRight: string;
     printHeaderDisabled: boolean;
     printHeaderHeight: number;
+    /** Chamber address, visiting hours and phone, printed along the bottom. */
+    printFooter?: string;
   };
   /** A medicine still being typed in the editor; shown faded on screen, never printed. */
   draftMedicine?: Medicine | null;
@@ -43,6 +45,18 @@ interface Props {
   /** QR code (image data URL) that opens this prescription online, with a line under it. */
   qr?: { src: string; note: string } | null;
 }
+
+// Laid out like a Bangladeshi chamber pad: doctor header, one patient line, a narrow left
+// column of findings (C/C, H/O, O/E, Ix, Dx), the Rx on the right, chamber details along the bottom.
+const INK = "#111827";
+const MUTED = "#4b5563";
+const ACCENT = "#12395b";
+const RULE = "#cbd5e1";
+const BANGLA = /[ঀ-৿]/;
+const head: CSSProperties = { fontSize: "11.5px", fontWeight: 700, color: ACCENT, borderBottom: `1px solid ${RULE}`, paddingBottom: "1px", marginBottom: "3px" };
+const list: CSSProperties = { fontSize: "11.5px", lineHeight: 1.45, color: INK, margin: 0, padding: 0, listStyle: "none" };
+// Bullet with the wrapped lines indented under the text
+const item: CSSProperties = { paddingLeft: "9px", textIndent: "-9px" };
 
 /**
  * The printable prescription. The same markup is the live preview on screen
@@ -70,301 +84,226 @@ export function PrescriptionPaper({
     title: onSectionClick ? "Click to edit" : undefined,
   });
 
+  // Bangla doses or advice: print the fixed words on the right in Bangla too
+  const bn = data.suggestions.some((s) => BANGLA.test(s.name)) || data.medicines.some(usesBangla);
+
+  const block = (id: RxSection, title: string | null, children: ReactNode, key?: string) => (
+    <div key={key} {...sec(id)} style={{ padding: title ? "7px 12px 3px 16px" : "0 12px 3px 16px" }}>
+      {title && <div style={head}>{title}</div>}
+      {children}
+    </div>
+  );
+  const bullets = (items: string[]) => (
+    <ul style={list}>
+      {items.map((t, i) => (
+        <li key={i} style={item}>• {t}</li>
+      ))}
+    </ul>
+  );
+  const field = (label: string, value: ReactNode, grow = false) => (
+    <span style={grow ? { flex: 1, minWidth: "180px" } : undefined}>
+      <span style={{ color: MUTED }}>{label}: </span>
+      <span style={{ fontWeight: 600 }}>{value}</span>
+    </span>
+  );
+  // Weight prints on the patient line (children are dosed by it), the other vitals under O/E
+  const weight = data.vitals.weight.trim();
+  const vitalRows = VITAL_FIELDS.filter((f) => f.key !== "weight" && data.vitals[f.key].trim());
+  const vitals = vitalRows.length > 0;
+
   return (
-      <div ref={paperRef} className="prescription-paper overflow-hidden rounded-lg border border-slate-200 bg-white text-slate-900 shadow-elevated" style={paperStyle}>
-        {/* Print Header - Left and Right OR blank space for pre-printed pad */}
+      <div ref={paperRef} className="prescription-paper rx-paper overflow-hidden rounded-lg border border-slate-200 bg-white text-slate-900 shadow-elevated" style={paperStyle}>
+        {/* Header: the doctor's own left and right blocks, or blank space for a pre-printed pad */}
         {settings.printHeaderDisabled ? (
-          <div style={{ height: `${settings.printHeaderHeight}px`, borderBottom: "2px solid #cbd5e1" }}></div>
+          <div style={{ height: `${settings.printHeaderHeight}px`, borderBottom: `2px solid ${ACCENT}` }}></div>
         ) : (
-        <div style={{ borderBottom: "2px solid #cbd5e1", padding: "16px 20px" }}>
+        <div style={{ borderBottom: `2px solid ${ACCENT}`, padding: "14px 20px 10px" }}>
           {(settings.printHeaderLeft || settings.printHeaderRight) ? (
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "24px" }}>
               <div
-                className="text-sm [&_strong]:font-bold [&_p]:my-0.5"
+                className="text-[12.5px] leading-snug [&_strong]:font-bold [&_p]:my-0 [&>p:first-child]:text-[17px] [&>p:first-child]:text-[#12395b]"
                 dangerouslySetInnerHTML={{ __html: sanitizeHtml(settings.printHeaderLeft) }}
               />
               <div
-                className="text-sm text-right [&_strong]:font-bold [&_p]:my-0.5"
+                className="text-[12.5px] leading-snug text-right [&_strong]:font-bold [&_p]:my-0 [&>p:first-child]:text-[17px] [&>p:first-child]:text-[#12395b]"
                 dangerouslySetInnerHTML={{ __html: sanitizeHtml(settings.printHeaderRight) }}
               />
             </div>
           ) : settings.printHeader ? (
             <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(settings.printHeader) }} />
           ) : (
-            <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <div>
-                <p style={{ fontSize: "14px", fontWeight: 700, color: "#1e293b", margin: 0 }}>{doctor.name}</p>
-                {doctor.designation && (
-                  <p style={{ fontSize: "12px", color: "#64748b", margin: "2px 0 0" }}>{doctor.designation}</p>
-                )}
-              </div>
-              <div style={{ textAlign: "right" }}>
-                <p style={{ fontSize: "14px", fontWeight: 700, color: "#1e293b", margin: 0 }}>{doctor.name}</p>
-                {doctor.designation && (
-                  <p style={{ fontSize: "12px", color: "#64748b", margin: "2px 0 0" }}>{doctor.designation}</p>
-                )}
-              </div>
+            <div>
+              <p style={{ fontSize: "18px", fontWeight: 700, color: ACCENT, margin: 0 }}>{doctor.name}</p>
+              {doctor.designation && <p style={{ fontSize: "12px", color: MUTED, margin: "1px 0 0" }}>{doctor.designation}</p>}
             </div>
           )}
         </div>
         )}
 
-        {/* Patient Biograph - compact */}
-        <div style={{ borderBottom: "1px solid #e5e7eb", padding: "8px 16px", fontSize: "11px", lineHeight: "1.6" }}>
-          <span style={{ color: "#6b7280" }}>PN-{appointment.id}</span>
-          <span style={{ margin: "0 8px", color: "#d1d5db" }}>|</span>
-          <span style={{ color: "#6b7280" }}>PIDN-{patient.patientNo}</span>
-          <span style={{ margin: "0 8px", color: "#d1d5db" }}>|</span>
-          <span style={{ fontWeight: 500 }}>{patient.name}</span>
-          <span style={{ margin: "0 8px", color: "#d1d5db" }}>|</span>
-          <span>{patient.gender || "—"}</span>
-          <span style={{ margin: "0 8px", color: "#d1d5db" }}>|</span>
-          <span>Age: {patient.age ? `${patient.age} years` : "—"}</span>
-          <span style={{ margin: "0 8px", color: "#d1d5db" }}>|</span>
-          {patient.bloodGroup && (
-            <>
-              <span>Blood: {patient.bloodGroup}</span>
-              <span style={{ margin: "0 8px", color: "#d1d5db" }}>|</span>
-            </>
-          )}
-          <span>Ph: {patient.phone || "—"}</span>
-          <span style={{ margin: "0 8px", color: "#d1d5db" }}>|</span>
-          <span style={{ color: "#6b7280" }}>{formatDate(appointment.datetime)}</span>
+        {/* Patient line */}
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "2px 18px", borderBottom: `1px solid ${ACCENT}`, padding: "5px 20px", fontSize: "12px", color: INK }}>
+          {field("Name", patient.name, true)}
+          {field("Age", patient.age ? `${patient.age} Y` : "—")}
+          {field("Sex", patient.gender || "—")}
+          {weight && field("Wt", `${weight} kg`)}
+          {patient.bloodGroup && field("Blood", patient.bloodGroup)}
+          {field("ID", patient.patientNo)}
+          {patient.phone && field("Mobile", patient.phone)}
+          {field("Date", formatDate(appointment.datetime))}
         </div>
 
-      {/* Two column layout - using inline styles for print reliability */}
-      <div style={{ display: "flex", width: "100%" }}>
-        {/* LEFT: Prescription sidebar with categories */}
-        <div style={{ width: "200px", minWidth: "200px", borderRight: "1px solid #e5e7eb" }}>
-
-          {/* Vitals */}
-          {hasVitals(data.vitals) && (
-            <div {...sec("vitals")} style={{ borderBottom: "1px solid #e5e7eb", padding: "12px" }}>
-              <div style={{ fontSize: "11px", fontWeight: 700, color: "#4b5563", textTransform: "uppercase", marginBottom: "4px" }}>
-                VITALS
-              </div>
-              <ul style={{ fontSize: "11px", color: "#374151", margin: 0, padding: 0, listStyle: "none" }}>
-                {VITAL_FIELDS.filter((f) => data.vitals[f.key].trim()).map((f) => (
+      <div style={{ display: "flex", width: "100%", flex: 1 }}>
+        {/* LEFT: findings */}
+        <div style={{ width: "215px", minWidth: "215px", borderRight: `1px solid ${RULE}`, paddingBottom: "8px" }}>
+          {data.chiefComplaints.length > 0 && block("cc", "C/C", bullets(data.chiefComplaints))}
+          {data.medicalHistory.length > 0 && block("medical", "H/O", bullets(data.medicalHistory))}
+          {vitals &&
+            block(
+              "vitals",
+              "O/E",
+              <ul style={list}>
+                {vitalRows.map((f) => (
                   <li key={f.key}>
-                    {f.label}: {data.vitals[f.key].trim()} {f.unit}
+                    <span style={{ color: MUTED }}>{f.label}: </span>
+                    {data.vitals[f.key].trim()} {f.unit}
                   </li>
                 ))}
               </ul>
-            </div>
-          )}
+            )}
+          {data.onExamination.length > 0 && block("oe", vitals ? null : "O/E", bullets(data.onExamination))}
 
-          {/* Chief Complaint */}
-          {data.chiefComplaints.length > 0 && (
-            <div {...sec("cc")} style={{ borderBottom: "1px solid #e5e7eb", padding: "12px" }}>
-              <div style={{ fontSize: "11px", fontWeight: 700, color: "#4b5563", textTransform: "uppercase", marginBottom: "4px" }}>
-                CHIEF COMPLAINT
-              </div>
-              <ul style={{ fontSize: "11px", color: "#374151", margin: 0, padding: 0, listStyle: "none" }}>
-                {data.chiefComplaints.map((c, i) => (
-                  <li key={i}>{c}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {/* Medical History */}
-          {data.medicalHistory.length > 0 && (
-            <div {...sec("medical")} style={{ borderBottom: "1px solid #e5e7eb", padding: "12px" }}>
-              <div style={{ fontSize: "11px", fontWeight: 700, color: "#4b5563", textTransform: "uppercase", marginBottom: "4px" }}>
-                MEDICAL HISTORY
-              </div>
-              <ul style={{ fontSize: "11px", color: "#374151", margin: 0, padding: 0, listStyle: "none" }}>
-                {data.medicalHistory.map((a, i) => (
-                  <li key={i}>{a}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {/* On examination */}
-          {data.onExamination.length > 0 && (
-            <div {...sec("oe")} style={{ borderBottom: "1px solid #e5e7eb", padding: "12px" }}>
-              <div style={{ fontSize: "11px", fontWeight: 700, color: "#4b5563", textTransform: "uppercase", marginBottom: "4px" }}>
-                ON EXAMINATION
-              </div>
-              <ul style={{ fontSize: "11px", color: "#374151", margin: 0, padding: 0, listStyle: "none" }}>
-                {data.onExamination.map((f, i) => (
-                  <li key={i}>{f}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {/* Investigation report (tests with a result) and newly ordered tests */}
+          {/* Reports brought in (tests with a result), then tests advised */}
           {[
-            { title: "INVESTIGATION REPORT", items: data.investigations.filter((inv) => inv.result?.trim()) },
-            { title: "INVESTIGATION", items: data.investigations.filter((inv) => !inv.result?.trim()) },
+            { title: "Reports", items: data.investigations.filter((inv) => inv.result?.trim()) },
+            { title: "Ix", items: data.investigations.filter((inv) => !inv.result?.trim()) },
           ]
             .filter((group) => group.items.length > 0)
-            .map((group) => (
-              <div key={group.title} {...sec("investigations")} style={{ borderBottom: "1px solid #e5e7eb", padding: "12px" }}>
-                <div style={{ fontSize: "11px", fontWeight: 700, color: "#4b5563", textTransform: "uppercase", marginBottom: "4px" }}>
-                  {group.title}
-                </div>
-                <ul style={{ fontSize: "11px", color: "#374151", margin: 0, padding: 0, listStyle: "none" }}>
-                  {group.items.map((inv, i) => {
-                    const result = inv.result?.trim() && (
-                      <span style={{ display: "block", color: "#111827", whiteSpace: "pre-wrap" }}>
-                        <span style={{ color: "#6b7280" }}>Finding: </span>
-                        {inv.result.trim()}
-                      </span>
-                    );
-                    return (
-                      <li key={i} style={{ margin: "2px 0" }}>
-                        {inv.name}
-                        {result}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
+            .map((group) =>
+              block(
+                "investigations",
+                group.title,
+                <ul style={list}>
+                  {group.items.map((inv, i) => (
+                    <li key={i} style={item}>
+                      • {inv.name}
+                      {inv.result?.trim() && <span style={{ whiteSpace: "pre-wrap", color: MUTED }}>: {inv.result.trim()}</span>}
+                    </li>
+                  ))}
+                </ul>,
+                group.title
+              )
+            )}
 
-          {/* Diagnosis */}
-          {data.diagnosis.length > 0 && (
-            <div {...sec("diagnosis")} style={{ borderBottom: "1px solid #e5e7eb", padding: "12px" }}>
-              <div style={{ fontSize: "11px", fontWeight: 700, color: "#4b5563", textTransform: "uppercase", marginBottom: "4px" }}>
-                DIAGNOSIS
-              </div>
-              <ul style={{ fontSize: "11px", color: "#374151", margin: 0, padding: 0, listStyle: "none" }}>
-                {data.diagnosis.map((d, i) => (
-                  <li key={i}>{d}</li>
-                ))}
-              </ul>
-            </div>
-          )}
+          {data.diagnosis.length > 0 && block("diagnosis", "Dx", bullets(data.diagnosis))}
         </div>
 
-        {/* RIGHT: Prescription content (Rx + medicines + advices) */}
-        <div style={{ flex: 1, padding: "24px" }}>
-          {/* Rx Symbol + Medicines */}
+        {/* RIGHT: Rx, advice, signature */}
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", padding: "10px 20px 12px 18px" }}>
           <div {...sec("medicines")}>
-            {/* Rx Symbol */}
-            <div style={{ fontSize: "40px", fontFamily: "serif", fontStyle: "italic", color: "#1f2937", marginBottom: "16px" }}>
-              R<sub>x</sub>
+            <div style={{ fontSize: "28px", lineHeight: 1, fontFamily: "Georgia, serif", fontStyle: "italic", color: ACCENT, marginBottom: "8px" }}>
+              R<sub style={{ fontSize: "17px" }}>x</sub>
             </div>
 
-            {/* Medicines list - indented under Rx */}
-            <div style={{ paddingLeft: "16px" }}>
-              {medicines.length === 0 ? (
-                <p className="text-sm text-slate-400 italic">
-                  No medicines prescribed
-                </p>
-              ) : (
-                <table style={{ width: "100%", fontSize: "13px", borderCollapse: "collapse" }}>
-                  <tbody>
-                    {medicines.map((med, i) => (
-                      <tr key={i} style={{ verticalAlign: "top" }} className={i >= data.medicines.length ? "rx-draft no-print" : undefined}>
-                        <td style={{ padding: "6px 12px 6px 0", whiteSpace: "nowrap" }}>
-                          <span style={{ color: "#374151" }}>
-                            <span style={{ color: "#6b7280" }}>{i + 1}. </span>
-                            {med.dosage_type && (
-                              <span style={{ color: "#6b7280" }}>{med.dosage_type} </span>
-                            )}
-                            {med.name}
-                            {i >= data.medicines.length && <span className="rx-draft-tag">adding…</span>}
-                          </span>
-                        </td>
-                        <td style={{ padding: "6px 12px", whiteSpace: "nowrap", fontFamily: usesBangla(med) ? "inherit" : "monospace", color: "#374151" }}>
-                          {isTapered(med) ? (
-                            taperSteps(med).map((step, j, all) => {
-                              const bn = usesBangla(med);
-                              const dose = bn ? toBanglaDigits(step.dose) : step.dose;
-                              return (
-                                <div key={j}>
-                                  {dose}
-                                  {step.duration && ` — ${step.duration}`}
-                                  {j < all.length - 1 && (bn ? ", তারপর" : ", then")}
-                                </div>
-                              );
-                            })
-                          ) : (
-                            med.dose
-                          )}
-                        </td>
-                        <td style={{ padding: "6px 12px", color: "#4b5563" }}>
-                          {med.meal?.trim() && `(${formatMeal(med.meal)})`}
-                          {med.others_instruction && ` ${med.others_instruction}`}
-                        </td>
-                        <td style={{ padding: "6px 0 6px 12px", whiteSpace: "nowrap", color: "#374151", textAlign: "right" }}>
-                          {isTapered(med) ? taperTotal(med) : med.duration}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-            </div>
+            {medicines.length === 0 ? (
+              <p className="text-sm text-slate-400 italic">No medicines prescribed</p>
+            ) : (
+              <ol style={{ margin: 0, padding: 0, listStyle: "none" }}>
+                {medicines.map((med, i) => {
+                  const draft = i >= data.medicines.length;
+                  const medBn = usesBangla(med);
+                  const tapered = isTapered(med);
+                  const meal = med.meal?.trim() ? formatMeal(med.meal) : "";
+                  // One line under the name: dose — meal — how long
+                  const line = (tapered ? [meal, taperTotal(med)] : [med.dose?.trim(), meal, med.duration?.trim()]).filter(Boolean).join("  —  ");
+                  return (
+                    <li key={i} className={draft ? "rx-draft no-print" : undefined} style={{ marginBottom: "7px", breakInside: "avoid" }}>
+                      <div style={{ fontSize: "13.5px", fontWeight: 600, color: INK }}>
+                        <span style={{ display: "inline-block", width: "20px", fontWeight: 400, color: MUTED }}>{i + 1}.</span>
+                        {med.dosage_type && <span style={{ fontWeight: 400 }}>{med.dosage_type} </span>}
+                        {med.name}
+                        {draft && <span className="rx-draft-tag">adding…</span>}
+                      </div>
+                      <div style={{ paddingLeft: "20px", fontSize: "12.5px", lineHeight: 1.45, color: "#1f2937" }}>
+                        {tapered &&
+                          taperSteps(med).map((step, j, all) => (
+                            <div key={j}>
+                              {medBn ? toBanglaDigits(step.dose) : step.dose}
+                              {step.duration && `  —  ${step.duration}`}
+                              {j < all.length - 1 && (medBn ? ", তারপর" : ", then")}
+                            </div>
+                          ))}
+                        {line && <div>{line}</div>}
+                        {med.others_instruction?.trim() && <div style={{ color: MUTED }}>{med.others_instruction.trim()}</div>}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
           </div>
 
-          {/* Advices / Suggestions */}
           {data.suggestions.length > 0 && (
-            <div {...sec("advice", "mt-8")}>
-              <h3 className="text-base font-bold text-slate-800 mb-2">Advices</h3>
-              <ul className="list-disc list-inside text-sm text-slate-700 space-y-1">
+            <div {...sec("advice")} style={{ marginTop: "12px" }}>
+              <div style={{ ...head, fontSize: "12.5px" }}>{bn ? "উপদেশ" : "Advice"}</div>
+              <ul style={{ ...list, fontSize: "12.5px" }}>
                 {data.suggestions.map((s, i) => (
-                  <li key={i}>{s.name}</li>
+                  <li key={i} style={item}>• {s.name}</li>
                 ))}
               </ul>
             </div>
           )}
 
-          {/* Special note */}
           {data.specialNote.trim() && (
-            <div {...sec("note")} style={{ marginTop: "20px", border: "1px solid #d1d5db", borderRadius: "6px", padding: "10px 12px" }}>
-              <div style={{ fontSize: "11px", fontWeight: 700, color: "#4b5563", textTransform: "uppercase", marginBottom: "4px" }}>
-                Special Note
-              </div>
-              <p style={{ fontSize: "13px", color: "#1f2937", margin: 0, whiteSpace: "pre-wrap" }}>{data.specialNote.trim()}</p>
+            <div {...sec("note")} style={{ marginTop: "12px", border: `1px solid ${RULE}`, borderRadius: "4px", padding: "6px 10px" }}>
+              <div style={{ fontSize: "11px", fontWeight: 700, color: ACCENT }}>Note</div>
+              <p style={{ fontSize: "12.5px", color: INK, margin: 0, whiteSpace: "pre-wrap" }}>{data.specialNote.trim()}</p>
             </div>
           )}
 
-          {/* Referral */}
           {hasReferral(data.referral) && (
-            <div {...sec("referral")} style={{ marginTop: "16px", fontSize: "13px", color: "#374151" }}>
-              <span style={{ fontWeight: 700, color: "#1f2937" }}>Referred to: </span>
+            <div {...sec("referral")} style={{ marginTop: "10px", fontSize: "12.5px", color: INK }}>
+              <span style={{ fontWeight: 700, color: ACCENT }}>Referred to: </span>
               {formatReferralTarget(data.referral)}
               {data.referral.reason.trim() && (
-                <div style={{ marginTop: "2px", whiteSpace: "pre-wrap" }}>
-                  <span style={{ color: "#6b7280" }}>Reason: </span>
+                <div style={{ whiteSpace: "pre-wrap" }}>
+                  <span style={{ color: MUTED }}>Reason: </span>
                   {data.referral.reason.trim()}
                 </div>
               )}
             </div>
           )}
 
-          {/* Next visit */}
           {data.nextVisitDate && (
-            <div {...sec("nextVisit", "mt-4")}>
-              <span className="text-sm font-bold text-slate-800">Next Visit: </span>
-              <span className="text-sm text-slate-700">
-                {formatDate(data.nextVisitDate)}
-              </span>
+            <div {...sec("nextVisit")} style={{ marginTop: "10px", fontSize: "12.5px", color: INK }}>
+              <span style={{ fontWeight: 700, color: ACCENT }}>{bn ? "পরবর্তী সাক্ষাৎ: " : "Next visit: "}</span>
+              {formatDate(data.nextVisitDate)}
             </div>
           )}
 
-          {/* QR code (bottom left) and doctor signature (bottom right) */}
-          <div className="mt-8 flex items-end justify-between">
+          {/* QR code (bottom left) and doctor signature (bottom right), kept at the foot of the page */}
+          <div style={{ marginTop: "auto", paddingTop: "28px", display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
             {qr ? (
-              <div className="text-center">
+              <div style={{ textAlign: "center" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img data-rx-qr src={qr.src} alt="QR code to view this prescription online" width={84} height={84} />
-                <p style={{ fontSize: "10px", color: "#6b7280" }}>{qr.note}</p>
+                <img data-rx-qr src={qr.src} alt="QR code to view this prescription online" width={72} height={72} style={{ margin: "0 auto" }} />
+                <p style={{ fontSize: "9.5px", color: MUTED, margin: "2px 0 0" }}>{qr.note}</p>
               </div>
             ) : <span />}
-            <div className="text-center">
-              <div className="border-t border-slate-400 pt-2 px-12">
-                <p className="font-medium text-slate-800">{doctor.name}</p>
-              </div>
+            <div style={{ borderTop: `1px solid ${MUTED}`, padding: "4px 28px 0", textAlign: "center", fontSize: "12.5px", fontWeight: 600, color: INK }}>
+              {doctor.name}
             </div>
           </div>
         </div>
       </div>
+
+        {/* Chamber details; a pre-printed pad already carries them */}
+        {settings.printFooter && !settings.printHeaderDisabled && (
+          <div
+            className="text-center text-[10.5px] leading-snug [&_p]:my-0"
+            style={{ borderTop: `1.5px solid ${ACCENT}`, padding: "5px 20px", color: MUTED }}
+            dangerouslySetInnerHTML={{ __html: sanitizeHtml(settings.printFooter) }}
+          />
+        )}
       </div>
   );
 }

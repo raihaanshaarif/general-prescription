@@ -496,6 +496,12 @@
   }
 }
 
+/* The prescription fills an A4 sheet, so the chamber details sit at the foot of the page.
+   Just under a full page: one pixel over makes the PDF and the printer add a blank second page. */
+.rx-paper { display: flex; flex-direction: column; }
+@media screen { .rx-paper { min-height: 1120px; } }
+@media print { .rx-paper { min-height: 275mm !important; } }
+
 /* ---- Live prescription preview (screen only) ---- */
 @media screen {
   .rx-section-clickable { cursor: pointer; transition: background-color 120ms ease; }
