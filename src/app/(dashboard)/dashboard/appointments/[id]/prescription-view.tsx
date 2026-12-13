@@ -92,6 +92,8 @@ interface Props {
   };
   /** Saves unsaved changes before the paper leaves the screen as a PDF or link. */
   onBeforeShare?: () => Promise<void>;
+  /** Called once the print dialog has closed, so the visit can be marked completed */
+  onPrinted?: () => void;
   settings: {
     companyName: string;
     companyTagline: string;
@@ -165,6 +167,7 @@ export function PrescriptionView({
   options,
   settings,
   onBeforeShare,
+  onPrinted,
 }: Props) {
   const [templateModal, setTemplateModal] = useState<"medicine" | "advice" | null>(null);
   const [draft, setDraft] = useState<Medicine>({ ...EMPTY_MEDICINE, meal: defaultMeal(options.rxLanguage) });
@@ -258,6 +261,7 @@ export function PrescriptionView({
       setSharing("");
     }
     window.print();
+    onPrinted?.();
   };
   const stopLinks = async () => {
     const res = await fetch(`/api/appointments/${appointment.id}/share`, { method: "DELETE" });

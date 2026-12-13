@@ -251,7 +251,7 @@ export function MedicineTable({
                 <input type="text" value={draft.others_instruction} onChange={(e) => set({ others_instruction: e.target.value })} onKeyDown={onEnter} placeholder="Instruction" aria-label="Instruction" className={clsx(input, "w-full")} />
               </td>
               <td className="px-1 py-2 text-right">
-                <button type="button" onClick={commit} className="btn-primary btn-sm h-8 px-2.5">
+                <button type="button" onClick={commit} className="btn-secondary btn-sm h-8 px-2.5">
                   {editing !== null ? "Update" : "Add"}
                 </button>
               </td>

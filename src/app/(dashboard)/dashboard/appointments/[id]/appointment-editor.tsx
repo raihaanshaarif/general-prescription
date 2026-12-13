@@ -124,6 +124,10 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
   );
   const [saving, setSaving] = useState(false);
   const [savedToast, setSavedToast] = useState(false);
+  // Set when the paper was printed on this screen, to offer closing the visit
+  const [printedAt, setPrintedAt] = useState<Date | null>(null);
+  // Brief highlight on the save status after Ctrl+S
+  const [flash, setFlash] = useState(false);
 
   // What the server has, to tell "saved" from "unsaved changes"
   const savedJson = useRef(JSON.stringify(props.prescription));
@@ -285,9 +289,12 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
       (document.activeElement as HTMLElement | null)?.blur?.();
       // Let a field that commits on blur (chips, medicine row) update state first
       setTimeout(() => {
-        saveQueue.current = saveQueue.current.then(() =>
-          persistPrescription(dataRef.current, true, true),
-        );
+        saveQueue.current = saveQueue.current
+          .then(() => persistPrescription(dataRef.current, true, true))
+          .then(() => {
+            setFlash(true);
+            setTimeout(() => setFlash(false), 1200);
+          });
       }, 0);
     };
     window.addEventListener("keydown", onKey);
@@ -308,6 +315,27 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
       body: JSON.stringify({ chamberId: newChamberId || null }),
     });
     router.refresh();
+  };
+
+  // The status is saved as soon as it changes; autosave only watches the prescription
+  const changeStatus = async (next: string) => {
+    const previous = status;
+    setStatus(next);
+    setSaveState("saving");
+    try {
+      const res = await fetch(`/api/appointments/${props.appointment.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: next }),
+      });
+      if (!res.ok) throw new Error(`Save failed (${res.status})`);
+      setSavedAt(new Date());
+      setSaveState(JSON.stringify(dataRef.current) === savedJson.current ? "saved" : "dirty");
+    } catch (e) {
+      console.error(e);
+      setStatus(previous);
+      setSaveState("error");
+    }
   };
 
   const saveData = async (silent = false) => {
@@ -411,7 +439,9 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
           <div className="flex min-w-0 flex-wrap items-center gap-2 max-sm:order-4 max-sm:justify-end max-sm:pt-1">
             <span
               role="status"
-              className={`inline-flex items-center gap-1 whitespace-nowrap text-[11.5px] ${
+              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11.5px] transition-colors duration-300 ${
+                flash ? "bg-primary-50 dark:bg-primary-500/15" : ""
+              } ${
                 saveState === "error"
                   ? "font-semibold text-red-600 dark:text-red-400"
                   : saveState === "dirty"
@@ -441,7 +471,7 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
             <button
               onClick={() => saveData()}
               disabled={saving}
-              className="btn-primary"
+              className="btn-secondary"
             >
               <Save size={14} aria-hidden />
               {saving ? "Saving…" : "Save"}
@@ -500,7 +530,7 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
             <select
               id="appointment-status"
               value={status}
-              onChange={(e) => setStatus(e.target.value)}
+              onChange={(e) => changeStatus(e.target.value)}
               className="form-input w-auto min-w-[120px]"
             >
               <option value="Pending">Pending</option>
@@ -509,7 +539,20 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
               <option value="Completed">Completed</option>
               <option value="Cancelled">Cancelled</option>
             </select>
-
+            {printedAt && status !== "Completed" && status !== "Cancelled" && (
+              <span className="inline-flex items-center gap-2 whitespace-nowrap text-[12px] text-slate-500 dark:text-slate-400">
+                Printed{" "}
+                {printedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                <button
+                  type="button"
+                  onClick={() => changeStatus("Completed")}
+                  className="btn-secondary btn-sm"
+                >
+                  <Check size={13} aria-hidden />
+                  Mark completed
+                </button>
+              </span>
+            )}
           </div>
         </div>
       </div>
@@ -525,6 +568,7 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
           setData={setData}
           options={props.options}
           settings={props.settings}
+          onPrinted={() => setPrintedAt(new Date())}
           onBeforeShare={async () => {
             if (props.canEditClinical !== false && saveState !== "saved") await persistPrescription(data, true);
           }}

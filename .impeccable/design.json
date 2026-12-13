@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T21:21:25.743802+00:00",
+  "title": "Design System: Prescription Management System",
+  "extensions": {
+    "colorMeta": {
+      "clinical-teal": {
+        "role": "primary",
+        "displayName": "Clinical Teal",
+        "canonical": "#0c857f",
+        "tonalRamp": [
+          "#04292a",
+          "#0f5553",
+          "#0d6a67",
+          "#0c857f",
+          "#1aa69d",
+          "#7ddad0",
+          "#d7f5f0",
+          "#effbf9"
+        ]
+      },
+      "clinical-teal-deep": {
+        "role": "primary",
+        "displayName": "Clinical Teal Deep",
+        "canonical": "#0d6a67",
+        "tonalRamp": [
+          "#04292a",
+          "#0f5553",
+          "#0d6a67",
+          "#0c857f",
+          "#1aa69d",
+          "#7ddad0",
+          "#d7f5f0",
+          "#effbf9"
+        ]
+      },
+      "clinical-teal-wash": {
+        "role": "primary",
+        "displayName": "Clinical Teal Wash",
+        "canonical": "#effbf9",
+        "tonalRamp": [
+          "#04292a",
+          "#0f5553",
+          "#0d6a67",
+          "#0c857f",
+          "#1aa69d",
+          "#7ddad0",
+          "#d7f5f0",
+          "#effbf9"
+        ]
+      },
+      "mint-mist": {
+        "role": "primary",
+        "displayName": "Mint Mist",
+        "canonical": "#d7f5f0",
+        "tonalRamp": [
+          "#04292a",
+          "#0f5553",
+          "#0d6a67",
+          "#0c857f",
+          "#1aa69d",
+          "#7ddad0",
+          "#d7f5f0",
+          "#effbf9"
+        ]
+      },
+      "chart-blue": {
+        "role": "secondary",
+        "displayName": "Chart Blue",
+        "canonical": "#4472f3",
+        "tonalRamp": [
+          "#1b2c6b",
+          "#2743b5",
+          "#2f55dd",
+          "#4472f3",
+          "#6795fb",
+          "#98bbff",
+          "#e0ebff",
+          "#f1f6ff"
+        ]
+      },
+      "chamber-night": {
+        "role": "neutral",
+        "displayName": "Chamber Night",
+        "canonical": "#082a2e",
+        "tonalRamp": [
+          "#04181b",
+          "#082a2e",
+          "#0e383d",
+          "#12474c",
+          "#123a3f",
+          "#86a8ab",
+          "#c8dcdc",
+          "#eef5f5"
+        ]
+      },
+      "page-mist": {
+        "role": "neutral",
+        "displayName": "Page Mist",
+        "canonical": "#f1f6f6",
+        "tonalRamp": [
+          "#091517",
+          "#1f2f33",
+          "#35464a",
+          "#63777c",
+          "#93a5a9",
+          "#c6d2d5",
+          "#edf2f3",
+          "#f5f8f9"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#132226",
+        "tonalRamp": [
+          "#091517",
+          "#1f2f33",
+          "#35464a",
+          "#63777c",
+          "#93a5a9",
+          "#c6d2d5",
+          "#edf2f3",
+          "#f5f8f9"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#35464a",
+        "tonalRamp": [
+          "#091517",
+          "#1f2f33",
+          "#35464a",
+          "#63777c",
+          "#93a5a9",
+          "#c6d2d5",
+          "#edf2f3",
+          "#f5f8f9"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#63777c",
+        "tonalRamp": [
+          "#091517",
+          "#1f2f33",
+          "#35464a",
+          "#63777c",
+          "#93a5a9",
+          "#c6d2d5",
+          "#edf2f3",
+          "#f5f8f9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "One per page, in the page header."
+      },
+      "stat-value": {
+        "displayName": "Stat Value",
+        "purpose": "Dashboard figures, with tabular figures."
+      },
+      "card-title": {
+        "displayName": "Card Title",
+        "purpose": "Card headings."
+      },
+      "section-title": {
+        "displayName": "Section Title",
+        "purpose": "Form-section and sub-section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Table cells and running text; Bangla falls back to Noto Sans Bengali."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Text inside inputs and selects."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels and stat labels."
+      },
+      "eyebrow": {
+        "displayName": "Eyebrow",
+        "purpose": "Uppercase table headers and sidebar section labels only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "soft",
+        "value": "0 1px 2px 0 rgb(9 40 44 / 0.05)",
+        "purpose": "Inputs, secondary buttons, small solid buttons."
+      },
+      {
+        "name": "card",
+        "value": "0 1px 2px rgb(6 42 48 / 0.04), 0 12px 28px -16px rgb(6 42 48 / 0.18)",
+        "purpose": "Every card and table container."
+      },
+      {
+        "name": "elevated",
+        "value": "0 8px 22px -6px rgb(9 40 44 / 0.14), 0 2px 6px -2px rgb(9 40 44 / 0.06)",
+        "purpose": "Card hover and emphasised cards."
+      },
+      {
+        "name": "popover",
+        "value": "0 12px 32px -4px rgb(15 23 42 / 0.16), 0 4px 8px -4px rgb(15 23 42 / 0.08)",
+        "purpose": "Dropdowns, menus, dialogs."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "150ms ease-out",
+        "purpose": "Hover, focus and press transitions."
+      },
+      {
+        "name": "fade-up-soft",
+        "value": "280ms cubic-bezier(0.2, 0, 0.13, 1)",
+        "purpose": "Staggered entrance of cards, 30ms apart."
+      },
+      {
+        "name": "dot-pulse",
+        "value": "2s ease-in-out infinite",
+        "purpose": "Live-status dot, used sparingly."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on a screen, such as Save prescription.",
+      "html": "<button class=\"ds-btn-primary\">Save prescription</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-size:13.5px;font-weight:600;font-family: Inter, 'Noto Sans Bengali', -apple-system, 'Segoe UI', sans-serif;cursor:pointer;transition:background-color .15s,box-shadow .15s,transform .15s;border:none;color:#fff;background:linear-gradient(to bottom right,#128c82,#0b5f5a);box-shadow:inset 0 1px 0 rgb(255 255 255 / .18),0 10px 18px -10px rgb(15 118 110 / .8);} .ds-btn-primary:hover{background:linear-gradient(to bottom right,#0f7f76,#094f4b);} .ds-btn-primary:active{transform:translateY(1px);} .ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px rgb(26 166 157 / .6);}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting actions beside a primary button.",
+      "html": "<button class=\"ds-btn-secondary\">Print</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-size:13.5px;font-weight:600;font-family: Inter, 'Noto Sans Bengali', -apple-system, 'Segoe UI', sans-serif;cursor:pointer;transition:background-color .15s,box-shadow .15s,transform .15s;border:none;color:#35464a;background:#fff;border:1px solid #d5e2e2;box-shadow:0 1px 2px 0 rgb(9 40 44 / .05);} .ds-btn-secondary:hover{border-color:#7ddad0;background:rgb(239 251 249 / .6);color:#0f5553;} .ds-btn-secondary:active{background:#effbf9;transform:translateY(1px);} .ds-btn-secondary:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px rgb(26 166 157 / .6);}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Low-emphasis actions in toolbars and rows.",
+      "html": "<button class=\"ds-btn-ghost\">Cancel</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-size:13.5px;font-weight:600;font-family: Inter, 'Noto Sans Bengali', -apple-system, 'Segoe UI', sans-serif;cursor:pointer;transition:background-color .15s,box-shadow .15s,transform .15s;border:none;padding:0 12px;font-weight:500;color:#485b60;background:transparent;} .ds-btn-ghost:hover{background:#effbf9;color:#0f5553;} .ds-btn-ghost:active{transform:translateY(1px);} .ds-btn-ghost:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px rgb(26 166 157 / .6);}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive actions, always behind a confirm dialog.",
+      "html": "<button class=\"ds-btn-danger\">Delete</button>",
+      "css": ".ds-btn-danger{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-size:13.5px;font-weight:600;font-family: Inter, 'Noto Sans Bengali', -apple-system, 'Segoe UI', sans-serif;cursor:pointer;transition:background-color .15s,box-shadow .15s,transform .15s;border:none;color:#fff;background:#dc2626;box-shadow:0 1px 2px 0 rgb(9 40 44 / .05);} .ds-btn-danger:hover{background:#b91c1c;} .ds-btn-danger:active{background:#991b1b;transform:translateY(1px);} .ds-btn-danger:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px rgb(26 166 157 / .6);}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Every form field; selects share the same box.",
+      "html": "<label class=\"ds-label\">Patient name<input class=\"ds-input\" placeholder=\"e.g. Rahima Khatun\"></label>",
+      "css": ".ds-label{display:block;font-family: Inter, 'Noto Sans Bengali', -apple-system, 'Segoe UI', sans-serif;font-size:12px;font-weight:500;color:#35464a;} .ds-input{display:block;margin-top:6px;width:100%;box-sizing:border-box;height:40px;padding:0 12px;border:1px solid #d5e2e2;border-radius:10px;background:#fff;color:#132226;font-family: Inter, 'Noto Sans Bengali', -apple-system, 'Segoe UI', sans-serif;font-size:13px;box-shadow:0 1px 2px 0 rgb(9 40 44 / .05);transition:border-color .15s,box-shadow .15s;} .ds-input::placeholder{color:#7b8e92;} .ds-input:hover{border-color:#93a5a9;} .ds-input:focus,.ds-input:focus-visible{outline:none;border-color:#1aa69d;box-shadow:0 0 0 3px rgb(26 166 157 / .15);}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The surface every section of content sits on.",
+      "html": "<div class=\"ds-card\"><p class=\"ds-card-title\">Today's queue</p><p class=\"ds-card-sub\">12 patients waiting</p></div>",
+      "css": ".ds-card{background:#fff;border:1px solid #e1ebeb;border-radius:18px;padding:16px;box-shadow:0 1px 2px rgb(6 42 48 / .04),0 12px 28px -16px rgb(6 42 48 / .18);transition:box-shadow .15s;} .ds-card:hover{box-shadow:0 8px 22px -6px rgb(9 40 44 / .14),0 2px 6px -2px rgb(9 40 44 / .06);} .ds-card-title{margin:0;font-family: 'Plus Jakarta Sans', Inter, sans-serif;font-size:16px;font-weight:700;color:#132226;} .ds-card-sub{margin:2px 0 0;font-family: Inter, 'Noto Sans Bengali', -apple-system, 'Segoe UI', sans-serif;font-size:13px;color:#63777c;}"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Appointment and bill status, led by a dot.",
+      "html": "<span class=\"ds-badge ds-badge-confirmed\">Confirmed</span> <span class=\"ds-badge ds-badge-pending\">Pending</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:9999px;font-family: Inter, 'Noto Sans Bengali', -apple-system, 'Segoe UI', sans-serif;font-size:11px;font-weight:600;line-height:16px;} .ds-badge::before{content:'';width:6px;height:6px;border-radius:9999px;background:currentColor;opacity:.8;} .ds-badge-confirmed{background:#effbf9;color:#0f5553;box-shadow:inset 0 0 0 1px rgb(12 133 127 / .2);} .ds-badge-pending{background:#fffbeb;color:#92400e;box-shadow:inset 0 0 0 1px rgb(217 119 6 / .2);} .ds-badge:hover{filter:brightness(.98);} .ds-badge:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px rgb(26 166 157 / .6);} .ds-badge:active{filter:brightness(.96);}"
+    },
+    {
+      "name": "Sidebar Nav Item",
+      "kind": "nav",
+      "refersTo": "sidebar-item-active",
+      "description": "Items in the deep-teal sidebar, idle and active.",
+      "html": "<nav class=\"ds-side\"><a class=\"ds-nav\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/></svg>Appointments</a><a class=\"ds-nav ds-nav-active\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/></svg>Prescriptions</a></nav>",
+      "css": ".ds-side{background:linear-gradient(180deg,#06262b 0%,#0a3a40 60%,#0c4a4c 100%);padding:12px;width:232px;border-radius:12px;} .ds-nav{display:flex;align-items:center;gap:12px;height:40px;padding:0 14px;border-radius:10px;font-family: Inter, 'Noto Sans Bengali', -apple-system, 'Segoe UI', sans-serif;font-size:13.5px;font-weight:500;color:#cbd5e1;text-decoration:none;transition:background-color .15s,color .15s;} .ds-nav:hover{background:#0e383d;color:#fff;} .ds-nav:active{background:#12474c;} .ds-nav:focus-visible{outline:none;box-shadow:0 0 0 2px #2dd4bf;} .ds-nav-active{background:#12474c;color:#fff;} .ds-nav-active svg{color:#7ddad0;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Calm Chamber",
+    "overview": "The app should feel like a tidy consulting room at the start of a long clinic day: pale, quiet and in order, with one clinical colour that appears only where it means something. A doctor works through patients in a few minutes each, so the screen must never compete with the person in the room. Calm comes from restraint. The page is a soft mint-grey, content sits on white cards with gentle lift, and a deep-teal sidebar holds the room together like a wall.\n\nTeal is the colour of scrubs and sterile packaging, and it marks the action that matters: the primary button, the active nav item, the focused field, the link. Everything else is ink on white. Status colours (amber, emerald, red) appear only for status and never for decoration.\n\nCalm is not cramped. The system rejects the dense hospital-ERP look of grey, packed forms, tiny controls and walls of borders. Density comes from clear grouping on cards and tables that are easy to scan, never from squeezing.",
+    "keyCharacteristics": [
+      "Pale mint-grey page, white cards, deep-teal sidebar.",
+      "One brand colour (clinical teal), used with intent; a second blue only for charts and \"new\" markers.",
+      "Plus Jakarta Sans for headings and big numbers, Inter for everything else, Noto Sans Bengali for Bangla text.",
+      "Soft, rounded shapes (10–18px), with a quiet lift on cards.",
+      "Desktop first; tables scroll sideways on phones with edge shadows."
+    ],
+    "rules": [
+      {
+        "name": "The Teal Means Act Rule",
+        "body": "Clinical teal marks the next action or the current place. If a teal element can't be clicked, isn't focused and isn't the active state, it shouldn't be teal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Status Only Rule",
+        "body": "Amber, emerald and red appear only in badges, alerts and destructive or success buttons, and always paired with text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Money Rule",
+        "body": "Tables and anything with `.tabular` use tabular figures, so money and dates line up.",
+        "section": "typography"
+      },
+      {
+        "name": "The Quiet Lift Rule",
+        "body": "Shadows are tinted toward teal-black and soft enough that a card reads as resting on the page, never hovering above it.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use the `.card`, `.btn-*`, `.form-*`, `.badge-*` and `.data-table` classes from `globals.css`, not one-off Tailwind.",
+      "**Do** keep clinical teal (#0c857f) for actions, focus and the active state.",
+      "**Do** use tabular figures for money, dates and vitals.",
+      "**Do** keep one control height (40px) across inputs, selects and buttons in a row.",
+      "**Do** let wide tables scroll inside `.table-container` on phones."
+    ],
+    "donts": [
+      "**Don't** build the dense hospital-ERP look: grey, packed forms, tiny controls, borders on everything.",
+      "**Don't** use violet or purple anywhere; it was removed on purpose.",
+      "**Don't** bring back the retired glass, glow, shimmer or floating-icon effects; their classes are kept only as no-ops.",
+      "**Don't** use status colours for decoration.",
+      "**Don't** use more than one hero banner per page."
+    ]
+  }
+}
