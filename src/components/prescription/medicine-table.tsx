@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import clsx from "clsx";
-import { GripVertical, Pencil, Plus, X } from "lucide-react";
+import { ArrowDown, ArrowUp, GripVertical, Pencil, Plus, X } from "lucide-react";
+import { useToast } from "@/components/toast";
 import type { Medicine } from "@/lib/types";
-import { DEFAULT_RX_LANGUAGE, defaultMeal, toBanglaDigits, type RxLanguage } from "@/lib/rx-language";
+import { DEFAULT_RX_LANGUAGE, defaultMeal, durationOrder, toBanglaDigits, type RxLanguage } from "@/lib/rx-language";
 import { MedicineSearch } from "./medicine-search";
 import { isTapered, taperSteps, type TaperStep } from "@/lib/medicine-taper";
 import { childDose, childDoseText } from "@/lib/child-dose";
@@ -22,7 +23,14 @@ export const EMPTY_MEDICINE: Medicine = {
 /** Dose patterns like 1+0+1 first, since those are picked most. */
 function quickDoses(options: string[]): string[] {
   const pattern = options.filter((o) => o.includes("+"));
-  return (pattern.length > 0 ? pattern : options).slice(0, 6);
+  return (pattern.length > 0 ? pattern : options).slice(0, 4);
+}
+
+// The courses a GP writes most: 5, 7, 10 and 14 days, a month, and "continue"
+const COMMON_DAYS = [5, 7, 10, 14, 30, 100000];
+function quickDurations(options: string[]): string[] {
+  const picked = COMMON_DAYS.map((d) => options.find((o) => durationOrder(o) === d)).filter((o): o is string => !!o);
+  return picked.length >= 3 ? picked : options.slice(0, 6);
 }
 
 /**
@@ -41,6 +49,7 @@ export function MedicineTable({
   language = DEFAULT_RX_LANGUAGE,
   weight = "",
   child = false,
+  notice,
 }: {
   medicines: Medicine[];
   onChange: (medicines: Medicine[]) => void;
@@ -56,7 +65,13 @@ export function MedicineTable({
   weight?: string;
   /** The patient is a child: offers the dose-by-weight helper */
   child?: boolean;
+  /** Safety alerts for the medicine being typed, shown in the search list so the list never hides them */
+  notice?: { level: "serious" | "caution"; text: string }[];
 }) {
+  const { toast } = useToast();
+  // The latest list, so an Undo puts a line back into what is there now, not an old copy
+  const latest = useRef(medicines);
+  latest.current = medicines;
   // Child dose helper: the doctor types the mg/kg, the app does the arithmetic
   const [perKg, setPerKg] = useState("");
   const [basis, setBasis] = useState<"dose" | "day">("dose");
@@ -112,9 +127,26 @@ export function MedicineTable({
   };
 
   const remove = (index: number) => {
+    const med = medicines[index];
     onChange(medicines.filter((_, i) => i !== index));
     if (editing === index) cancelEdit();
     else if (editing !== null && editing > index) setEditing(editing - 1);
+    toast("info", `Removed ${med.name}`, {
+      label: "Undo",
+      onClick: () => {
+        const now = latest.current;
+        onChange([...now.slice(0, index), med, ...now.slice(index)]);
+      },
+    });
+  };
+
+  // Enter on a name with no dose yet goes on to the dose; Enter again adds it as it is
+  const commitFromName = () => {
+    if (draft.name.trim() && !draft.dose.trim() && taper.length === 0) {
+      (document.querySelector('input[aria-label="Dose"]') as HTMLInputElement | null)?.focus();
+      return;
+    }
+    commit();
   };
 
   const move = (from: number, to: number) => {
@@ -134,7 +166,7 @@ export function MedicineTable({
   };
 
   const th = "px-2 py-2 text-left text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400";
-  const input = "form-input h-8 min-w-0 px-2 py-1 text-[12.5px]";
+  const input = "rx-input form-input h-8 min-w-0 px-2 py-1 text-[12.5px]";
 
   return (
     <div>
@@ -148,7 +180,7 @@ export function MedicineTable({
               <th className={clsx(th, "w-[14%]")}>Duration</th>
               <th className={clsx(th, "w-[16%]")}>Meal</th>
               <th className={clsx(th, "w-[15%]")}>Instruction</th>
-              <th className="w-16" />
+              <th className="w-[8.5rem]" />
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -184,7 +216,7 @@ export function MedicineTable({
                 className={clsx(
                   "align-top text-slate-800 dark:text-slate-100",
                   editing === i && "bg-amber-50 dark:bg-amber-500/10",
-                  dragOver === i && dragFrom !== null && dragFrom !== i && "shadow-[inset_0_2px_0_0_#0270c7]",
+                  dragOver === i && dragFrom !== null && dragFrom !== i && "shadow-[inset_0_2px_0_0_#0c857f]",
                   dragFrom === i && "opacity-40"
                 )}
               >
@@ -195,16 +227,16 @@ export function MedicineTable({
                   <span className="mr-1 tabular-nums text-slate-400">{i + 1}.</span>
                   {med.dosage_type && <span className="text-slate-500">{med.dosage_type} </span>}
                   <span className="font-medium">{med.name}</span>
-                  {isTapered(med) && (
-                    <span className="ml-1.5 rounded bg-accent-50 px-1.5 py-px text-[10px] font-semibold text-accent-700 dark:bg-accent-500/15 dark:text-accent-300">
-                      TAPER
-                    </span>
-                  )}
+                  {isTapered(med) && <span className="badge badge-neutral ml-1.5">Taper</span>}
                 </td>
                 <td className="px-2 py-2 tabular-nums">
-                  {taperSteps(med).map((s, j) => (
-                    <div key={j}>{s.dose || "—"}</div>
-                  ))}
+                  {!isTapered(med) && !med.dose ? (
+                    <span className="badge badge-warning" title="This line prints without a dose">
+                      No dose
+                    </span>
+                  ) : (
+                    taperSteps(med).map((s, j) => <div key={j}>{s.dose || "—"}</div>)
+                  )}
                 </td>
                 <td className="px-2 py-2">
                   {taperSteps(med).map((s, j) => (
@@ -214,13 +246,20 @@ export function MedicineTable({
                 <td className="px-2 py-2">{med.meal || "—"}</td>
                 <td className="px-2 py-2 text-slate-600 dark:text-slate-300">{med.others_instruction || "—"}</td>
                 <td className="whitespace-nowrap px-1 py-1.5 text-right">
+                  {/* Reorder without dragging: keyboard and touch */}
+                  <button type="button" onClick={() => move(i, i - 1)} disabled={i === 0} className="btn-icon h-7 w-7 disabled:opacity-30" aria-label={`Move ${med.name} up`} title="Move up">
+                    <ArrowUp size={13} />
+                  </button>
+                  <button type="button" onClick={() => move(i, i + 1)} disabled={i === medicines.length - 1} className="btn-icon h-7 w-7 disabled:opacity-30" aria-label={`Move ${med.name} down`} title="Move down">
+                    <ArrowDown size={13} />
+                  </button>
                   <button type="button" onClick={() => startEdit(i)} className="btn-icon h-7 w-7" aria-label={`Edit ${med.name}`} title="Edit">
                     <Pencil size={13} />
                   </button>
                   <button
                     type="button"
                     onClick={() => remove(i)}
-                    className="btn-icon h-7 w-7 text-red-500 hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-500/10"
+                    className="btn-icon ml-2 h-7 w-7 text-slate-400 hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-500/10"
                     aria-label={`Remove ${med.name}`}
                     title="Remove"
                   >
@@ -236,7 +275,7 @@ export function MedicineTable({
                 <Plus size={15} aria-hidden />
               </td>
               <td className="px-2 py-2">
-                <MedicineSearch value={draft.name} onChange={(name) => set({ name })} onCommit={commit} ownOptions={medicineOptions} className={clsx(input, "w-full")} />
+                <MedicineSearch value={draft.name} onChange={(name) => set({ name })} onCommit={commitFromName} ownOptions={medicineOptions} notice={notice} className={clsx(input, "w-full")} />
               </td>
               <td className="px-1 py-2">
                 <input type="text" list="rx-dose-list" value={draft.dose} onChange={(e) => set({ dose: digits(e.target.value) })} onKeyDown={onEnter} placeholder="Dose" aria-label="Dose" className={clsx(input, "w-full")} />
@@ -258,6 +297,14 @@ export function MedicineTable({
             </tr>
 
             {/* Taper steps for the row being typed */}
+            {taper.length > 0 && (
+              <tr className="bg-primary-50/50 dark:bg-primary-500/5">
+                <td />
+                <td colSpan={6} className="px-2 pt-1 text-[11.5px] text-slate-500 dark:text-slate-400">
+                  Each step follows the one before, e.g. 1+1+1 for 3 days, then 1+0+1 for 3 days. The paper prints them in order.
+                </td>
+              </tr>
+            )}
             {taper.map((step, i) => (
               <tr key={`taper-${i}`} className="bg-primary-50/50 dark:bg-primary-500/5">
                 <td />
@@ -289,7 +336,7 @@ export function MedicineTable({
           </button>
         ))}
         <span className="ml-3 mr-0.5 text-[11px] text-slate-400">Days</span>
-        {durationOptions.slice(0, 8).map((d) => (
+        {quickDurations(durationOptions).map((d) => (
           <button key={d} type="button" onClick={() => set({ duration: d })} className={clsx("rx-chip", draft.duration === d && "rx-chip-on")}>
             {d}
           </button>
@@ -348,7 +395,7 @@ export function MedicineTable({
         ))}
       </datalist>
       <datalist id="rx-duration-list">
-        {durationOptions.slice(8).map((d) => (
+        {durationOptions.filter((d) => !quickDurations(durationOptions).includes(d)).map((d) => (
           <option key={d} value={d} />
         ))}
       </datalist>

@@ -63,7 +63,7 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
                 <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-200">
                   {dialog.title || "Confirm Action"}
                 </h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                <p className="mt-1 whitespace-pre-line text-sm text-slate-500 dark:text-slate-400">
                   {dialog.message}
                 </p>
               </div>

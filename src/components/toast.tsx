@@ -7,10 +7,17 @@ interface Toast {
   id: string;
   type: "success" | "error" | "info";
   message: string;
+  action?: ToastAction;
+}
+
+/** A button on the toast, e.g. Undo */
+export interface ToastAction {
+  label: string;
+  onClick: () => void;
 }
 
 interface ToastContextType {
-  toast: (type: Toast["type"], message: string) => void;
+  toast: (type: Toast["type"], message: string, action?: ToastAction) => void;
 }
 
 const ToastContext = createContext<ToastContextType>({ toast: () => {} });
@@ -22,12 +29,13 @@ export function useToast() {
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
 
-  const addToast = useCallback((type: Toast["type"], message: string) => {
+  const addToast = useCallback((type: Toast["type"], message: string, action?: ToastAction) => {
     const id = Math.random().toString(36).slice(2);
-    setToasts((prev) => [...prev, { id, type, message }]);
+    setToasts((prev) => [...prev, { id, type, message, action }]);
+    // An Undo needs time to be read and reached
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 4000);
+    }, action ? 7000 : 4000);
   }, []);
 
   const removeToast = (id: string) => {
@@ -55,9 +63,23 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             ) : (
               <AlertCircle size={16} />
             )}
-            <span className="flex-1">{t.message}</span>
+            <span role="status" className="flex-1">{t.message}</span>
+            {t.action && (
+              <button
+                type="button"
+                onClick={() => {
+                  t.action!.onClick();
+                  removeToast(t.id);
+                }}
+                className="rounded-md px-2 py-0.5 font-semibold underline underline-offset-2 hover:bg-black/5"
+              >
+                {t.action.label}
+              </button>
+            )}
             <button
+              type="button"
               onClick={() => removeToast(t.id)}
+              aria-label="Dismiss"
               className="p-0.5 hover:opacity-70 transition-opacity"
             >
               <X size={14} />

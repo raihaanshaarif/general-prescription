@@ -6,12 +6,15 @@ import type { RxLanguage } from "@/lib/rx-language";
 import type { PreviousPrescription } from "@/lib/previous-prescriptions";
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import { useConfirm } from "@/components/confirm-dialog";
+import { useToast } from "@/components/toast";
 import { PrescriptionView } from "./prescription-view";
 import {
   AlertTriangle,
   Check,
   FlaskConical,
   Loader2,
+  Plus,
   Save,
   Trash2,
 } from "lucide-react";
@@ -97,12 +100,16 @@ export interface AppointmentEditorProps {
   /** What the patient still owes across all bills */
   patientDue?: number;
   previousPrescriptions: PreviousPrescription[];
+  /** Medical alerts written at the patient's earlier visits */
+  earlierAlerts?: string[];
   /** False for staff and supervisors: they may change the appointment status but not the prescription. */
   canEditClinical?: boolean;
 }
 
 export function AppointmentEditor(props: AppointmentEditorProps) {
   const router = useRouter();
+  const { confirm } = useConfirm();
+  const { toast } = useToast();
   const [data, setData] = useState<PrescriptionData>(props.prescription);
   // The header's height feeds the sticky offsets of the panels below it (--eh)
   const headerRef = useRef<HTMLDivElement>(null);
@@ -119,9 +126,6 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
     };
   }, []);
   const [status, setStatus] = useState(props.appointment.status);
-  const [chamberId, setChamberId] = useState<string>(
-    props.activeChamberId ? String(props.activeChamberId) : "",
-  );
   const [saving, setSaving] = useState(false);
   const [savedToast, setSavedToast] = useState(false);
   // Set when the paper was printed on this screen, to offer closing the visit
@@ -214,11 +218,12 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
       if (!res.ok) throw new Error(`Save failed (${res.status})`);
 
       if (status !== props.appointment.status) {
-        await fetch(`/api/appointments/${props.appointment.id}`, {
+        const statusRes = await fetch(`/api/appointments/${props.appointment.id}`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ status }),
         });
+        if (!statusRes.ok) throw new Error(`Status save failed (${statusRes.status})`);
       }
 
       const historyChanged =
@@ -307,16 +312,6 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
     (p) => !currentKeys.has(investigationKey(p)),
   ).length;
 
-  const handleChamberChange = async (newChamberId: string) => {
-    setChamberId(newChamberId);
-    await fetch(`/api/appointments/${props.appointment.id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chamberId: newChamberId || null }),
-    });
-    router.refresh();
-  };
-
   // The status is saved as soon as it changes; autosave only watches the prescription
   const changeStatus = async (next: string) => {
     const previous = status;
@@ -347,29 +342,78 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
   };
 
   const handleDelete = async () => {
-    if (!confirm("Are you sure you want to delete this appointment?")) return;
+    const ok = await confirm({
+      title: "Delete this appointment?",
+      message: `${props.patient.name}'s appointment and its prescription will be deleted. This cannot be undone.`,
+      confirmLabel: "Delete appointment",
+      variant: "danger",
+    });
+    if (!ok) return;
     const res = await fetch(`/api/appointments/${props.appointment.id}`, {
       method: "DELETE",
     });
     if (!res.ok) {
-      alert(
-        (await res.json().catch(() => null))?.error ||
-          "Could not delete this appointment",
-      );
+      toast("error", (await res.json().catch(() => null))?.error || "Could not delete this appointment");
       return;
     }
     router.push("/dashboard/appointments");
   };
 
+  // What the server has: shown in the header, and in the bar at the foot of a phone screen
+  const saveStatus = (
+    <span
+      role="status"
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11.5px] transition-colors duration-300 ${
+        flash ? "bg-primary-50 dark:bg-primary-500/15" : ""
+      } ${
+        saveState === "error"
+          ? "font-semibold text-red-600 dark:text-red-400"
+          : saveState === "dirty"
+            ? "text-amber-700 dark:text-amber-300"
+            : "text-slate-500 dark:text-slate-400"
+      }`}
+    >
+      {saveState === "saving" && (
+        <>
+          <Loader2 size={12} className="animate-spin" aria-hidden />{" "}
+          Saving…
+        </>
+      )}
+      {saveState === "dirty" && "Unsaved changes"}
+      {saveState === "error" && "Could not save. Press Save to retry."}
+      {saveState === "saved" && savedAt && (
+        <>
+          <Check size={12} className="text-emerald-600" aria-hidden />{" "}
+          Saved{" "}
+          {savedAt.toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          })}
+        </>
+      )}
+    </span>
+  );
+  const saveButton = (
+    <button onClick={() => saveData()} disabled={saving} className="btn-secondary" title="Save (Ctrl+S)">
+      <Save size={14} aria-hidden />
+      {saving ? "Saving…" : "Save"}
+    </button>
+  );
+
+  // Habits and family or environment notes are history, not dangers: they stay neutral so red keeps its meaning
+  const isHistoryNote = (name: string) => /^(habits|environment and family)$/i.test(props.options.groups.medicalHistory[name] ?? "");
+  // Alerts from earlier visits that this visit does not list
+  const missingAlerts = (props.earlierAlerts ?? []).filter((a) => !data.medicalHistory.some((m) => m.toLowerCase() === a.toLowerCase()));
+
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 pb-16 xl:pb-0">
       {/* Save Toast */}
       {savedToast && (
         <div
           role="status"
-          className="fixed right-6 top-20 z-50 rounded-md bg-emerald-600 px-4 py-2 text-[13px] font-medium text-white shadow-popover"
+          className="fixed right-6 top-20 z-50 inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-[13px] font-medium text-white shadow-popover"
         >
-          ✓ Saved successfully
+          <Check size={14} aria-hidden /> Saved
         </div>
       )}
 
@@ -437,54 +481,8 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
           </div>
 
           <div className="flex min-w-0 flex-wrap items-center gap-2 max-sm:order-4 max-sm:justify-end max-sm:pt-1">
-            <span
-              role="status"
-              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11.5px] transition-colors duration-300 ${
-                flash ? "bg-primary-50 dark:bg-primary-500/15" : ""
-              } ${
-                saveState === "error"
-                  ? "font-semibold text-red-600 dark:text-red-400"
-                  : saveState === "dirty"
-                    ? "text-amber-700 dark:text-amber-300"
-                    : "text-slate-500 dark:text-slate-400"
-              }`}
-            >
-              {saveState === "saving" && (
-                <>
-                  <Loader2 size={12} className="animate-spin" aria-hidden />{" "}
-                  Saving…
-                </>
-              )}
-              {saveState === "dirty" && "Unsaved changes"}
-              {saveState === "error" && "Could not save. Press Save to retry."}
-              {saveState === "saved" && savedAt && (
-                <>
-                  <Check size={12} className="text-emerald-600" aria-hidden />{" "}
-                  Saved{" "}
-                  {savedAt.toLocaleTimeString([], {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
-                </>
-              )}
-            </span>
-            <button
-              onClick={() => saveData()}
-              disabled={saving}
-              className="btn-secondary"
-            >
-              <Save size={14} aria-hidden />
-              {saving ? "Saving…" : "Save"}
-            </button>
-
-            <button
-              onClick={handleDelete}
-              className="btn-icon h-9 w-9 border border-slate-300 text-red-600 hover:border-red-300 hover:bg-red-50 hover:text-red-700 dark:border-slate-700 dark:text-red-400 dark:hover:bg-red-500/10"
-              aria-label="Delete appointment"
-              title="Delete appointment"
-            >
-              <Trash2 size={15} />
-            </button>
+            {saveStatus}
+            {saveButton}
           </div>
         </div>
 
@@ -506,16 +504,35 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
                 .filter(Boolean)
                 .join(" · ")}
             </span>
-            {data.medicalHistory.map((alert) => (
-              <span
-                key={alert}
-                className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-semibold text-red-700 dark:bg-red-500/15 dark:text-red-300"
-                title={`Medical alert: ${alert}`}
-              >
-                <AlertTriangle size={11} aria-hidden className="shrink-0" />
-                {alert}
+            {data.medicalHistory.map((alert) =>
+              isHistoryNote(alert) ? (
+                <span key={alert} className="badge badge-neutral" title={`Medical history: ${alert}`}>
+                  {alert}
+                </span>
+              ) : (
+                <span
+                  key={alert}
+                  className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-semibold text-red-700 dark:bg-red-500/15 dark:text-red-300"
+                  title={`Medical alert: ${alert}`}
+                >
+                  <AlertTriangle size={11} aria-hidden className="shrink-0" />
+                  {alert}
+                </span>
+              ),
+            )}
+            {missingAlerts.length > 0 && props.canEditClinical !== false && (
+              <span className="inline-flex flex-wrap items-center gap-1.5 text-[11.5px] text-amber-800 dark:text-amber-300">
+                <span className="font-semibold">Earlier visits:</span>
+                {missingAlerts.join(", ")}
+                <button
+                  type="button"
+                  onClick={() => setData({ ...data, medicalHistory: [...data.medicalHistory, ...missingAlerts] })}
+                  className="btn-secondary btn-sm h-6 px-2 text-[11px]"
+                >
+                  <Plus size={11} aria-hidden /> Add to this visit
+                </button>
               </span>
-            ))}
+            )}
             {pendingCount > 0 && (
               <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
                 <FlaskConical size={11} aria-hidden />
@@ -569,10 +586,23 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
           options={props.options}
           settings={props.settings}
           onPrinted={() => setPrintedAt(new Date())}
+          mobileStatus={
+            <>
+              {/* The header's copy is the one announced */}
+              <span aria-hidden>{saveStatus}</span>
+              {saveButton}
+            </>
+          }
           onBeforeShare={async () => {
             if (props.canEditClinical !== false && saveState !== "saved") await persistPrescription(data, true);
           }}
         />
+
+      <div className="no-print flex justify-end border-t border-slate-200 pt-3 dark:border-slate-800">
+        <button type="button" onClick={handleDelete} className="btn-ghost btn-sm text-red-600 hover:bg-red-50 hover:text-red-700 dark:text-red-400 dark:hover:bg-red-500/10">
+          <Trash2 size={13} aria-hidden /> Delete appointment
+        </button>
+      </div>
     </div>
   );
 }

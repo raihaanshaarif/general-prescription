@@ -3,15 +3,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { AlertOctagon, AlertTriangle, ChevronDown, Info, ShieldCheck } from "lucide-react";
 import { ageConditions, check, makeLookup, resolveMedicine, type Alert, type CheckedMedicine, type InteractionBundle, type MedicineLookup } from "@/lib/drug-interactions";
-import { ANAESTHETICS, anaestheticDose, paracetamolOverLimit, weightKg, type Anaesthetic, type RunningCourse } from "@/lib/rx-safety";
+import { paracetamolOverLimit, weightKg, type RunningCourse } from "@/lib/rx-safety";
 import { loadInteractionBundle } from "@/lib/drug-interactions-client";
 import { loadMedicineIndex } from "@/lib/medicine-index-client";
 import type { MedicineIndex } from "@/lib/medicine-index";
 import { DrugProfileEditor, type DrugProfile } from "./drug-profile";
 
 const LOOK = {
-  allergy: { label: "Allergy", box: "border-rose-300 bg-rose-50 dark:border-rose-500/40 dark:bg-rose-500/10", tag: "bg-rose-600 text-white", icon: AlertOctagon, tint: "text-rose-700 dark:text-rose-300" },
-  serious: { label: "Serious", box: "border-rose-200 bg-rose-50/70 dark:border-rose-500/30 dark:bg-rose-500/10", tag: "bg-rose-600 text-white", icon: AlertOctagon, tint: "text-rose-700 dark:text-rose-300" },
+  allergy: { label: "Allergy", box: "border-red-300 bg-red-50 dark:border-red-500/40 dark:bg-red-500/10", tag: "bg-red-600 text-white", icon: AlertOctagon, tint: "text-red-700 dark:text-red-300" },
+  serious: { label: "Serious", box: "border-red-200 bg-red-50/70 dark:border-red-500/30 dark:bg-red-500/10", tag: "bg-red-600 text-white", icon: AlertOctagon, tint: "text-red-700 dark:text-red-300" },
   caution: { label: "Caution", box: "border-amber-200 bg-amber-50/70 dark:border-amber-500/30 dark:bg-amber-500/10", tag: "bg-amber-500 text-white", icon: AlertTriangle, tint: "text-amber-700 dark:text-amber-300" },
   note: { label: "Note", box: "border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800/50", tag: "bg-slate-500 text-white", icon: Info, tint: "text-slate-500 dark:text-slate-400" },
 } as const;
@@ -116,7 +116,7 @@ export function InteractionPanel({
   medicalHistory = [],
   weight = "",
   recent = [],
-  anaesthetic,
+  onAlerts,
 }: {
   patient: { id: number; gender: string; age: number | null } & DrugProfile;
   /** The lines of the prescription */
@@ -129,8 +129,8 @@ export function InteractionPanel({
   weight?: string;
   /** Courses from earlier visits that are still running */
   recent?: RunningCourse[];
-  /** The local anaesthetic recorded for this visit */
-  anaesthetic?: Anaesthetic;
+  /** Told every time the alerts change, so Print can warn about serious ones and the search list can show them */
+  onAlerts?: (alerts: Alert[]) => void;
 }) {
   // undefined while loading; null when it could not be loaded
   const [bundle, setBundle] = useState<InteractionBundle | null | undefined>(undefined);
@@ -158,10 +158,6 @@ export function InteractionPanel({
     if (draft && draft.keys.length && !rx.some((m) => m.name === draft.name)) rx.push(draft);
     const resolved = [...rx];
 
-    // The anaesthetic given counts as a medicine of this visit
-    const agent = anaesthetic && ANAESTHETICS.find((a) => a.name === anaesthetic.agent);
-    if (agent) rx.push({ name: `Local anaesthetic: ${agent.name}`, keys: agent.keys, local: false });
-
     // What the patient already takes: recorded on the patient, or still running from an earlier
     // visit. A course written again today is a continuation, not a second medicine.
     const today = new Set(lines.map((m) => m.name.trim().toLowerCase()));
@@ -172,7 +168,7 @@ export function InteractionPanel({
     const conditions = [...medicalHistory, ...(profile.pregnancyStatus === "pregnant" ? ["Pregnant"] : profile.pregnancyStatus === "breastfeeding" ? ["Breastfeeding"] : []), ...ageConditions(patient.age)];
     const checked = check(bundle, rx, current, profile.drugAllergies, lookup, conditions);
 
-    // Doses: the day's paracetamol, and the anaesthetic against the maximum for this weight
+    // Doses: the day's paracetamol
     const doseAlerts: Alert[] = [];
     const exact = lines.map((m) => ({ m, found: lookup?.(m.name.trim().toLowerCase().replace(/\s+/g, " ")) as { genericName: string; dosageForm: string; strength?: string } | undefined })).filter((x) => x.found?.strength);
     const over = paracetamolOverLimit(
@@ -189,19 +185,15 @@ export function InteractionPanel({
         effect: `About ${over.mgPerDay.toLocaleString()} mg of paracetamol a day${over.perKg ? ` (${over.perKg} mg/kg)` : ""}. The limit for this patient is about ${over.limit.toLocaleString()} mg.${over.estimated ? " Liquid doses are counted as 5 ml spoonfuls." : ""}`,
         action: "Reduce the dose or the number of doses, or keep only one product containing paracetamol.",
       });
-    const la = anaesthetic && anaestheticDose(anaesthetic, kg);
-    if (la?.over && agent)
-      doseAlerts.push({
-        level: "serious",
-        kind: "dose",
-        a: agent.name,
-        b: `${anaesthetic!.cartridges} cartridges`,
-        title: "Local anaesthetic above the maximum dose",
-        effect: `${la.givenMg} mg given${la.givenPerKg ? ` (${la.givenPerKg} mg/kg)` : ""}. The maximum ${la.byWeight ? `for ${kg} kg` : "for an adult"} is ${la.maxMg} mg, about ${la.maxCartridges} cartridges of ${anaesthetic!.volume} ml.`,
-        action: "Give no more. Watch for signs of toxicity: numbness around the mouth, ringing in the ears, confusion, twitching.",
-      });
     return { alerts: [...doseAlerts, ...checked.alerts], unchecked: checked.unchecked, resolved };
-  }, [bundle, index, lookup, medicines, draftName, profile, medicalHistory, recent, anaesthetic, kg, patient.age]);
+  }, [bundle, index, lookup, medicines, draftName, profile, medicalHistory, recent, kg, patient.age]);
+
+  // Only when the alerts themselves change: the result object is rebuilt on every render
+  const alertsKey = JSON.stringify(result?.alerts ?? []);
+  useEffect(() => {
+    onAlerts?.(result?.alerts ?? []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [alertsKey]);
 
   // Silence must never be read as "nothing found": say so when the check cannot run
   if (bundle === null)
@@ -237,14 +229,16 @@ export function InteractionPanel({
           Safety check
         </span>
         {!ready ? (
-          <span className="text-[12px] text-slate-400">The reviewed interaction lists are not loaded yet. Only exact duplicates, exact allergy matches, doses and medicine-database notes are checked.</span>
+          <span className="text-[12px] text-amber-700 dark:text-amber-300">
+            Interaction lists are not installed, so only exact duplicates, exact allergy matches, doses and medicine-database notes are checked. A superadmin can upload them in Superadmin → Drug interactions.
+          </span>
         ) : medicines.length === 0 && !draftName?.trim() && alerts.length === 0 ? (
           <span className="text-[12px] text-slate-400">Add a medicine to check it.</span>
         ) : alerts.length === 0 ? (
           <span className="text-[12px] text-emerald-700 dark:text-emerald-400">Nothing found for these medicines.</span>
         ) : (
           <span className="flex items-center gap-1.5 text-[11.5px] font-semibold" role="status">
-            {stop > 0 && <span className="rounded-full bg-rose-600 px-2 py-px text-white">{stop} serious</span>}
+            {stop > 0 && <span className="rounded-full bg-red-600 px-2 py-px text-white">{stop} serious</span>}
             {count("caution") > 0 && <span className="rounded-full bg-amber-500 px-2 py-px text-white">{count("caution")} caution</span>}
             {count("note") > 0 && <span className="rounded-full bg-slate-500 px-2 py-px text-white">{count("note")} note</span>}
           </span>
@@ -256,7 +250,7 @@ export function InteractionPanel({
       </div>
 
       {!showProfile && (profile.drugAllergies.length > 0 || profile.pregnancyStatus) && (
-        <p className="mt-1 text-[12px] text-rose-700 dark:text-rose-300">
+        <p className="mt-1 text-[12px] text-red-700 dark:text-red-300">
           {profile.pregnancyStatus && <span className="mr-3 font-semibold">{profile.pregnancyStatus === "pregnant" ? "Pregnant" : "Breastfeeding"}</span>}
           {profile.drugAllergies.length > 0 && (
             <>
@@ -292,7 +286,7 @@ export function InteractionPanel({
           ))}
         </div>
       )}
-      {child && !kg && medicines.length > 0 && <p className="mt-1.5 text-[12px] text-amber-700 dark:text-amber-300">Enter the child&apos;s weight in Vitals to check paracetamol and anaesthetic doses.</p>}
+      {child && !kg && medicines.length > 0 && <p className="mt-1.5 text-[12px] text-amber-700 dark:text-amber-300">Enter the child&apos;s weight in Vitals to check paracetamol doses.</p>}
       {index === null && (
         <p role="alert" className="mt-2 text-[12px] font-medium text-amber-700 dark:text-amber-300">
           The medicine database could not be loaded, so brand names cannot be recognised. Only lines that spell out a generic name are being checked. Reload the page to try again.

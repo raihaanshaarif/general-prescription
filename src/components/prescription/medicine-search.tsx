@@ -22,12 +22,15 @@ export function MedicineSearch({
   onCommit,
   ownOptions,
   className,
+  notice = [],
 }: {
   value: string;
   onChange: (name: string) => void;
   onCommit: () => void;
   ownOptions: string[];
   className?: string;
+  /** Safety alerts for what is typed: shown at the top of the list, which would otherwise cover them */
+  notice?: { level: "serious" | "caution"; text: string }[];
 }) {
   const [open, setOpen] = useState(false);
   const [drugs, setDrugs] = useState<Drug[]>([]);
@@ -60,14 +63,17 @@ export function MedicineSearch({
     if (open && !index) loadMedicineIndex().then((i) => i && setIndex(i));
   }, [open, index]);
 
+  const [searching, setSearching] = useState(false);
   useEffect(() => {
     if (!open || generic) return;
     if (q.length < 2) return setDrugs([]);
     if (index) return setDrugs(searchIndex(index, q, 12));
     let stale = false;
+    setSearching(true);
     const t = setTimeout(async () => {
       const r = await fetch(`/api/medicine-db?q=${encodeURIComponent(q)}&take=12`).catch(() => null);
       if (!stale && r?.ok) setDrugs(await r.json());
+      if (!stale) setSearching(false);
     }, 250);
     return () => {
       stale = true;
@@ -126,6 +132,9 @@ export function MedicineSearch({
     }
   };
 
+  // Also open with nothing found, to say so, and when the safety check has something to say
+  const showList = open && (items.length > 0 || q.length >= 2 || notice.length > 0);
+
   return (
     <div ref={box} className="relative">
       <input
@@ -140,19 +149,39 @@ export function MedicineSearch({
         }}
         onFocus={() => setOpen(true)}
         onKeyDown={onKeyDown}
-        placeholder="Search medicine…"
+        placeholder="Search medicine (press /)"
         title="Press / to jump here"
         aria-label="Medicine name"
         role="combobox"
-        aria-expanded={open && items.length > 0}
+        aria-autocomplete="list"
+        aria-expanded={showList}
         aria-controls="rx-medicine-results"
+        aria-activedescendant={showList && active >= 0 ? `rx-medicine-option-${active}` : undefined}
         autoComplete="off"
         className={className}
       />
-      {open && place && items.length > 0 && (
-        <ul id="rx-medicine-results" role="listbox" style={{ top: place.top, left: place.left, maxHeight: place.maxHeight }} className="fixed z-50 w-[min(34rem,calc(100vw-16px))] overflow-y-auto rounded-md border border-slate-200 bg-white py-1 text-[12.5px] shadow-popover dark:border-slate-700 dark:bg-slate-900">
+      {showList && place && (
+        <ul id="rx-medicine-results" role="listbox" aria-label="Medicines" style={{ top: place.top, left: place.left, maxHeight: place.maxHeight }} className="fixed z-50 w-[min(34rem,calc(100vw-16px))] overflow-y-auto rounded-md border border-slate-200 bg-white py-1 text-[12.5px] shadow-popover dark:border-slate-700 dark:bg-slate-900">
+          {notice.map((n, i) => (
+            <li
+              key={`notice-${i}`}
+              role="presentation"
+              className={clsx(
+                "mx-1 mb-1 rounded px-2 py-1 text-[12px] font-medium",
+                n.level === "serious" ? "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300" : "bg-amber-50 text-amber-800 dark:bg-amber-500/10 dark:text-amber-200"
+              )}
+            >
+              {n.level === "serious" ? "Serious: " : "Caution: "}
+              {n.text}
+            </li>
+          ))}
+          {items.length === 0 && q.length >= 2 && (
+            <li role="presentation" className="px-3 py-1.5 text-[12px] text-slate-500">
+              {searching ? "Searching…" : "Not found. Press Enter to add it as typed."}
+            </li>
+          )}
           {generic && (
-            <li className="flex items-center justify-between px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+            <li role="presentation" className="flex items-center justify-between px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
               All brands of {generic} ({drugs.length})
               <button type="button" className="font-normal normal-case text-primary-700 hover:underline dark:text-primary-300" onMouseDown={(e) => e.preventDefault()} onClick={() => { setGeneric(""); setDrugs([]); }}>
                 back to search
@@ -162,9 +191,10 @@ export function MedicineSearch({
           {items.map((item, i) => (
             <li
               key={item.key}
+              id={`rx-medicine-option-${i}`}
               role="option"
               aria-selected={i === active}
-              className={clsx("flex cursor-pointer items-center gap-2 px-3 py-1.5", i === active ? "bg-primary-50 dark:bg-slate-800" : "hover:bg-slate-50 dark:hover:bg-slate-800/60")}
+              className={clsx("group flex cursor-pointer items-center gap-2 px-3 py-1.5", i === active ? "bg-primary-50 dark:bg-slate-800" : "hover:bg-slate-50 dark:hover:bg-slate-800/60")}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => pick(item)}
             >
@@ -179,7 +209,11 @@ export function MedicineSearch({
                   {!generic && (
                     <button
                       type="button"
-                      className="shrink-0 rounded border border-slate-200 px-1.5 py-0.5 text-[11px] text-slate-600 hover:border-primary-300 hover:text-primary-700 dark:border-slate-700 dark:text-slate-300"
+                      // With a mouse, only on the row being pointed at or picked; always on touch screens
+                      className={clsx(
+                        "shrink-0 rounded border border-slate-200 px-1.5 py-0.5 text-[11px] text-slate-600 hover:border-primary-300 hover:text-primary-700 focus-visible:opacity-100 group-hover:opacity-100 dark:border-slate-700 dark:text-slate-300",
+                        i !== active && "[@media(hover:hover)]:opacity-0"
+                      )}
                       title={`Other brands of ${[item.drug.genericName, item.drug.strength].filter(Boolean).join(" ")}`}
                       onClick={(e) => {
                         e.stopPropagation();

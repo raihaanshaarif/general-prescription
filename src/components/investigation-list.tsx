@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import clsx from "clsx";
+import { Check, Plus, X } from "lucide-react";
+import { useToast } from "@/components/toast";
 import {
   investigationBillTotal,
   investigationCharge,
@@ -30,6 +32,11 @@ export function InvestigationList({
   const [group, setGroup] = useState<string | null>(null);
   const [editing, setEditing] = useState<number | null>(null);
   const [editingResult, setEditingResult] = useState<number | null>(null);
+  // The quick chips show the first few until asked for all
+  const [allChips, setAllChips] = useState(false);
+  const { toast } = useToast();
+  const latest = useRef(items);
+  latest.current = items;
 
   const currentKeys = new Set(items.map(investigationKey));
   const stillPending = pending.filter((p) => !currentKeys.has(investigationKey(p)));
@@ -93,6 +100,19 @@ export function InvestigationList({
 
   const update = (index: number, patch: Partial<InvestigationItem>) =>
     onUpdate(items.map((item, i) => (i === index ? { ...item, ...patch } : item)));
+
+  // Taking a test off the list can be undone for a few seconds
+  const removeTest = (index: number) => {
+    const item = items[index];
+    remove(index);
+    toast("info", `Removed ${item.name}`, {
+      label: "Undo",
+      onClick: () => {
+        const now = latest.current;
+        onUpdate([...now.slice(0, index), item, ...now.slice(index)]);
+      },
+    });
+  };
 
   const remove = (index: number) => {
     onUpdate(items.filter((_, i) => i !== index));
@@ -162,14 +182,6 @@ export function InvestigationList({
               className="rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-[12px] text-slate-700 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-200"
             >
               <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => remove(i)}
-                  aria-label={`Remove ${item.name}`}
-                  className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-red-500 hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-950/40"
-                >
-                  ⊗
-                </button>
                 <span className="min-w-0 flex-1">
                   {item.name}
                   {item.orderedOn && (
@@ -193,7 +205,8 @@ export function InvestigationList({
                         : "Done in the chamber: adds it to this visit's investigation bill"
                     }
                   >
-                    {item.doneHere ? "✓ Done here" : "Done here"}
+                    {item.doneHere && <Check size={11} aria-hidden className="mr-0.5 inline" />}
+                    Done here
                   </button>
                 )}
                 {item.doneHere && (
@@ -220,15 +233,24 @@ export function InvestigationList({
                 >
                   {item.result?.trim() ? "Edit result" : "+ Result"}
                 </button>
+                <button
+                  type="button"
+                  onClick={() => removeTest(i)}
+                  aria-label={`Remove ${item.name}`}
+                  title="Remove"
+                  className="btn-icon h-6 w-6 shrink-0 text-slate-400 hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-950/40"
+                >
+                  <X size={13} aria-hidden />
+                </button>
               </div>
               {item.result?.trim() && editingResult !== i && (
-                <p className="mt-1 ml-8 whitespace-pre-wrap text-[11px] text-slate-600 dark:text-slate-300">
+                <p className="mt-1 whitespace-pre-wrap text-[11px] text-slate-600 dark:text-slate-300">
                   <span className="font-semibold text-slate-500">Result: </span>
                   {item.result}
                 </p>
               )}
               {editingResult === i && (
-                <div className="mt-2 ml-8 space-y-1">
+                <div className="mt-2 space-y-1">
                   <textarea
                     rows={2}
                     autoFocus
@@ -256,7 +278,7 @@ export function InvestigationList({
         </p>
       )}
       <div className="flex items-center gap-2 border-t border-slate-200/80 pt-2 dark:border-slate-800/70">
-        <span className="text-primary-600 text-base">⊕</span>
+        <Plus size={15} aria-hidden className="shrink-0 text-primary-600" />
         <div className="relative flex-1">
           <input
             type="text"
@@ -323,11 +345,17 @@ export function InvestigationList({
       )}
       {quick.length > 0 && (
         <div className="flex flex-wrap gap-1 pl-6">
-          {quick.map((o) => (
+          {/* The first 6, or the whole group once one is picked */}
+          {(inGroup || allChips ? quick : quick.slice(0, 6)).map((o) => (
             <button key={o.name} type="button" onClick={() => add(o.name)} className="rx-chip">
               + {o.name}
             </button>
           ))}
+          {!inGroup && quick.length > 6 && (
+            <button type="button" onClick={() => setAllChips(!allChips)} className="rx-chip border-solid text-slate-500">
+              {allChips ? "Fewer" : `${quick.length - 6} more`}
+            </button>
+          )}
         </div>
       )}
     </div>

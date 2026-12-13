@@ -4,7 +4,7 @@
 
 /* ════════════════════════════════════════════════════════════════════
    Design system
-   Calm clinical palette: slate neutrals, one ocean-blue brand colour
+   Calm clinical palette: slate neutrals, one clinical-teal brand colour
    (tailwind `primary`), semantic colours only for status.
    ════════════════════════════════════════════════════════════════════ */
 
@@ -532,8 +532,9 @@
 /* ---- Live prescription preview (screen only) ---- */
 @media screen {
   .rx-section-clickable { cursor: pointer; transition: background-color 120ms ease; }
-  .rx-section-clickable:hover { background-color: #f0f7ff; }
-  .rx-section-active { background-color: #e0effe; box-shadow: inset 3px 0 0 #0270c7; }
+  /* Teal marks where you are (DESIGN.md: The Teal Means Act Rule) */
+  .rx-section-clickable:hover { background-color: #f5fcfb; }
+  .rx-section-active { background-color: #effbf9; box-shadow: inset 0 0 0 1px #7ddad0; }
   .rx-draft { opacity: 0.5; font-style: italic; }
   .rx-draft-tag {
     margin-left: 6px; border-radius: 4px; background: #fef3c7; color: #92400e;
@@ -565,7 +566,7 @@
 
 @layer components {
   .rx-label {
-    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400;
+    @apply mb-1.5 block text-[12px] font-medium text-slate-700 dark:text-slate-300;
   }
   .rx-chip {
     @apply inline-flex items-center rounded-full border border-dashed border-slate-300 px-2.5 py-0.5 text-[11px] text-slate-600 transition-colors hover:border-primary-500 hover:bg-primary-50 hover:text-primary-700 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-primary-500/10;
@@ -582,6 +583,13 @@
   .rx-card-title {
     @apply text-[14px] font-semibold text-slate-900 dark:text-slate-100;
   }
+}
+
+/* On touch screens the editor's small controls grow to a finger-sized 40px */
+@media (pointer: coarse) {
+  .rx-chip { min-height: 40px; padding-left: 14px; padding-right: 14px; font-size: 12px; }
+  .rx-input { height: 40px !important; }
+  .rx-layout .btn-icon { min-height: 40px; min-width: 40px; }
 }
 
 /* Dashboard "Hide amounts": the figure keeps its place and size, but can't be read or copied */

@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import clsx from "clsx";
+import { X } from "lucide-react";
 
 /**
  * Chips with a free-text input. While the field is in use a small panel floats under it: the
  * groups in one scrolling row, and the suggestions listed below. Other fields stay one clean line. Up/Down move through the suggestions.
- * Enter adds the highlighted suggestion, or what was typed (comma too); Backspace on an empty input removes the last chip.
+ * Enter adds the highlighted suggestion, or what was typed (comma too); Backspace on an empty input marks the last chip, and a second Backspace removes it.
  * When the options have groups (Pain, Gums ...), the groups are listed too: clicking one shows
  * everything in it, so a long list can be browsed without typing. Typing searches every group.
  * Clicking a chip edits it (e.g. to add "on 36, 37"): Enter or clicking away saves, Escape
@@ -42,6 +43,8 @@ export function TagInput({
   const [hi, setHi] = useState(-1);
   // The chip being edited, and its text while editing
   const [editing, setEditing] = useState<{ index: number; text: string } | null>(null);
+  // The last chip, marked by one Backspace and removed by the next
+  const [armed, setArmed] = useState(false);
 
   const startEdit = (index: number) => setEditing({ index, text: items[index] });
   const saveEdit = () => {
@@ -123,7 +126,7 @@ export function TagInput({
               className={clsx("max-w-full rounded-full border border-primary-400 px-2.5 py-0.5 text-[12px] outline-none ring-2 ring-primary-500/20", chipTone)}
             />
           ) : (
-          <span key={`${item}-${i}`} className={clsx("inline-flex items-center gap-1 py-0.5 pl-2.5 pr-1 text-[12px]", rows ? "w-full justify-between rounded-md" : "rounded-full", chipTone)}>
+          <span key={`${item}-${i}`} className={clsx("inline-flex items-center gap-1 py-0.5 pl-2.5 pr-0.5 text-[12px]", rows ? "w-full justify-between rounded-md" : "rounded-full", chipTone, armed && i === items.length - 1 && "ring-2 ring-red-400")}>
             <button
               type="button"
               onClick={() => startEdit(i)}
@@ -136,9 +139,9 @@ export function TagInput({
               type="button"
               onClick={() => onChange(items.filter((_, idx) => idx !== i))}
               aria-label={`Remove ${item}`}
-              className="inline-flex h-4 w-4 items-center justify-center rounded-full text-[13px] leading-none opacity-60 hover:bg-black/10 hover:opacity-100"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-full opacity-60 hover:bg-black/10 hover:opacity-100"
             >
-              ×
+              <X size={12} aria-hidden />
             </button>
           </span>
           )
@@ -147,10 +150,16 @@ export function TagInput({
           id={id}
           type="text"
           value={text}
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded={focused && suggestions.length > 0}
+          aria-controls={`${id}-list`}
+          aria-activedescendant={focused && hi >= 0 ? `${id}-opt-${hi}` : undefined}
           onChange={(e) => {
             setText(e.target.value);
             setHi(-1);
             setFocused(true);
+            setArmed(false);
           }}
           onKeyDown={(e) => {
             if (e.key === "ArrowDown" && suggestions.length > 0) {
@@ -168,10 +177,18 @@ export function TagInput({
             } else if (e.key === "Escape") {
               setFocused(false);
             } else if (e.key === "Backspace" && !text && items.length > 0) {
-              onChange(items.slice(0, -1));
+              if (armed) {
+                onChange(items.slice(0, -1));
+                setArmed(false);
+              } else setArmed(true);
+              return;
             }
+            setArmed(false);
           }}
-          onBlur={() => add(text)}
+          onBlur={() => {
+            setArmed(false);
+            add(text);
+          }}
           placeholder={placeholder}
           className="min-w-[120px] flex-1 border-0 bg-transparent px-1 py-0.5 text-[12.5px] text-slate-800 outline-none placeholder:text-slate-400 focus:ring-0 dark:text-slate-100"
         />
@@ -211,10 +228,14 @@ export function TagInput({
             </div>
           )}
           {suggestions.length > 0 ? (
-            <div className={clsx("grid max-h-44 gap-x-1 overflow-y-auto p-1", rows ? "grid-cols-1" : "grid-cols-2")}>
+            <div id={`${id}-list`} role="listbox" aria-label={label} className={clsx("grid max-h-44 gap-x-1 overflow-y-auto p-1", rows ? "grid-cols-1" : "grid-cols-2")}>
               {suggestions.map((s, i) => (
                 <button
                   key={s}
+                  id={`${id}-opt-${i}`}
+                  role="option"
+                  aria-selected={i === hi}
+                  tabIndex={-1}
                   type="button"
                   ref={i === hi ? (el) => el?.scrollIntoView({ block: "nearest" }) : undefined}
                   onClick={() => add(s)}

@@ -18,12 +18,16 @@ import {
   MessageCircle,
   Rows2,
   Stethoscope,
+  X,
 } from "lucide-react";
+import { useConfirm } from "@/components/confirm-dialog";
+import { useToast } from "@/components/toast";
+import type { Alert } from "@/lib/drug-interactions";
 import { formatDate } from "@/lib/utils";
 import { TemplateModal } from "@/components/template-modal";
 import type { PrescriptionData, Medicine, SuggestionItem } from "./appointment-editor";
 import { formatTaperSummary, isTapered, taperSteps } from "@/lib/medicine-taper";
-import { EMPTY_ANAESTHETIC, matchingTemplates, runningCourses } from "@/lib/rx-safety";
+import { matchingTemplates, runningCourses } from "@/lib/rx-safety";
 import { investigationKey, type InvestigationOption, type PendingInvestigation } from "@/lib/investigations";
 import { InvestigationList } from "@/components/investigation-list";
 import { downloadPaperPdf, pdfName, whatsappNumber } from "@/lib/paper-pdf";
@@ -94,6 +98,8 @@ interface Props {
   onBeforeShare?: () => Promise<void>;
   /** Called once the print dialog has closed, so the visit can be marked completed */
   onPrinted?: () => void;
+  /** Save status and Save button, repeated in the bar at the foot of a phone screen */
+  mobileStatus?: React.ReactNode;
   settings: {
     companyName: string;
     companyTagline: string;
@@ -168,7 +174,18 @@ export function PrescriptionView({
   settings,
   onBeforeShare,
   onPrinted,
+  mobileStatus,
 }: Props) {
+  const { confirm } = useConfirm();
+  const { toast } = useToast();
+  // The safety check's alerts: serious ones are asked about before the paper leaves the screen
+  const [alerts, setAlerts] = useState<Alert[]>([]);
+  const serious = alerts.filter((a) => a.level === "allergy" || a.level === "serious").length;
+  // Template name being typed, for "Save as template"
+  const [naming, setNaming] = useState<{ type: "medicine" | "advice"; name: string } | null>(null);
+  // The latest data, for an Undo that runs after more typing
+  const dataRef = useRef(data);
+  dataRef.current = data;
   const [templateModal, setTemplateModal] = useState<"medicine" | "advice" | null>(null);
   const [draft, setDraft] = useState<Medicine>({ ...EMPTY_MEDICINE, meal: defaultMeal(options.rxLanguage) });
   const [active, setActive] = useState<RxSection | null>(null);
@@ -190,12 +207,29 @@ export function PrescriptionView({
 
   // PDF and WhatsApp
   const [sharing, setSharing] = useState<"" | "pdf" | "whatsapp" | "print">("");
-  const [shareNote, setShareNote] = useState<{ text: string; url?: string; local?: boolean } | null>(null);
+  const [shareNote, setShareNote] = useState<{ text: string; url?: string; local?: boolean; error?: boolean } | null>(null);
+  // A serious alert is never blocking, but it must be seen before printing or sending
+  const alertsSeen = async () => {
+    if (serious === 0) return true;
+    const ok = await confirm({
+      title: `${serious} serious alert${serious > 1 ? "s" : ""} in the safety check`,
+      message: alerts
+        .filter((a) => a.level === "allergy" || a.level === "serious")
+        .map((a) => `${a.a} + ${a.b}: ${a.title}`)
+        .join("\n"),
+      confirmLabel: "Continue anyway",
+      cancelLabel: "Review",
+      variant: "danger",
+    });
+    if (!ok) document.getElementById("rx-card-medicines")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    return ok;
+  };
   const savePdf = async () => {
     if (!paperRef.current) return;
     await downloadPaperPdf(paperRef.current, pdfName(patient.patientNo, appointment.datetime));
   };
   const onPdf = async () => {
+    if (!(await alertsSeen())) return;
     setSharing("pdf");
     try {
       await onBeforeShare?.();
@@ -205,7 +239,8 @@ export function PrescriptionView({
     }
   };
   const onWhatsApp = async () => {
-    // Open the tab now: browsers block a window opened after an await
+    if (!(await alertsSeen())) return;
+    // Open the tab now: browsers block a window opened after a slow await
     const tab = window.open("about:blank", "_blank");
     setSharing("whatsapp");
     setShareNote(null);
@@ -231,7 +266,7 @@ export function PrescriptionView({
       else window.open(url, "_blank");
     } catch (e) {
       tab?.close();
-      setShareNote({ text: e instanceof Error ? e.message : "Could not share" });
+      setShareNote({ text: e instanceof Error ? e.message : "Could not share", error: true });
     } finally {
       setSharing("");
     }
@@ -240,6 +275,7 @@ export function PrescriptionView({
   // The link is made once per screen; when the app is not online yet the paper prints without it.
   const [qr, setQr] = useState<{ src: string; note: string } | null>(null);
   const onPrint = async () => {
+    if (!(await alertsSeen())) return;
     setSharing("print");
     try {
       await onBeforeShare?.();
@@ -267,7 +303,7 @@ export function PrescriptionView({
     const res = await fetch(`/api/appointments/${appointment.id}/share`, { method: "DELETE" });
     const body = await res.json().catch(() => null);
     if (res.ok) setQr(null); // the printed code's link is off too; the next print makes a new one
-    setShareNote({ text: res.ok ? `Turned off ${body?.revoked ?? 0} link${body?.revoked === 1 ? "" : "s"} to this prescription.` : "Could not turn the links off" });
+    setShareNote(res.ok ? { text: `Turned off ${body?.revoked ?? 0} link${body?.revoked === 1 ? "" : "s"} to this prescription.` } : { text: "Could not turn the links off", error: true });
   };
 
   useEffect(() => {
@@ -338,7 +374,6 @@ export function PrescriptionView({
 
   // Courses from earlier visits the patient should still be taking: checked against today's medicines
   const recent = useMemo(() => runningCourses(previousPrescriptions, appointment.datetime.slice(0, 10)), [previousPrescriptions, appointment.datetime]);
-  const anaesthetic = data.anaesthetic ?? EMPTY_ANAESTHETIC;
 
   // The doctor's saved sets, offered when their name matches a diagnosis or complaint of this visit
   const [templates, setTemplates] = useState<{ id: number; name: string; type: string; medicines: Medicine[] | null; suggestions: SuggestionItem[] | null }[]>([]);
@@ -378,7 +413,7 @@ export function PrescriptionView({
 
   const nav: { id: CardId; label: string; count: number; icon: typeof Pill; warn?: boolean }[] = [
     { id: "clinical", label: "Clinical", count: clinicalCount, icon: Stethoscope },
-    { id: "investigations", label: "Tests", count: data.investigations.filter((i) => !i.dismissed).length, icon: FlaskConical, warn: pendingCount > 0 },
+    { id: "investigations", label: "Investigations", count: data.investigations.filter((i) => !i.dismissed).length, icon: FlaskConical, warn: pendingCount > 0 },
     { id: "medicines", label: "Medicines", count: data.medicines.length, icon: Pill },
     { id: "advice", label: "Advice", count: data.suggestions.length, icon: ClipboardList },
     { id: "followup", label: "Follow-up", count: followUpCount, icon: CalendarClock },
@@ -391,12 +426,9 @@ export function PrescriptionView({
     if (fresh.length > 0) setData({ ...data, medicines: [...data.medicines, ...fresh] });
   };
 
-  const saveTemplate = async (type: "medicine" | "advice") => {
-    const name = prompt(
-      (type === "medicine" ? "Template name (e.g. Viral Fever):" : "Template name (e.g. Diabetic Diet):") +
-        "\n\nTip: put a treatment or diagnosis in the name (Viral fever, Hypertension, Gastritis). The set is then offered by itself on any visit that has it."
-    );
-    if (!name?.trim()) return;
+  const saveTemplate = async (type: "medicine" | "advice", name: string) => {
+    if (!name.trim()) return;
+    setNaming(null);
     const res = await fetch("/api/prescription-templates", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -406,8 +438,43 @@ export function PrescriptionView({
           : { name: name.trim(), type, suggestions: data.suggestions }
       ),
     });
-    alert(!res.ok ? "Could not save the template." : res.status === 200 ? `Template "${name.trim()}" already existed, so it was updated.` : "Template saved.");
+    if (!res.ok) toast("error", "Could not save the template.");
+    else toast("success", res.status === 200 ? `Template "${name.trim()}" already existed, so it was updated.` : `Template "${name.trim()}" saved.`);
   };
+
+  // The name box that replaces "Save as template" while it is open
+  const templateNamer = (type: "medicine" | "advice") =>
+    naming?.type === type ? (
+      <form
+        className="flex w-full flex-wrap items-center gap-1.5 border-b border-slate-100 bg-primary-50/50 px-3 py-2 dark:border-slate-800 dark:bg-primary-500/5"
+        onSubmit={(e) => {
+          e.preventDefault();
+          saveTemplate(type, naming.name);
+        }}
+      >
+        <label htmlFor={`template-name-${type}`} className="text-[12px] font-medium text-slate-700 dark:text-slate-200">
+          Template name
+        </label>
+        <input
+          id={`template-name-${type}`}
+          autoFocus
+          value={naming.name}
+          onChange={(e) => setNaming({ type, name: e.target.value })}
+          onKeyDown={(e) => e.key === "Escape" && setNaming(null)}
+          placeholder={type === "medicine" ? "e.g. Viral fever" : "e.g. Diabetic diet"}
+          className="form-input h-8 w-56 text-[12.5px]"
+        />
+        <button type="submit" disabled={!naming.name.trim()} className="btn-primary btn-sm">
+          Save
+        </button>
+        <button type="button" onClick={() => setNaming(null)} className="btn-ghost btn-sm">
+          Cancel
+        </button>
+        <span className="basis-full text-[11.5px] text-slate-500 dark:text-slate-400">
+          Name it after a diagnosis or complaint (Viral fever, Hypertension): it is then offered by itself on any visit that has it.
+        </span>
+      </form>
+    ) : null;
 
   // ----- Advice -----
   const hasAdvice = (s: SuggestionItem) => data.suggestions.some((x) => x.name === s.name && x.type === s.type);
@@ -429,6 +496,20 @@ export function PrescriptionView({
   ];
 
   const side = position === "side" && !hidden;
+
+  // Alerts about the medicine being typed, repeated in the search list so the list can't hide them
+  const typed = draft.name.trim();
+  const draftNotice = typed
+    ? alerts
+        .filter((a) => a.level !== "note" && (a.a === typed || a.b === typed))
+        .map((a) => ({ level: a.level === "caution" ? ("caution" as const) : ("serious" as const), text: `${a.a} + ${a.b}: ${a.title}` }))
+    : [];
+
+  // A header written in Print Layout is free text: warn when it does not name the doctor who signs
+  const headerHtml = settings.printHeaderDisabled ? "" : settings.printHeaderLeft || settings.printHeaderRight ? `${settings.printHeaderLeft} ${settings.printHeaderRight}` : settings.printHeader;
+  const headerText = headerHtml.replace(/<[^>]*>/g, " ").toLowerCase();
+  const signer = doctor.name.replace(/^dr\.?\s*/i, "").trim().toLowerCase();
+  const headerNamesSomeoneElse = !!headerText.trim() && !!signer && !headerText.includes(signer);
 
   return (
     <div
@@ -636,7 +717,7 @@ export function PrescriptionView({
                 Load template
               </button>
               {data.medicines.length > 0 && (
-                <button type="button" onClick={() => saveTemplate("medicine")} className="btn-ghost btn-sm">
+                <button type="button" onClick={() => setNaming({ type: "medicine", name: "" })} className="btn-ghost btn-sm">
                   Save as template
                 </button>
               )}
@@ -653,6 +734,7 @@ export function PrescriptionView({
               )}
             </div>
           </div>
+          {templateNamer("medicine")}
           {suggestedMedicineSets.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5 border-b border-slate-100 bg-primary-50/50 px-3 py-2 text-[12px] dark:border-slate-800 dark:bg-primary-500/5">
               <span className="font-semibold text-slate-700 dark:text-slate-200">Your sets for this visit:</span>
@@ -675,6 +757,7 @@ export function PrescriptionView({
             language={options.rxLanguage}
             weight={data.vitals.weight}
             child={patient.age !== null && patient.age < 12}
+            notice={draftNotice}
           />
           <InteractionPanel
             patient={{ id: patient.id, gender: patient.gender, age: patient.age, currentMedicines: patient.currentMedicines ?? [], drugAllergies: patient.drugAllergies ?? [], pregnancyStatus: patient.pregnancyStatus ?? null, pregnancyNotedAt: patient.pregnancyNotedAt ?? null }}
@@ -683,7 +766,7 @@ export function PrescriptionView({
             medicalHistory={data.medicalHistory}
             weight={data.vitals.weight}
             recent={recent}
-            anaesthetic={anaesthetic}
+            onAlerts={setAlerts}
           />
           {showHistory && data.medicineHistory.length > 0 && (
             <div className="max-h-56 space-y-2 overflow-y-auto border-t border-slate-100 p-3 dark:border-slate-800">
@@ -693,9 +776,9 @@ export function PrescriptionView({
                     <span className="text-[11px] font-semibold text-slate-500">{formatDate(entry.date)}</span>
                     <button
                       type="button"
-                      onClick={() => {
-                        if (confirm("Load this medication set? Current medicines will be replaced.")) {
-                          setData({ ...data, medicines: entry.medicines });
+                      onClick={async () => {
+                        if (await confirm({ title: "Load this medication set?", message: "The medicines on this prescription will be replaced.", confirmLabel: "Load" })) {
+                          setData({ ...dataRef.current, medicines: entry.medicines });
                         }
                       }}
                       className="btn-secondary btn-sm text-[11px]"
@@ -730,16 +813,28 @@ export function PrescriptionView({
               </button>
               {data.suggestions.length > 0 && (
                 <>
-                  <button type="button" onClick={() => saveTemplate("advice")} className="btn-ghost btn-sm">
+                  <button type="button" onClick={() => setNaming({ type: "advice", name: "" })} className="btn-ghost btn-sm">
                     Save as template
                   </button>
-                  <button type="button" onClick={() => setData({ ...data, suggestions: [] })} className="btn-ghost btn-sm">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const before = data.suggestions;
+                      setData({ ...data, suggestions: [] });
+                      toast("info", `Cleared ${before.length} advice line${before.length > 1 ? "s" : ""}`, {
+                        label: "Undo",
+                        onClick: () => setData({ ...dataRef.current, suggestions: before }),
+                      });
+                    }}
+                    className="btn-ghost btn-sm"
+                  >
                     Clear
                   </button>
                 </>
               )}
             </div>
           </div>
+          {templateNamer("advice")}
           <div className="space-y-3 p-4">
             {suggestedAdviceSets.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 rounded-lg bg-primary-50/50 px-3 py-2 text-[12px] dark:bg-primary-500/5">
@@ -959,7 +1054,7 @@ export function PrescriptionView({
             )}
             <button type="button" onClick={onPdf} disabled={!!sharing} className="btn-secondary btn-sm ml-1" title="Download this prescription as a PDF">
               <FileDown size={13} aria-hidden />
-              {sharing === "pdf" ? "Making..." : "PDF"}
+              {sharing === "pdf" ? "Making…" : "PDF"}
             </button>
             <button
               type="button"
@@ -969,16 +1064,32 @@ export function PrescriptionView({
               title={patient.phone ? `Send to ${patient.phone} on WhatsApp` : "Send on WhatsApp"}
             >
               <MessageCircle size={13} aria-hidden className="text-emerald-600" />
-              {sharing === "whatsapp" ? "Preparing..." : "WhatsApp"}
+              {sharing === "whatsapp" ? "Preparing…" : "WhatsApp"}
             </button>
             <button type="button" onClick={onPrint} disabled={!!sharing} className="btn-primary btn-sm">
               <Printer size={13} aria-hidden />
-              {sharing === "print" ? "Preparing..." : "Print"}
+              {sharing === "print" ? "Preparing…" : "Print"}
+              {serious > 0 && (
+                <span className="rounded-full bg-white px-1.5 text-[10.5px] font-bold tabular-nums text-red-700" title={`${serious} serious alert${serious > 1 ? "s" : ""}`}>
+                  {serious}
+                </span>
+              )}
             </button>
           </div>
         </div>
+        {headerNamesSomeoneElse && (
+          <p role="note" className="no-print flex items-start gap-1.5 border-b border-amber-200 bg-amber-50 px-3 py-1.5 text-[12px] text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+            The paper&apos;s header does not show {doctor.name}, who signs this prescription. Check the header in Settings → Print Layout.
+          </p>
+        )}
         {shareNote && (
-          <div role="status" className="no-print flex flex-wrap items-center gap-2 border-b border-slate-200 bg-emerald-50 px-3 py-1.5 text-[12px] text-emerald-800 dark:border-slate-800 dark:bg-emerald-500/10 dark:text-emerald-200">
+          <div
+            role={shareNote.error ? "alert" : "status"}
+            className={clsx(
+              "no-print flex flex-wrap items-center gap-2 border-b border-slate-200 px-3 py-1.5 text-[12px] dark:border-slate-800",
+              shareNote.error ? "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300" : "bg-emerald-50 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-200"
+            )}
+          >
             <span>{shareNote.text}</span>
             {shareNote.url && (
               <>
@@ -990,8 +1101,8 @@ export function PrescriptionView({
                 </button>
               </>
             )}
-            <button type="button" className="ml-auto" aria-label="Dismiss" onClick={() => setShareNote(null)}>
-              ×
+            <button type="button" className="btn-icon ml-auto h-6 w-6" aria-label="Dismiss" onClick={() => setShareNote(null)}>
+              <X size={13} aria-hidden />
             </button>
           </div>
         )}
@@ -1043,6 +1154,16 @@ export function PrescriptionView({
           onClose={() => setTemplateModal(null)}
         />
       )}
+
+      {/* Phones and tablets: the header and the preview's Print scroll away, so both stay here */}
+      <div className="no-print fixed inset-x-0 bottom-0 z-30 flex items-center justify-end gap-2 border-t border-slate-200 bg-white/95 px-3 py-2 shadow-[0_-4px_16px_-8px_rgb(9_40_44/0.18)] backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/95 xl:hidden">
+        <span className="mr-auto min-w-0">{mobileStatus && <span className="flex items-center gap-2">{mobileStatus}</span>}</span>
+        <button type="button" onClick={onPrint} disabled={!!sharing} className="btn-primary">
+          <Printer size={14} aria-hidden />
+          {sharing === "print" ? "Preparing…" : "Print"}
+          {serious > 0 && <span className="rounded-full bg-white px-1.5 text-[10.5px] font-bold tabular-nums text-red-700">{serious}</span>}
+        </button>
+      </div>
     </div>
   );
 }

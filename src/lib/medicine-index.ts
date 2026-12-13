@@ -44,7 +44,9 @@ export function searchIndex(index: MedicineIndex, q: string, take = 12): IndexRo
   for (const e of index.entries) {
     if (words.every((w) => e.hay.includes(w))) found.push({ e, rank: e.name.startsWith(first) ? 0 : e.generic.startsWith(first) ? 1 : 2 });
   }
-  found.sort((a, b) => a.rank - b.rank || (a.e.fullName < b.e.fullName ? -1 : a.e.fullName > b.e.fullName ? 1 : 0));
+  // Within a match, tablets and capsules first: they are what a GP writes most
+  const oral = (e: Entry) => (/tablet|capsule/i.test(e.dosageForm) ? 0 : 1);
+  found.sort((a, b) => a.rank - b.rank || oral(a.e) - oral(b.e) || (a.e.fullName < b.e.fullName ? -1 : a.e.fullName > b.e.fullName ? 1 : 0));
   return found.slice(0, take).map((x) => x.e);
 }
 

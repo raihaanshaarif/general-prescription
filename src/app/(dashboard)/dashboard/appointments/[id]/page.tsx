@@ -5,6 +5,8 @@ import { auth } from "@/lib/auth";
 import { canViewPatientPage, canWriteClinical } from "@/lib/access";
 import { redirect, notFound } from "next/navigation";
 import { AppointmentEditor } from "./appointment-editor";
+import { PrintOnlyView } from "./print-only-view";
+import { infantAge } from "@/lib/patient-age";
 import { normalizeInvestigations, pendingInvestigations } from "@/lib/investigations";
 import { getPatientDues } from "@/lib/patient-dues";
 import type { PreviousPrescription } from "@/lib/previous-prescriptions";
@@ -19,9 +21,11 @@ const groupsOf = (rows: { name: string; category: string | null }[]) =>
 export default async function AppointmentDetailPage(
   props: {
     params: Promise<{ id: string }>;
+    searchParams: Promise<{ view?: string }>;
   }
 ) {
   const params = await props.params;
+  const { view } = await props.searchParams;
   const session = await auth();
   if (!session?.user) redirect("/login");
 
@@ -91,9 +95,11 @@ export default async function AppointmentDetailPage(
       (new Date().getTime() - new Date(patient.dob).getTime()) /
         (1000 * 60 * 60 * 24 * 365.25)
     );
-  } else if ((patient as any).age) {
+  } else if ((patient as any).age != null) {
     age = (patient as any).age;
   }
+  // A baby's age prints in months or days
+  const ageText = patient.dob ? infantAge(new Date(patient.dob)) ?? undefined : undefined;
 
   // Determine which chamber's print layout to use
   // Priority: appointment's chamber > default chamber > global settings
@@ -141,8 +147,9 @@ export default async function AppointmentDetailPage(
     (v) => Array.isArray(v.prescription?.medicines) && v.prescription.medicines.length > 0
   );
 
-  // Medical alerts belong to the patient, so a new visit starts with the ones already known
-  const carriedAlerts = previousVisits.find((v) => (v.prescription?.systemicAlerts?.length ?? 0) > 0)?.prescription?.systemicAlerts ?? [];
+  // Medical alerts belong to the patient: every alert written at any earlier visit, newest first.
+  // A new visit starts with them; a visit already written is offered the ones it does not have.
+  const earlierAlerts = Array.from(new Set(previousVisits.flatMap((v) => v.prescription?.systemicAlerts ?? [])));
 
   const patientDue = (await getPatientDues([appointment.patientId]))[appointment.patientId] ?? 0;
 
@@ -160,11 +167,98 @@ export default async function AppointmentDetailPage(
     }))
     .filter((rx) => rx.medicines.length > 0 || rx.advice.length > 0);
 
+  const patientProps = {
+    id: patient.id,
+    patientNo: patient.patientNo,
+    name: patient.name,
+    gender: patient.gender || "",
+    phone: patient.phone || "",
+    address: patient.address || "",
+    bloodGroup: patient.bloodGroup || "",
+    age,
+    ageText,
+    currentMedicines: patient.currentMedicines,
+    drugAllergies: patient.drugAllergies,
+    pregnancyStatus: patient.pregnancyStatus,
+    pregnancyNotedAt: patient.pregnancyNotedAt?.toISOString() ?? null,
+  };
+  const doctorProps = {
+    name: `${appointment.doctor.firstName} ${appointment.doctor.lastName}`,
+    designation: appointment.doctor.designation || "",
+    signature: appointment.doctor.signature,
+  };
+  const appointmentProps = {
+    id: appointment.id,
+    appointmentNo: appointment.appointmentNo,
+    status: appointment.status,
+    datetime: appointment.datetime.toISOString(),
+    department: appointment.department,
+    visitType: appointment.visitType,
+    serial: appointment.serial,
+    chamberId: (appointment as any).chamberId || null,
+  };
+  const paperSettings = {
+    companyName: settings?.companyName || "Medical Clinic",
+    companyTagline: settings?.companyTagline || "",
+    printHeader: settings?.printHeader || "",
+    ...printLayout,
+  };
+  const prescriptionData =
+    appointment.prescription
+      ? {
+          chiefComplaints: appointment.prescription.chiefComplaints,
+          medicalHistory: appointment.prescription.systemicAlerts,
+          investigations: normalizeInvestigations(appointment.prescription.investigations),
+          onExamination: appointment.prescription.onExamination ?? [],
+          diagnosis: appointment.prescription.diagnosis ?? [],
+          vitals: normalizeVitals(appointment.prescription.vitals),
+          referral: normalizeReferral(appointment.prescription.referral),
+          anaesthetic: normalizeAnaesthetic(appointment.prescription.anaesthetic),
+          specialNote: appointment.prescription.specialNote ?? "",
+          medicines: (appointment.prescription.medicines as any) || [],
+          medicineHistory: (appointment.prescription.medicineHistory as any) || [],
+          suggestions: (appointment.prescription.suggestions as any) || [],
+          department: (appointment.prescription.department as any) || {},
+          nextVisitDate:
+            appointment.prescription.nextVisitDate?.toISOString().split("T")[0] || "",
+        }
+      : {
+          chiefComplaints: [],
+          medicalHistory: earlierAlerts,
+          investigations: [],
+          onExamination: [],
+          diagnosis: [],
+          vitals: { ...EMPTY_VITALS },
+          referral: { ...EMPTY_REFERRAL },
+          anaesthetic: { ...EMPTY_ANAESTHETIC },
+          specialNote: "",
+          medicines: [],
+          medicineHistory: [],
+          suggestions: [],
+          department: {},
+          nextVisitDate: "",
+        };
+
+  // "View / Print" from an earlier visit: the paper only, so nothing can change it by accident
+  if (view === "prescription" && appointment.prescription) {
+    return (
+      <PrintOnlyView
+        backHref={`/dashboard/appointments/${appointment.id}`}
+        patient={patientProps}
+        doctor={doctorProps}
+        appointment={appointmentProps}
+        data={prescriptionData as any}
+        settings={paperSettings}
+      />
+    );
+  }
+
   return (
     <AppointmentEditor
       canEditClinical={canWriteClinical(session.user as any)}
       patientDue={patientDue}
       previousPrescriptions={previousPrescriptions}
+      earlierAlerts={earlierAlerts}
       lastVisitDate={(previousVisits[0] ? dateKey(previousVisits[0].datetime) : null)}
       lastRx={
         lastRxVisit
@@ -174,71 +268,10 @@ export default async function AppointmentDetailPage(
             }
           : null
       }
-      appointment={{
-        id: appointment.id,
-        appointmentNo: appointment.appointmentNo,
-        status: appointment.status,
-        datetime: appointment.datetime.toISOString(),
-        department: appointment.department,
-        visitType: appointment.visitType,
-        serial: appointment.serial,
-        chamberId: (appointment as any).chamberId || null,
-      }}
-      patient={{
-        id: patient.id,
-        patientNo: patient.patientNo,
-        name: patient.name,
-        gender: patient.gender || "",
-        phone: patient.phone || "",
-        address: patient.address || "",
-        bloodGroup: patient.bloodGroup || "",
-        age,
-        currentMedicines: patient.currentMedicines,
-        drugAllergies: patient.drugAllergies,
-        pregnancyStatus: patient.pregnancyStatus,
-        pregnancyNotedAt: patient.pregnancyNotedAt?.toISOString() ?? null,
-      }}
-      doctor={{
-        name: `${appointment.doctor.firstName} ${appointment.doctor.lastName}`,
-        designation: appointment.doctor.designation || "",
-        signature: appointment.doctor.signature,
-      }}
-      prescription={
-        appointment.prescription
-          ? {
-              chiefComplaints: appointment.prescription.chiefComplaints,
-              medicalHistory: appointment.prescription.systemicAlerts,
-              investigations: normalizeInvestigations(appointment.prescription.investigations),
-              onExamination: appointment.prescription.onExamination ?? [],
-              diagnosis: appointment.prescription.diagnosis ?? [],
-              vitals: normalizeVitals(appointment.prescription.vitals),
-              referral: normalizeReferral(appointment.prescription.referral),
-              anaesthetic: normalizeAnaesthetic(appointment.prescription.anaesthetic),
-              specialNote: appointment.prescription.specialNote ?? "",
-              medicines: (appointment.prescription.medicines as any) || [],
-              medicineHistory: (appointment.prescription.medicineHistory as any) || [],
-              suggestions: (appointment.prescription.suggestions as any) || [],
-              department: (appointment.prescription.department as any) || {},
-              nextVisitDate:
-                appointment.prescription.nextVisitDate?.toISOString().split("T")[0] || "",
-            }
-          : {
-              chiefComplaints: [],
-              medicalHistory: carriedAlerts,
-              investigations: [],
-              onExamination: [],
-              diagnosis: [],
-              vitals: { ...EMPTY_VITALS },
-              referral: { ...EMPTY_REFERRAL },
-              anaesthetic: { ...EMPTY_ANAESTHETIC },
-              specialNote: "",
-              medicines: [],
-              medicineHistory: [],
-              suggestions: [],
-              department: {},
-              nextVisitDate: "",
-            }
-      }
+      appointment={appointmentProps}
+      patient={patientProps}
+      doctor={doctorProps}
+      prescription={prescriptionData}
       options={{
         chiefComplaints: chiefComplaints.map((c) => c.name),
         onExamination: examinationFindings.map((f) => f.name),
@@ -269,12 +302,7 @@ export default async function AppointmentDetailPage(
         rxLanguage,
         suggestions: suggestions.map((s) => ({ name: s.name, type: s.type })),
       }}
-      settings={{
-        companyName: settings?.companyName || "Medical Clinic",
-        companyTagline: settings?.companyTagline || "",
-        printHeader: settings?.printHeader || "",
-        ...printLayout,
-      }}
+      settings={paperSettings}
       chambers={availableChambers.map((c: any) => ({
         id: c.id,
         name: c.name,

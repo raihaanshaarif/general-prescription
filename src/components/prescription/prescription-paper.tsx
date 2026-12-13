@@ -22,7 +22,7 @@ export type RxSection =
   | "nextVisit";
 
 interface Props {
-  patient: { id: number; patientNo: number; name: string; gender: string; phone: string; bloodGroup: string; age: number | null };
+  patient: { id: number; patientNo: number; name: string; gender: string; phone: string; bloodGroup: string; age: number | null; ageText?: string };
   doctor: { name: string; designation: string; signature?: string | null };
   appointment: { id: number; datetime: string };
   data: PrescriptionData;
@@ -148,7 +148,7 @@ export function PrescriptionPaper({
           {field("ID", patient.patientNo)}
           {patient.phone && field("Mobile", patient.phone)}
           <span style={{ flex: 1 }} />
-          {field("Age", patient.age ? `${patient.age} Y` : "—")}
+          {field("Age", patient.ageText || (patient.age != null ? `${patient.age} Y` : "—"))}
           {field("Sex", patient.gender || "—")}
           {weight && field("Wt", `${weight} kg`)}
           {patient.bloodGroup && field("Blood", patient.bloodGroup)}
