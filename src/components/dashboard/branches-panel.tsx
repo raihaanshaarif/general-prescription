@@ -37,11 +37,6 @@ export function BranchesPanel({ data, showExpenses = true }: { data: BranchCompa
     data.branches.reduce((s, b) => s + b[k], 0);
 
   const allCollected = total("collectedMonth");
-  const TILES = [
-    "bg-primary-50 text-primary-800 dark:bg-primary-500/10 dark:text-primary-300",
-    "bg-indigo-50 text-indigo-800 dark:bg-indigo-500/10 dark:text-indigo-300",
-    "bg-amber-50 text-amber-800 dark:bg-amber-500/10 dark:text-amber-300",
-  ];
 
   return (
     <section aria-labelledby="branches-heading">
@@ -57,24 +52,23 @@ export function BranchesPanel({ data, showExpenses = true }: { data: BranchCompa
               {showExpenses && <>{taka(total("expensesMonth"))} expenses, </>}
               {taka(total("outstanding"))} dues
             </>}
-          {data.canAssign && " · pick the owner of each branch; a doctor can own several"}
         </p>
       </div>
       {error && <p className="mb-3 px-1 text-sm text-red-600">{error}</p>}
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-4">
-        {data.branches.map((b, i) => {
+        {data.branches.map((b) => {
           const net = b.collectedMonth - b.expensesMonth;
           const share = allCollected > 0 ? Math.round((b.collectedMonth / allCollected) * 100) : 0;
           return (
             <div key={b.id} className="card px-4 py-3.5">
               <div className="flex items-center gap-3">
-                <span className={`flex h-8 w-8 flex-none items-center justify-center rounded-[10px] ${TILES[i % TILES.length]}`}>
+                <span className="flex h-8 w-8 flex-none items-center justify-center rounded-[10px] bg-primary-50 text-primary-800 dark:bg-primary-500/10 dark:text-primary-300">
                   <Building2 size={16} aria-hidden />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-display text-[15px] font-bold text-slate-900 dark:text-slate-50">{b.name}</p>
                   {data.canAssign ? (
-                    <label className="mt-0.5 flex items-center gap-1.5 text-[12px] text-slate-500">
+                    <label className="mt-0.5 flex items-center gap-1.5 text-[12px] text-slate-500" title="Pick the owner of this branch. A doctor can own several.">
                       Owner
                       <select
                         aria-label={`Owner of ${b.name}`}
@@ -107,12 +101,12 @@ export function BranchesPanel({ data, showExpenses = true }: { data: BranchCompa
                   <div>
                     <dt className="text-[12px] text-slate-500">Expenses</dt>
                     <dd className="font-display text-[16px] font-bold text-slate-900 tabular dark:text-slate-50">{taka(b.expensesMonth)}</dd>
-                    <dd className={`text-[11px] ${net >= 0 ? "text-slate-500" : "text-rose-600"}`}>net {taka(net)}</dd>
+                    <dd className={`text-[11px] ${net >= 0 ? "text-slate-500" : "text-red-600"}`}>net {taka(net)}</dd>
                   </div>
                 )}
                 <div>
                   <dt className="text-[12px] text-slate-500">Dues</dt>
-                  <dd className="font-display text-[16px] font-bold text-rose-700 tabular dark:text-rose-300">{taka(b.outstanding)}</dd>
+                  <dd className={`font-display text-[16px] font-bold tabular ${b.outstanding > 0 ? "text-red-700 dark:text-red-300" : "text-slate-900 dark:text-slate-50"}`}>{taka(b.outstanding)}</dd>
                 </div>
               </dl>
               {several && (

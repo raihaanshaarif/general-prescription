@@ -23,7 +23,6 @@ import {
   Plus,
   Stethoscope,
   UserPlus,
-  Users,
   Wallet,
 } from "lucide-react";
 
@@ -124,7 +123,7 @@ const AVATARS = [
   "bg-primary-50 text-primary-800",
   "bg-indigo-50 text-indigo-800",
   "bg-amber-50 text-amber-800",
-  "bg-rose-50 text-rose-800",
+  "bg-red-50 text-red-800",
 ];
 
 function greeting(hour: number) {
@@ -347,7 +346,7 @@ export function DashboardClient({
                     <li
                       key={apt.id}
                       className={`flex items-center gap-3 border-t border-slate-100 px-4 py-2 dark:border-slate-800 ${
-                        inChair ? "bg-primary-50/70 shadow-[inset_3px_0_0_theme(colors.primary.700)] dark:bg-primary-500/10" : ""
+                        inChair ? "bg-primary-50/70 dark:bg-primary-500/10" : ""
                       }`}
                     >
                       <span className="w-[62px] flex-none text-[12.5px] font-semibold text-slate-600 tabular dark:text-slate-400" suppressHydrationWarning>
@@ -420,13 +419,13 @@ export function DashboardClient({
         {finance && (
           <div className="card flex flex-col overflow-hidden p-0">
             <PanelHeader
-              title="Top treatments"
+              title="Top services"
               subtitle={`${finance.billsThisMonth} bill${finance.billsThisMonth === 1 ? "" : "s"} this month`}
               href={linkIf("/dashboard/reports/treatment-status")}
               linkLabel="Report"
             />
             {finance.procedures.length === 0 ? (
-              <EmptyPanel icon={<Stethoscope size={20} />} title="No treatments billed" body="Nothing billed this month yet." />
+              <EmptyPanel icon={<Stethoscope size={20} />} title="No services billed" body="Nothing billed this month yet." />
             ) : (
               <ul className="flex-1 space-y-2.5 px-4 pb-4">
                 {finance.procedures.map((p) => {
@@ -458,7 +457,7 @@ export function DashboardClient({
                 <li key={f.appointmentId} className="flex items-center gap-3.5 border-t border-slate-100 px-4 py-2 dark:border-slate-800">
                   <span
                     className={`flex h-8 w-8 flex-none items-center justify-center rounded-[10px] font-display text-[12px] font-bold ${
-                      f.overdue ? "bg-rose-50 text-rose-800" : AVATARS[i % AVATARS.length]
+                      f.overdue ? "bg-red-50 text-red-800" : AVATARS[i % AVATARS.length]
                     }`}
                   >
                     {initials(f.patientName)}
@@ -470,7 +469,7 @@ export function DashboardClient({
                     >
                       {f.patientName}
                     </Link>
-                    <p className={`mt-0.5 text-[12px] ${f.overdue ? "text-rose-700 dark:text-rose-300" : "text-slate-500 dark:text-slate-400"}`} suppressHydrationWarning>
+                    <p className={`mt-0.5 text-[12px] ${f.overdue ? "text-red-700 dark:text-red-300" : "text-slate-500 dark:text-slate-400"}`} suppressHydrationWarning>
                       {f.overdue ? `Overdue · was due ${formatShortDate(f.dueDate)}` : `Due ${formatShortDate(f.dueDate)}`}
                     </p>
                   </div>
@@ -518,7 +517,7 @@ export function DashboardClient({
                     <li key={item.id} className="flex items-center gap-3">
                       <span
                         className={`flex h-8 w-8 flex-none items-center justify-center rounded-[10px] ${
-                          low ? "bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300" : "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300"
+                          low ? "bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300" : "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300"
                         }`}
                       >
                         {out ? <AlertTriangle size={18} aria-hidden /> : <Package size={18} aria-hidden />}
@@ -527,7 +526,7 @@ export function DashboardClient({
                         <p className="truncate text-[13.5px] font-semibold text-slate-900 dark:text-slate-100">{item.name}</p>
                         <Bar pct={Math.max(4, (item.quantity / 5) * 40)} tone={low ? "danger" : "warning"} className="mt-1.5" />
                       </div>
-                      <span className={`whitespace-nowrap text-[13px] font-bold ${low ? "text-rose-700 dark:text-rose-300" : "text-amber-700 dark:text-amber-300"}`}>
+                      <span className={`whitespace-nowrap text-[13px] font-bold ${low ? "text-red-700 dark:text-red-300" : "text-amber-700 dark:text-amber-300"}`}>
                         {out ? "Out" : `${item.quantity}${item.unit ? ` ${item.unit}` : " left"}`}
                       </span>
                     </li>
@@ -578,7 +577,7 @@ export function DashboardClient({
                           {d.since ? `, oldest ${daysAgo(d.since)} days` : ""}
                         </p>
                       </div>
-                      <span className="tabular text-[14px] font-bold text-rose-700 dark:text-rose-300">{taka(d.due)}</span>
+                      <span className="tabular text-[14px] font-bold text-red-700 dark:text-red-300">{taka(d.due)}</span>
                     </Link>
                   </li>
                 ))}
@@ -631,7 +630,7 @@ export function DashboardClient({
         <div className="card flex flex-col p-0">
           <PanelHeader title="Patients" subtitle="Registrations and visits" href="/dashboard/patients" linkLabel="Patient list" />
           <dl className="grid flex-1 grid-cols-2 gap-2.5 px-4 pb-4">
-            <PatientFigure label="Registered" value={data.patients.total.toLocaleString("en-IN")} icon={<Users size={14} />} />
+            <PatientFigure label="Registered" value={data.patients.total.toLocaleString("en-IN")} />
             <PatientFigure
               label="New this month"
               value={data.patients.newThisMonth.toLocaleString("en-IN")}
@@ -685,7 +684,7 @@ function FocusCard({ data }: { data: DashboardData }) {
             }`}
           >
             <span className={`h-[7px] w-[7px] rounded-full ${inChair ? "bg-emerald-300 dot-pulse" : "bg-amber-500"}`} aria-hidden />
-            {inChair ? "In chair now" : "Next patient"}
+            {inChair ? "With the doctor" : "Next patient"}
           </span>
           <span className="text-[12px] font-semibold text-primary-900 dark:text-primary-200" suppressHydrationWarning>
             {formatTime(row.datetime)} · {row.doctorName}
@@ -715,7 +714,7 @@ function FocusCard({ data }: { data: DashboardData }) {
         {f && (f.alerts.length > 0 || f.bp) && (
           <div className="flex flex-wrap gap-2">
             {f.alerts.slice(0, 4).map((a) => (
-              <span key={a} className="rounded-full bg-rose-50 px-2.5 py-1 text-[12px] font-semibold text-rose-800 dark:bg-rose-500/10 dark:text-rose-300">
+              <span key={a} className="rounded-full bg-red-50 px-2.5 py-1 text-[12px] font-semibold text-red-800 dark:bg-red-500/10 dark:text-red-300">
                 {a}
               </span>
             ))}
@@ -731,7 +730,7 @@ function FocusCard({ data }: { data: DashboardData }) {
           <div className="flex gap-2.5">
             <MiniFigure label="Billed" value={taka(f.plan.total)} />
             <MiniFigure label="Paid" value={taka(f.plan.paid)} tone="text-primary-700 dark:text-primary-300" />
-            <MiniFigure label="Due" value={taka(f.plan.due)} tone={f.plan.due > 0 ? "text-rose-700 dark:text-rose-300" : undefined} />
+            <MiniFigure label="Due" value={taka(f.plan.due)} tone={f.plan.due > 0 ? "text-red-700 dark:text-red-300" : undefined} />
           </div>
         )}
         <div className="mt-auto flex flex-wrap gap-2.5">
@@ -815,7 +814,7 @@ function FinanceSection({ finance, incomeHref }: { finance: NonNullable<Dashboar
           </h2>
           <p className="card-subtitle">Money received for the active chamber, in taka</p>
         </div>
-        <div className="flex items-center gap-3.5">
+        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
           <div className="flex gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800" role="group" aria-label="Chart range">
             {(
               [
@@ -829,7 +828,7 @@ function FinanceSection({ finance, incomeHref }: { finance: NonNullable<Dashboar
                 type="button"
                 aria-pressed={range === value}
                 onClick={() => setRange(value)}
-                className={`h-7 rounded-lg px-3 text-[12px] font-semibold transition-colors ${
+                className={`h-7 whitespace-nowrap rounded-lg px-3 text-[12px] font-semibold transition-colors ${
                   range === value ? "bg-white text-slate-900 shadow-soft dark:bg-slate-900 dark:text-slate-100" : "text-slate-600 hover:text-slate-900 dark:text-slate-400"
                 }`}
               >
@@ -838,7 +837,7 @@ function FinanceSection({ finance, incomeHref }: { finance: NonNullable<Dashboar
             ))}
           </div>
           {incomeHref && (
-            <Link href={incomeHref} className="text-[13px] font-semibold text-primary-700 hover:text-primary-900 dark:text-primary-300">
+            <Link href={incomeHref} className="whitespace-nowrap text-[13px] font-semibold text-primary-700 hover:text-primary-900 dark:text-primary-300">
               Income report
             </Link>
           )}
@@ -852,7 +851,7 @@ function FinanceSection({ finance, incomeHref }: { finance: NonNullable<Dashboar
               label="Collected this month"
               value={taka(finance.collectedThisMonth)}
               note={monthChange === null ? "Nothing to compare yet" : `${monthChange >= 0 ? "▲" : "▼"} ${Math.abs(monthChange)}% vs last month`}
-              noteTone={monthChange === null ? undefined : monthChange >= 0 ? "text-primary-700 dark:text-primary-300" : "text-rose-700 dark:text-rose-300"}
+              noteTone={monthChange === null ? undefined : monthChange >= 0 ? "text-primary-700 dark:text-primary-300" : "text-red-700 dark:text-red-300"}
             />
             <BigFigure
               label="Billed this month"
@@ -879,6 +878,11 @@ function FinanceSection({ finance, incomeHref }: { finance: NonNullable<Dashboar
               <path d={chart.area} fill="url(#collections-area)" />
               <path d={chart.line} fill="none" stroke="#0F766E" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
             </svg>
+            {chart.total === 0 && (
+              <p className="absolute inset-0 flex items-center justify-center text-[12.5px] text-slate-500 dark:text-slate-400">
+                Nothing collected in this period
+              </p>
+            )}
             {peak && peak.amount > 0 && (
               <div
                 className="absolute -top-1.5 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-[12px] font-semibold text-white dark:bg-slate-100 dark:text-slate-900"
@@ -921,11 +925,8 @@ function FinanceSection({ finance, incomeHref }: { finance: NonNullable<Dashboar
                   offset += pct;
                   return el;
                 })}
-              <text x="18" y="18.5" textAnchor="middle" fontSize="4.6" fontWeight="700" className={`fill-slate-900 font-display dark:fill-slate-100 ${hidden ? "amount-blur-svg" : ""}`}>
+              <text x="18" y="19.6" textAnchor="middle" fontSize="4.6" fontWeight="700" className={`fill-slate-900 font-display dark:fill-slate-100 ${hidden ? "amount-blur-svg" : ""}`}>
                 {formatTakaShort(methodTotal)}
-              </text>
-              <text x="18" y="23" textAnchor="middle" fontSize="2.6" className="fill-slate-500">
-                this month
               </text>
             </svg>
             <div className="flex min-w-[150px] flex-1 flex-col gap-2.5 text-[13px]">
@@ -969,7 +970,7 @@ function GlassStat({ href, label, value, note }: { href: string; label: string; 
 }
 
 function Bar({ pct, tone = "primary", className = "" }: { pct: number; tone?: "primary" | "warning" | "danger"; className?: string }) {
-  const fill = tone === "danger" ? "bg-rose-600" : tone === "warning" ? "bg-amber-500" : "bg-gradient-to-r from-primary-400 to-primary-700";
+  const fill = tone === "danger" ? "bg-red-600" : tone === "warning" ? "bg-amber-500" : "bg-gradient-to-r from-primary-400 to-primary-700";
   return (
     <div className={`h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800 ${className}`}>
       <div className={`h-full rounded-full ${fill}`} style={{ width: `${Math.min(100, Math.max(0, pct))}%` }} />
@@ -1022,7 +1023,7 @@ function PatientFigure({ label, value, icon, delta }: { label: string; value: st
       <dd className="mt-1 flex items-baseline gap-2">
         <span className="font-display text-[17px] font-bold text-slate-900 tabular dark:text-slate-50">{value}</span>
         {delta != null && (
-          <span className={`text-[12px] font-semibold ${delta >= 0 ? "text-primary-700 dark:text-primary-300" : "text-rose-700 dark:text-rose-300"}`}>
+          <span className={`text-[12px] font-semibold ${delta >= 0 ? "text-primary-700 dark:text-primary-300" : "text-red-700 dark:text-red-300"}`}>
             {delta >= 0 ? "▲" : "▼"} {Math.abs(delta)}%
           </span>
         )}
@@ -1043,12 +1044,15 @@ function EmptyPanel({
   action?: { href: string; label: string };
 }) {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center px-6 py-7 text-center">
-      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 text-primary-600 dark:bg-primary-500/10 dark:text-primary-300">{icon}</div>
-      <p className="text-[13.5px] font-semibold text-slate-900 dark:text-slate-100">{title}</p>
-      <p className="mt-1 max-w-[260px] text-[12px] text-slate-500 dark:text-slate-400">{body}</p>
+    <div className="flex flex-wrap items-center gap-3 px-4 pb-4 pt-1">
+      <div className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-primary-50 text-primary-600 dark:bg-primary-500/10 dark:text-primary-300">{icon}</div>
+      {/* Wide enough to read: on a phone the action drops below instead of squeezing it */}
+      <div className="min-w-[12rem] flex-1">
+        <p className="text-[13.5px] font-semibold text-slate-900 dark:text-slate-100">{title}</p>
+        <p className="text-[12px] text-slate-500 dark:text-slate-400">{body}</p>
+      </div>
       {action && (
-        <Link href={action.href} className="btn-secondary btn-sm mt-4">
+        <Link href={action.href} className="btn-secondary btn-sm">
           <Plus size={14} aria-hidden />
           {action.label}
         </Link>
