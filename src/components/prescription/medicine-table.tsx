@@ -138,16 +138,16 @@ export function MedicineTable({
 
   return (
     <div>
-      <div className="overflow-x-auto">
+      <div className="scroll-shadow-x">
         <table className="w-full min-w-[560px] text-[13px]">
           <thead className="bg-slate-50 dark:bg-slate-800/50">
             <tr>
               <th className="w-7" />
               <th className={th}>Medicine</th>
-              <th className={clsx(th, "w-[17%]")}>Dose</th>
-              <th className={clsx(th, "w-[13%]")}>Duration</th>
-              <th className={clsx(th, "w-[15%]")}>Meal</th>
-              <th className={clsx(th, "w-[17%]")}>Instruction</th>
+              <th className={clsx(th, "w-[13%]")}>Dose</th>
+              <th className={clsx(th, "w-[14%]")}>Duration</th>
+              <th className={clsx(th, "w-[16%]")}>Meal</th>
+              <th className={clsx(th, "w-[15%]")}>Instruction</th>
               <th className="w-16" />
             </tr>
           </thead>
@@ -196,7 +196,7 @@ export function MedicineTable({
                   {med.dosage_type && <span className="text-slate-500">{med.dosage_type} </span>}
                   <span className="font-medium">{med.name}</span>
                   {isTapered(med) && (
-                    <span className="ml-1.5 rounded bg-violet-50 px-1.5 py-px text-[10px] font-semibold text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
+                    <span className="ml-1.5 rounded bg-accent-50 px-1.5 py-px text-[10px] font-semibold text-accent-700 dark:bg-accent-500/15 dark:text-accent-300">
                       TAPER
                     </span>
                   )}

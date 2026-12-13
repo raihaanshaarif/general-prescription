@@ -221,7 +221,7 @@
   /* ─── Forms ─── */
   .form-input {
     @apply w-full rounded-[10px] border border-[#D5E2E2] bg-white px-3 py-2 text-[13px] text-slate-900 shadow-soft;
-    @apply placeholder:text-slate-400;
+    @apply placeholder:text-[#7b8e92];
     @apply transition-[border-color,box-shadow] duration-150 ease-out;
     @apply hover:border-slate-400;
     @apply focus:border-primary-500 focus:outline-none focus:ring-[3px] focus:ring-primary-500/15;
@@ -315,8 +315,35 @@
 
   /* ─── Tables ─── */
   .table-container {
-    @apply overflow-x-auto rounded-[18px] border border-[#E1EBEB] bg-white shadow-card;
-    @apply dark:border-slate-800 dark:bg-slate-900 dark:shadow-none;
+    @apply rounded-[18px] border border-[#E1EBEB] shadow-card;
+    @apply dark:border-slate-800 dark:shadow-none;
+  }
+
+  /* A wide table on a phone: a soft shadow at the edge that has more columns to scroll to.
+     The white "local" layers cover the shadows when there is nothing more that side. */
+  .scroll-shadow-x,
+  .table-container {
+    overflow-x: auto;
+    background-color: #fff;
+    background-image:
+      linear-gradient(to right, #fff 30%, rgb(255 255 255 / 0)),
+      linear-gradient(to left, #fff 30%, rgb(255 255 255 / 0)),
+      radial-gradient(farthest-side at 0 50%, rgb(9 40 44 / 0.16), transparent),
+      radial-gradient(farthest-side at 100% 50%, rgb(9 40 44 / 0.16), transparent);
+    background-position: left center, right center, left center, right center;
+    background-size: 32px 100%, 32px 100%, 12px 100%, 12px 100%;
+    background-repeat: no-repeat;
+    background-attachment: local, local, scroll, scroll;
+  }
+
+  .dark .scroll-shadow-x,
+  .dark .table-container {
+    background-color: theme("colors.slate.900");
+    background-image:
+      linear-gradient(to right, theme("colors.slate.900") 30%, rgb(19 34 38 / 0)),
+      linear-gradient(to left, theme("colors.slate.900") 30%, rgb(19 34 38 / 0)),
+      radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 0.5), transparent),
+      radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 0.5), transparent);
   }
 
   .data-table {

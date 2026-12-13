@@ -30,7 +30,7 @@ export function SupportOpen({ clinicId, clinicName }: { clinicId: number; clinic
   };
 
   return (
-    <div className="space-y-2 rounded-lg border border-purple-200 bg-purple-50/50 p-3 dark:border-purple-900 dark:bg-purple-950/30">
+    <div className="space-y-2 rounded-lg border border-accent-200 bg-accent-50/50 p-3 dark:border-accent-700/40 dark:bg-accent-500/10">
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-sm font-medium text-slate-700 dark:text-slate-200">Support</span>
         <button type="button" className="btn-secondary btn-sm" disabled={busy} onClick={() => open(false)}>

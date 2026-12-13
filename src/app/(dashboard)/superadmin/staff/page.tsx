@@ -47,7 +47,7 @@ export default function StaffPage() {
     <div className="w-full space-y-5">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-600"><UserCog size={20} className="text-white" /></div>
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-600"><UserCog size={20} className="text-white" /></div>
           <div>
             <h1 className="page-title">Staff</h1>
             <p className="text-sm text-slate-400">Who can sign in to the super admin side, and what each may do</p>

@@ -663,7 +663,11 @@ function FocusCard({ data }: { data: DashboardData }) {
 
   if (!row) {
     return (
-      <section aria-label="Next patient" className="card flex min-w-0 flex-[1_1_340px] flex-col overflow-hidden p-0">
+      <section aria-labelledby="focus-empty-heading" className="card flex min-w-0 flex-[1_1_340px] flex-col overflow-hidden p-0">
+        <div className="px-4 pb-2.5 pt-3.5">
+          <h2 id="focus-empty-heading" className="card-title">Next patient</h2>
+          <p className="card-subtitle">Who goes in to the doctor next</p>
+        </div>
         <EmptyPanel icon={<Stethoscope size={20} />} title="Queue clear" body="No one is waiting right now." />
       </section>
     );
@@ -677,7 +681,7 @@ function FocusCard({ data }: { data: DashboardData }) {
         <div className="flex items-center justify-between gap-2.5">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold ${
-              inChair ? "bg-primary-700 text-white" : "bg-amber-50 text-amber-800"
+              inChair ? "bg-primary-700 text-white" : "bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300"
             }`}
           >
             <span className={`h-[7px] w-[7px] rounded-full ${inChair ? "bg-emerald-300 dot-pulse" : "bg-amber-500"}`} aria-hidden />

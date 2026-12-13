@@ -464,11 +464,11 @@ export function PrescriptionView({
             <button
               type="button"
               onClick={() => setShowPrevious(true)}
-              className="ml-auto inline-flex items-center gap-1.5 rounded-md bg-primary-600 px-2.5 py-1.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-primary-700"
+              className="ml-auto inline-flex items-center gap-1.5 rounded-md bg-primary-50 px-2.5 py-1.5 text-[12.5px] font-semibold text-primary-800 ring-1 ring-inset ring-primary-600/20 transition-colors hover:bg-primary-100 dark:bg-primary-500/10 dark:text-primary-200 dark:ring-primary-400/25 dark:hover:bg-primary-500/20"
             >
               <History size={14} aria-hidden />
               Previous prescriptions
-              <span className="rounded-full bg-white/25 px-1.5 text-[11px] tabular-nums">{previousPrescriptions.length}</span>
+              <span className="rounded-full bg-primary-600 px-1.5 text-[11px] tabular-nums text-white">{previousPrescriptions.length}</span>
             </button>
           )}
           <span className={clsx("hidden pr-2 text-[11px] text-slate-400", previousPrescriptions.length === 0 ? "ml-auto min-[1700px]:inline" : "min-[2100px]:inline")}>
@@ -906,7 +906,7 @@ export function PrescriptionView({
           >
             {pages > 1 ? `About ${pages} pages` : "Fits on 1 page"}
           </span>
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-1">
             <button
               type="button"
               onClick={() => setFit(!fit)}

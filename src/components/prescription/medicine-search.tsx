@@ -140,7 +140,8 @@ export function MedicineSearch({
         }}
         onFocus={() => setOpen(true)}
         onKeyDown={onKeyDown}
-        placeholder="Search medicine…  ( / )"
+        placeholder="Search medicine…"
+        title="Press / to jump here"
         aria-label="Medicine name"
         role="combobox"
         aria-expanded={open && items.length > 0}

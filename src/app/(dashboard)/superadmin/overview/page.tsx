@@ -31,10 +31,10 @@ export default function OverviewPage() {
   if (!data) return <div className="py-20 text-center text-slate-400">Loading...</div>;
   const f = data.figures;
   const card = (label: string, value: string | number, tone = "text-slate-900 dark:text-slate-100", sub?: string) => (
-    <div className="stat-card">
-      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">{label}</p>
-      <p className={`text-xl font-bold ${tone}`}>{value}</p>
-      {sub && <p className="text-[11px] text-slate-400">{sub}</p>}
+    <div className="stat-card flex-col justify-start gap-0">
+      <p className="stat-label">{label}</p>
+      <p className={`stat-value whitespace-nowrap ${tone}`}>{value}</p>
+      {sub && <p className="mt-0.5 text-[12px] text-slate-500 dark:text-slate-400">{sub}</p>}
     </div>
   );
   const list = (title: string, rows: Row[], detail: (r: Row) => React.ReactNode, empty: string, tone = "") => (
@@ -61,12 +61,12 @@ export default function OverviewPage() {
   return (
     <div className="w-full space-y-5">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-600">
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-600">
           <LayoutDashboard size={20} className="text-white" />
         </div>
         <div>
           <h1 className="page-title">Dashboard</h1>
-          <p className="text-sm text-slate-400">The platform at a glance</p>
+          <p className="page-subtitle mt-0">The platform at a glance</p>
         </div>
       </div>
 

@@ -116,6 +116,13 @@ export default function LoginPage() {
       {/* Sign-in form */}
       <main className="flex flex-1 items-center justify-center px-6 py-12">
         <div className="w-full max-w-[380px]">
+          {/* Phones and tablets hide the brand panel, so the mark sits above the form */}
+          <div className="mb-8 flex items-center gap-3 lg:hidden">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-primary-400 to-primary-700 text-white">
+              <span aria-hidden className="text-[17px] font-bold leading-none">℞</span>
+            </span>
+            <span className="text-[15px] font-semibold tracking-tight text-slate-900 dark:text-slate-50">Prescription MS</span>
+          </div>
           <h1 className="font-display text-[24px] font-bold tracking-tight text-slate-900 dark:text-slate-50">Sign in</h1>
           <p className="mt-1.5 text-[14px] text-slate-500 dark:text-slate-400">
             Use your clinic account to continue.

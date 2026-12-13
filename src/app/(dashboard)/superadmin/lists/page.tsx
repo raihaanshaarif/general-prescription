@@ -24,7 +24,7 @@ export default function SharedListsPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center">
+        <div className="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center">
           <ListChecks size={20} className="text-white" />
         </div>
         <div>

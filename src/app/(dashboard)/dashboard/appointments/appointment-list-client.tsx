@@ -67,7 +67,7 @@ const statusConfig: Record<string, { icon: React.ReactNode; className: string; l
   },
   InProgress: {
     icon: <PlayCircle size={12} />,
-    className: "bg-violet-50 text-violet-700 ring-1 ring-inset ring-violet-500/20 dark:bg-violet-950/30 dark:text-violet-400 dark:ring-violet-500/20",
+    className: "bg-accent-50 text-accent-700 ring-1 ring-inset ring-accent-500/20 dark:bg-accent-500/10 dark:text-accent-300 dark:ring-accent-500/20",
     label: "In Progress",
   },
   Completed: {

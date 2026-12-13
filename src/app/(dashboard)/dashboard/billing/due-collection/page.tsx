@@ -381,7 +381,7 @@ export default function DueCollectionPage() {
 
             {/* Account Health */}
             {ledgerHealth && (
-              <div className={`rounded-lg p-4 border-2 ${ledgerHealth.healthScore >= 70 ? 'bg-emerald-50 dark:bg-emerald-950 border-emerald-200 dark:border-slate-800' : ledgerHealth.healthScore >= 40 ? 'bg-yellow-50 dark:bg-amber-950 border-yellow-200 dark:border-slate-800' : 'bg-red-50 dark:bg-red-950 border-red-200 dark:border-slate-800'}`}>
+              <div className={`rounded-lg p-4 border-2 ${ledgerHealth.healthScore >= 70 ? 'bg-emerald-50 dark:bg-emerald-950 border-emerald-200 dark:border-slate-800' : ledgerHealth.healthScore >= 40 ? 'bg-yellow-50 dark:bg-amber-500/10 border-yellow-200 dark:border-slate-800' : 'bg-red-50 dark:bg-red-950 border-red-200 dark:border-slate-800'}`}>
                 <div className="flex justify-between items-start mb-3">
                   <h3 className={`font-semibold ${ledgerHealth.healthScore >= 70 ? 'text-emerald-900 dark:text-emerald-200' : ledgerHealth.healthScore >= 40 ? 'text-yellow-900 dark:text-yellow-200' : 'text-red-900 dark:text-red-200'}`}>
                     Account Health

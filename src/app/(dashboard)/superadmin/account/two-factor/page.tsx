@@ -29,7 +29,7 @@ export default function TwoFactorPage() {
   return (
     <div className="mx-auto max-w-lg space-y-5">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-600"><ShieldCheck size={20} className="text-white" /></div>
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-600"><ShieldCheck size={20} className="text-white" /></div>
         <div>
           <h1 className="page-title">Two-factor sign-in</h1>
           <p className="text-sm text-slate-400">A code from your phone as well as your password</p>

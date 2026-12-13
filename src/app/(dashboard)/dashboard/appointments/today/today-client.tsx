@@ -142,6 +142,18 @@ export function TodayClient({
     </div>
   );
 
+  const empty =
+    rows.length === 0 ? (
+      <div className="flex flex-col items-center gap-3 text-center">
+        <p className="text-[14px] font-semibold text-slate-700 dark:text-slate-200">No appointments today</p>
+        <Link href="/dashboard/appointments/add" className="btn-secondary btn-sm">
+          <CalendarPlus size={14} /> Book appointment
+        </Link>
+      </div>
+    ) : (
+      <p className="text-center text-slate-500 dark:text-slate-400">Nobody matches</p>
+    );
+
   return (
     <div className="space-y-4">
       <div className="page-header flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -167,7 +179,7 @@ export function TodayClient({
         {stat("With doctor", count("InProgress"), "text-primary-700 dark:text-primary-300")}
         {stat("Done", count("Completed"), "text-emerald-700 dark:text-emerald-300")}
         {stat("Cancelled", count("Cancelled"), "text-slate-500")}
-        {showMoney && stat("Collected today", formatCurrency(collected), "text-emerald-700 dark:text-emerald-300")}
+        {showMoney && <div className="col-span-2 grid lg:col-span-1">{stat("Collected today", formatCurrency(collected), "text-emerald-700 dark:text-emerald-300")}</div>}
       </div>
 
       <div className="card flex flex-wrap items-center gap-3">
@@ -212,7 +224,7 @@ export function TodayClient({
 
       <ul className="space-y-2 sm:hidden">
         {shown.length === 0 && (
-          <li className="card py-10 text-center text-slate-400">{rows.length === 0 ? "No appointments today" : "Nobody matches"}</li>
+          <li className="card py-10">{empty}</li>
         )}
         {shown.map((r) => {
           const s = STATUS[r.status] ?? { label: r.status, badge: "badge badge-neutral" };
@@ -269,8 +281,8 @@ export function TodayClient({
             <tbody>
               {shown.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-slate-400">
-                    {rows.length === 0 ? "No appointments today" : "Nobody matches"}
+                  <td colSpan={7} className="py-12">
+                    {empty}
                   </td>
                 </tr>
               )}

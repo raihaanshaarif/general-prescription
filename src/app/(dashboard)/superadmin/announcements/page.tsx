@@ -67,7 +67,7 @@ export default function AnnouncementsPage() {
     <div className="w-full space-y-5">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-600"><Megaphone size={20} className="text-white" /></div>
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-600"><Megaphone size={20} className="text-white" /></div>
           <div>
             <h1 className="page-title">Announcements</h1>
             <p className="text-sm text-slate-400">Shown at the top of every screen of the clinics you choose</p>

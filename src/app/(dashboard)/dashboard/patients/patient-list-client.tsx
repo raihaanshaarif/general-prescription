@@ -293,7 +293,7 @@ export function PatientListClient({
         variants={staggerContainer}
       >
         <motion.div variants={fadeInUp} className="bento-card-premium overflow-hidden">
-          <div className="overflow-x-auto">
+          <div className="scroll-shadow-x">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-slate-100 dark:border-slate-800/60">

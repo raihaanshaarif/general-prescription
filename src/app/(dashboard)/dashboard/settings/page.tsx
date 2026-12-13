@@ -51,7 +51,7 @@ export default async function SettingsHome() {
 
   return (
     <div className="space-y-6">
-      <div className="page-header">
+      <div>
         <h1 className="page-title">Settings</h1>
         <p className="page-subtitle">Everything the clinic can set up, in four groups</p>
       </div>

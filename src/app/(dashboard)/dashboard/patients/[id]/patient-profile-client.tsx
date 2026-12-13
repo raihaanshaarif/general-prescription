@@ -70,20 +70,20 @@ export function PatientProfileClient({
           <div className="flex flex-wrap gap-2">
             <Link
               href={`/dashboard/patients/${patient.id}/edit`}
-              className="btn-secondary text-sm"
+              className="btn-secondary"
             >
               Edit Patient
             </Link>
             <Link
               href={`/dashboard/patients/${patient.id}/ledger`}
-              className="btn-primary text-sm flex items-center gap-2"
+              className="btn-secondary"
             >
               <FileText size={16} />
               View Ledger
             </Link>
             <Link
               href={`/dashboard/appointments/add?patientId=${patient.id}`}
-              className="btn-primary text-sm"
+              className="btn-primary"
             >
               New Appointment
             </Link>

@@ -216,7 +216,7 @@ export default function StockIssuedPage() {
                       {record.item.name}
                     </td>
                     <td>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-200">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-200">
                         -{record.quantity}
                       </span>
                     </td>

@@ -45,11 +45,11 @@ export function BranchesPanel({ data, showExpenses = true }: { data: BranchCompa
 
   return (
     <section aria-labelledby="branches-heading">
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-3 px-1">
+      <div className="mb-3 px-1">
         <h2 id="branches-heading" className="card-title">
           {data.canAssign ? "Branches" : several ? "Your branches" : "Your branch"}
         </h2>
-        <p className="text-[13px] text-slate-500 dark:text-slate-400">
+        <p className="card-subtitle max-w-[80ch]">
           {data.monthLabel}
           {several &&
             <>

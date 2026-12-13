@@ -58,7 +58,7 @@ export function SupportBar({ support }: { support: Support }) {
   const mm = Math.max(0, Math.floor(left / 60000));
   const ss = Math.max(0, Math.floor((left % 60000) / 1000));
   return (
-    <div className={`no-print sticky top-0 z-[55] flex flex-wrap items-center gap-3 px-4 py-2 text-[13px] text-white ${support.canWrite ? "bg-red-700" : "bg-purple-700"}`}>
+    <div className={`no-print sticky top-0 z-[55] flex flex-wrap items-center gap-3 px-4 py-2 text-[13px] text-white ${support.canWrite ? "bg-red-700" : "bg-accent-700"}`}>
       <span className="font-semibold">Support: {support.clinicName}</span>
       <span className="inline-flex items-center gap-1 rounded bg-white/15 px-2 py-0.5 text-[12px]">
         {support.canWrite ? <PenLine size={12} /> : <Eye size={12} />} {support.canWrite ? "Changes allowed" : "View only"}

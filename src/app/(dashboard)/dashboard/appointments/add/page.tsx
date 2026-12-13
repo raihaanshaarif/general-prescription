@@ -207,7 +207,7 @@ export default function AddAppointmentPage() {
       )}
 
       {conflicts.length > 0 && (
-        <div role="alert" className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-[13px] text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+        <div role="alert" className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-[13px] text-amber-900 dark:border-amber-800 dark:bg-amber-500/10 dark:text-amber-200">
           <p className="font-semibold">This may be a double booking</p>
           <ul className="mt-1 list-disc space-y-0.5 pl-5">
             {conflicts.map((c) => (

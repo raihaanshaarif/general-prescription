@@ -98,7 +98,7 @@ export default function MedicineDatabasePage() {
     <div className="w-full space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-600"><Pill size={20} className="text-white" /></div>
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-600"><Pill size={20} className="text-white" /></div>
           <div>
             <h1 className="page-title">Medicine Database</h1>
             <p className="text-sm text-slate-400">Every clinic and doctor searches this list. Only you can change it, by importing a file.</p>

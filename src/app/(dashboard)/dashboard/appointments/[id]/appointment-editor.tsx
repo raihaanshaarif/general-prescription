@@ -357,7 +357,7 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
 
       {/* Encounter header: who, then the details and alerts on a second row */}
       <div ref={headerRef} className="no-print card flex flex-col gap-1.5 px-4 py-2.5 xl:sticky xl:top-[56px] xl:z-20 xl:rounded-t-none xl:shadow-soft">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 max-sm:contents">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary-50 text-[13px] font-semibold text-primary-700 dark:bg-primary-500/10 dark:text-primary-300">
               {props.patient.name
@@ -408,7 +408,7 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
             </div>
           </div>
 
-          <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2 max-sm:order-4 max-sm:justify-end max-sm:pt-1">
             <span
               role="status"
               className={`inline-flex items-center gap-1 whitespace-nowrap text-[11.5px] ${
@@ -458,8 +458,8 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pl-12">
-          <div className="flex min-w-0 flex-1 basis-[24rem] flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-slate-500 dark:text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pl-12 max-sm:contents">
+          <div className="flex min-w-0 flex-1 basis-[24rem] max-sm:order-2 max-sm:basis-auto flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-slate-500 dark:text-slate-400">
             <span>
               {[
                 props.patient.age != null ? `${props.patient.age} yrs` : null,
@@ -493,7 +493,7 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
               </span>
             )}
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 max-sm:order-3">
             <label className="sr-only" htmlFor="appointment-status">
               Appointment status
             </label>

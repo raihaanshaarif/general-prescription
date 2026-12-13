@@ -248,7 +248,7 @@ export default function SuperAdminPage() {
     <div className="w-full space-y-6">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center">
+          <div className="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center">
             <Shield size={20} className="text-white" />
           </div>
           <div>

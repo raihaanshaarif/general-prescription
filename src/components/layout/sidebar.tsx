@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { featureOfPath } from "@/lib/license-stage";
 import { canUse, PAGE_AREA } from "@/lib/platform-roles";
@@ -249,8 +249,8 @@ export function Sidebar({ userType, features = null, platformRole = null, collap
   return (
     <aside
       aria-label="Main navigation"
-      className={`sidebar-scroll fixed left-0 top-0 z-40 flex h-full flex-col overflow-x-hidden border-r border-sidebar-border bg-sidebar bg-[linear-gradient(180deg,#06262B_0%,#0A3A40_60%,#0C4A4C_100%)] text-slate-300 transition-[width] duration-200 ease-out ${
-        collapsed ? "w-[72px]" : "w-[256px]"
+      className={`sidebar-scroll fixed left-0 top-0 z-40 flex h-full flex-col border-r border-sidebar-border bg-sidebar bg-[linear-gradient(180deg,#06262B_0%,#0A3A40_60%,#0C4A4C_100%)] text-slate-300 transition-[width] duration-200 ease-out ${
+        collapsed ? "w-[72px] overflow-visible" : "w-[256px] overflow-x-hidden"
       }`}
     >
       {/* Brand */}
@@ -267,7 +267,8 @@ export function Sidebar({ userType, features = null, platformRole = null, collap
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto overflow-x-hidden px-3 py-4">
+      {/* Collapsed: no scroll box, so the hover labels and flyouts can show beside the rail. */}
+      <nav className={`flex-1 px-3 py-4 ${collapsed ? "overflow-visible" : "overflow-y-auto overflow-x-hidden"}`}>
         {sections.map((section, sIdx) => (
           <div key={section.label} className={sIdx > 0 ? "mt-5" : ""}>
             {collapsed ? (
@@ -293,12 +294,12 @@ export function Sidebar({ userType, features = null, platformRole = null, collap
                         href={item.href!}
                         onClick={onMenuItemClick}
                         aria-current={isGroupActive ? "page" : undefined}
-                        title={collapsed ? item.title : undefined}
+                        aria-label={collapsed ? item.title : undefined}
                         className={`${itemBase} ${isGroupActive ? itemActive : itemIdle} ${collapsed ? "justify-center px-0" : ""}`}
                       >
                         {isGroupActive && <ActiveBar />}
                         <Icon size={18} strokeWidth={1.75} className="flex-shrink-0" />
-                        {!collapsed && <span className="truncate">{item.title}</span>}
+                        {collapsed ? <RailTip>{item.title}</RailTip> : <span className="truncate">{item.title}</span>}
                       </Link>
                     </li>
                   );
@@ -312,6 +313,7 @@ export function Sidebar({ userType, features = null, platformRole = null, collap
                       aria-expanded={collapsed ? undefined : isOpen}
                       aria-controls={collapsed ? undefined : submenuId}
                       aria-haspopup={collapsed ? "menu" : undefined}
+                      aria-label={collapsed ? item.title : undefined}
                       className={`${itemBase} ${
                         isGroupActive ? "text-white" : itemIdle
                       } ${collapsed ? "justify-center px-0" : ""} ${
@@ -421,6 +423,18 @@ export function Sidebar({ userType, features = null, platformRole = null, collap
         </div>
       )}
     </aside>
+  );
+}
+
+/** Label beside an icon in the collapsed rail, on hover and keyboard focus. */
+function RailTip({ children }: { children: ReactNode }) {
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none invisible absolute left-full top-1/2 z-50 ml-3 -translate-y-1/2 whitespace-nowrap rounded-md bg-slate-900 px-2.5 py-1 text-[12.5px] font-medium text-white opacity-0 shadow-popover transition-opacity duration-100 group-hover/item:visible group-hover/item:opacity-100 group-focus-visible/item:visible group-focus-visible/item:opacity-100 dark:bg-slate-700"
+    >
+      {children}
+    </span>
   );
 }
 

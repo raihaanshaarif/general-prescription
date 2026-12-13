@@ -69,7 +69,7 @@ export function ChangePasswordForm() {
       </div>
 
       {required && !message && (
-        <div role="alert" className="px-4 py-3 rounded-lg text-sm border bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-200 border-amber-200 dark:border-slate-800">
+        <div role="alert" className="px-4 py-3 rounded-lg text-sm border bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-200 border-amber-200 dark:border-amber-400/20">
           Please choose a new password before you continue. Your current password was set by an administrator or does not meet the password rules.
         </div>
       )}
