@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/db";
 import { auth } from "@/lib/auth";
-import { auditView, isClinicManager, patientScope } from "@/lib/access";
+import { actsAsDoctor, auditView, canWriteClinical, isClinicManager, patientScope } from "@/lib/access";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { hideAmountsCookie } from "@/lib/hide-amounts";
@@ -101,6 +101,7 @@ async function getDashboardData(user: Parameters<typeof patientScope>[0], chambe
         status: true,
         visitType: true,
         serial: true,
+        doctorId: true,
         patient: {
           select: {
             id: true,
@@ -248,11 +249,15 @@ async function getDashboardData(user: Parameters<typeof patientScope>[0], chambe
     isNew: a.patient._count.appointments === 0,
     visitType: a.visitType,
     serial: a.serial,
+    doctorId: a.doctorId,
     procedure: a.bills[0]?.treatmentType ? readableTreatment(a.bills[0].treatmentType) : a.prescription?.chiefComplaints[0] ?? "",
   }));
   const waitingStatuses = ["Pending", "Confirmed"];
-  const nextPatient = queueRows.find((a) => waitingStatuses.includes(a.status)) ?? null;
-  const inChair = queueRows.find((a) => a.status === "InProgress") ?? null;
+  // A doctor's "next patient" is one of their own, never a colleague's in the same chamber
+  const myIds = [user.id, user.doctorId].map(Number).filter(Number.isInteger);
+  const focusRows = actsAsDoctor(user as Parameters<typeof actsAsDoctor>[0]) ? queueRows.filter((a) => myIds.includes(a.doctorId)) : queueRows;
+  const nextPatient = focusRows.find((a) => waitingStatuses.includes(a.status)) ?? null;
+  const inChair = focusRows.find((a) => a.status === "InProgress") ?? null;
   const activeToday = queueRows.filter((a) => a.status !== "Cancelled");
 
   // ─── The patient in the chair (or next up): alerts, vitals and what they owe ───
@@ -460,5 +465,5 @@ export default async function DashboardPage() {
   // The user's own choice to blur money figures, read here so they never flash before the blur
   const userId = String((session.user as { id?: string | number }).id ?? "");
   const amountsHidden = (await cookies()).get(hideAmountsCookie(userId))?.value === "1";
-  return <DashboardClient data={data} branches={branches} firstName={firstName} features={features} userId={userId} amountsHidden={amountsHidden} />;
+  return <DashboardClient data={data} branches={branches} firstName={firstName} features={features} userId={userId} amountsHidden={amountsHidden} canWrite={canWriteClinical(session.user as any)} />;
 }

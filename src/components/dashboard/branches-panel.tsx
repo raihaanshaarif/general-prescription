@@ -68,11 +68,11 @@ export function BranchesPanel({ data, showExpenses = true }: { data: BranchCompa
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-display text-[15px] font-bold text-slate-900 dark:text-slate-50">{b.name}</p>
                   {data.canAssign ? (
-                    <label className="mt-0.5 flex items-center gap-1.5 text-[12px] text-slate-500" title="Pick the owner of this branch. A doctor can own several.">
+                    <label className="mt-0.5 flex items-center gap-1.5 text-[12px] text-slate-500 dark:text-slate-400" title="Pick the owner of this branch. A doctor can own several.">
                       Owner
                       <select
                         aria-label={`Owner of ${b.name}`}
-                        className="form-input h-7 min-w-0 flex-1 rounded-lg py-0 pl-2 text-[12px]"
+                        className="form-input h-10 min-w-0 sm:h-7 flex-1 rounded-lg py-0 pl-2 text-[12px]"
                         value={b.ownerId ?? ""}
                         disabled={saving === b.id}
                         onChange={(e) => assign(b.id, e.target.value)}
@@ -84,7 +84,7 @@ export function BranchesPanel({ data, showExpenses = true }: { data: BranchCompa
                       </select>
                     </label>
                   ) : (
-                    <p className="text-[12px] text-slate-500">Owner · {b.ownerName || "No owner"}</p>
+                    <p className="text-[12px] text-slate-500 dark:text-slate-400">Owner · {b.ownerName || "No owner"}</p>
                   )}
                 </div>
                 <span className="whitespace-nowrap rounded-full bg-slate-100 px-2.5 py-1 text-[12px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
@@ -93,19 +93,19 @@ export function BranchesPanel({ data, showExpenses = true }: { data: BranchCompa
               </div>
               <dl className={`mt-3 grid gap-3 ${showExpenses ? "grid-cols-3" : "grid-cols-2"}`}>
                 <div>
-                  <dt className="text-[12px] text-slate-500">Collected</dt>
+                  <dt className="text-[12px] text-slate-500 dark:text-slate-400">Collected</dt>
                   <dd className="font-display text-[16px] font-bold text-slate-900 tabular dark:text-slate-50">{taka(b.collectedMonth)}</dd>
-                  <dd className="text-[11px] text-slate-500">today {taka(b.collectedToday)}</dd>
+                  <dd className="text-[11px] text-slate-500 dark:text-slate-400">today {taka(b.collectedToday)}</dd>
                 </div>
                 {showExpenses && (
                   <div>
-                    <dt className="text-[12px] text-slate-500">Expenses</dt>
+                    <dt className="text-[12px] text-slate-500 dark:text-slate-400">Expenses</dt>
                     <dd className="font-display text-[16px] font-bold text-slate-900 tabular dark:text-slate-50">{taka(b.expensesMonth)}</dd>
-                    <dd className={`text-[11px] ${net >= 0 ? "text-slate-500" : "text-red-600"}`}>net {taka(net)}</dd>
+                    <dd className={`text-[11px] ${net >= 0 ? "text-slate-500 dark:text-slate-400" : "text-red-600"}`}>net {taka(net)}</dd>
                   </div>
                 )}
                 <div>
-                  <dt className="text-[12px] text-slate-500">Dues</dt>
+                  <dt className="text-[12px] text-slate-500 dark:text-slate-400">Dues</dt>
                   <dd className={`font-display text-[16px] font-bold tabular ${b.outstanding > 0 ? "text-red-700 dark:text-red-300" : "text-slate-900 dark:text-slate-50"}`}>{taka(b.outstanding)}</dd>
                 </div>
               </dl>
@@ -121,7 +121,7 @@ export function BranchesPanel({ data, showExpenses = true }: { data: BranchCompa
                 <div className="mt-2.5 border-t border-dashed border-slate-200 pt-3 dark:border-slate-700">
                   <button
                     type="button"
-                    className="flex w-full items-center justify-between text-[12px] font-semibold text-primary-700 hover:text-primary-900 dark:text-primary-300"
+                    className="flex min-h-[44px] w-full items-center justify-between text-[12px] font-semibold sm:min-h-0 text-primary-700 hover:text-primary-900 dark:text-primary-300"
                     aria-expanded={open === b.id}
                     onClick={() => setOpen(open === b.id ? null : b.id)}
                   >
@@ -133,7 +133,7 @@ export function BranchesPanel({ data, showExpenses = true }: { data: BranchCompa
                       {b.doctors.map((d) => (
                         <li key={d.id} className="flex items-center justify-between gap-2 text-[12.5px]">
                           <span className="truncate text-slate-700 dark:text-slate-300">{d.name}</span>
-                          <span className="whitespace-nowrap text-slate-500">
+                          <span className="whitespace-nowrap text-slate-500 dark:text-slate-400">
                             {d.patientsMonth} visit{d.patientsMonth === 1 ? "" : "s"} · <b className="font-semibold text-slate-900 dark:text-slate-100">{taka(d.collectedMonth)}</b>
                           </span>
                         </li>

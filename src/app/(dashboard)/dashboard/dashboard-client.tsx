@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { AmountsHidden, taka, useAmountsHidden } from "@/components/dashboard/amounts";
 import { hideAmountsCookie } from "@/lib/hide-amounts";
 import Link from "next/link";
@@ -38,6 +39,7 @@ type QueueRow = {
   isNew: boolean;
   visitType: string;
   serial: number | null;
+  doctorId: number;
   /** The billed treatment, else the first chief complaint */
   procedure: string;
 };
@@ -119,12 +121,8 @@ const STATUS_PILL: Record<string, string> = {
   Cancelled: "bg-red-50 text-red-700 line-through dark:bg-red-500/10 dark:text-red-300",
 };
 const STATUS_LABEL: Record<string, string> = { InProgress: "With doctor" };
-const AVATARS = [
-  "bg-primary-50 text-primary-800",
-  "bg-indigo-50 text-indigo-800",
-  "bg-amber-50 text-amber-800",
-  "bg-red-50 text-red-800",
-];
+/** Initials tiles stay neutral: red and amber are kept for status */
+const AVATAR = "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300";
 
 function greeting(hour: number) {
   if (hour < 12) return "Good morning";
@@ -160,6 +158,7 @@ export function DashboardClient({
   features = null,
   userId = "",
   amountsHidden = false,
+  canWrite = true,
 }: {
   data: DashboardData;
   branches: BranchComparison | null;
@@ -169,7 +168,22 @@ export function DashboardClient({
   userId?: string;
   /** The user's saved choice to blur money figures */
   amountsHidden?: boolean;
+  /** Doctors and admins write prescriptions; staff open the visit instead */
+  canWrite?: boolean;
 }) {
+  const router = useRouter();
+  const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
+  useEffect(() => setUpdatedAt(new Date()), [data]);
+  // The queue changes as the front desk works: reload it every minute while the tab is in view, and on return
+  useEffect(() => {
+    const refresh = () => document.visibilityState === "visible" && router.refresh();
+    const timer = setInterval(refresh, 60_000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [router]);
   const [hideAmounts, setHideAmounts] = useState(amountsHidden);
   const toggleAmounts = () => {
     const next = !hideAmounts;
@@ -195,7 +209,7 @@ export function DashboardClient({
     expectedToday === 0
       ? "No patients are booked for today."
       : `${expectedToday} patient${expectedToday === 1 ? "" : "s"} booked today — ${data.today.completed} seen, ${data.today.waiting} waiting${
-          data.today.inProgress ? `, ${data.today.inProgress} in the chair` : ""
+          data.today.inProgress ? `, ${data.today.inProgress} with the doctor` : ""
         }.`;
   const vsYesterday = finance ? change(finance.collectedToday, finance.collectedYesterday) : null;
 
@@ -211,8 +225,9 @@ export function DashboardClient({
               {greeting(today.getHours())}
               {firstName ? `, ${firstName}` : ""}
             </h1>
-            <p className="text-[12.5px] text-primary-50/90" suppressHydrationWarning>
-              <span className="font-semibold text-primary-100">{formattedDate}</span> · {subtitle}
+            <p className="text-[12.5px] text-white" suppressHydrationWarning>
+              <span className="font-semibold text-white">{formattedDate}</span> · {subtitle}
+              {updatedAt && <span className="text-white/90"> Updated {formatTime(updatedAt.toISOString())}.</span>}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -223,23 +238,23 @@ export function DashboardClient({
                 aria-pressed={hideAmounts}
                 aria-label={hideAmounts ? "Show amounts" : "Hide amounts"}
                 title={hideAmounts ? "Amounts are hidden. Click to show them." : "Hide amounts: blur the money figures on this page"}
-                className="btn-on-dark !h-8 !w-8 !rounded-lg !px-0"
+                className="btn-on-dark !h-10 !w-10 sm:!h-8 sm:!w-8 !rounded-lg !px-0"
               >
                 {/* Icon only, so the banner's buttons stay on one row */}
                 {hideAmounts ? <EyeOff size={15} aria-hidden /> : <Eye size={15} aria-hidden />}
               </button>
             )}
             {finance && (
-              <Link href="/dashboard/billing/due-collection" className="btn-on-dark !h-8 !rounded-lg !px-3 !text-[12.5px]">
+              <Link href="/dashboard/billing/due-collection" className="btn-on-dark !h-10 sm:!h-8 !rounded-lg !px-3 !text-[12.5px]">
                 <Wallet size={14} aria-hidden />
                 Collect payment
               </Link>
             )}
-            <Link href="/dashboard/appointments/add" className="btn-on-dark !h-8 !rounded-lg !px-3 !text-[12.5px]">
+            <Link href="/dashboard/appointments/add" className="btn-on-dark !h-10 sm:!h-8 !rounded-lg !px-3 !text-[12.5px]">
               <Plus size={14} aria-hidden />
               New appointment
             </Link>
-            <Link href="/dashboard/patients/add" className="btn-on-dark-solid !h-8 !rounded-lg !px-3 !text-[12.5px]">
+            <Link href="/dashboard/patients/add" className="btn-on-dark-solid !h-10 sm:!h-8 !rounded-lg !px-3 !text-[12.5px]">
               <UserPlus size={14} aria-hidden />
               New patient
             </Link>
@@ -247,14 +262,14 @@ export function DashboardClient({
         </div>
 
         <div className="relative mt-2.5 grid grid-cols-2 gap-2 lg:grid-cols-4">
-          <GlassStat
+          <HeroStat
             href="/dashboard/appointments/today"
             label="Patients today"
             value={String(expectedToday)}
             note={expectedToday > 0 ? `${data.today.returningPatients} returning · ${data.today.newPatients} new` : "Nothing booked"}
           />
           {finance ? (
-            <GlassStat
+            <HeroStat
               href={orBilling("/dashboard/finance/income")}
               label="Collected today"
               value={taka(finance.collectedToday)}
@@ -265,7 +280,7 @@ export function DashboardClient({
               }
             />
           ) : (
-            <GlassStat
+            <HeroStat
               href="/dashboard/appointments"
               label="Awaiting confirmation"
               value={String(data.pendingConfirmations)}
@@ -273,14 +288,14 @@ export function DashboardClient({
             />
           )}
           {finance && (
-            <GlassStat
+            <HeroStat
               href={orBilling("/dashboard/reports/patient-due")}
               label="Outstanding dues"
               value={taka(finance.outstanding)}
-              note={finance.patientsOwing === 0 ? "Every bill is settled" : `${finance.patientsOwing} patient${finance.patientsOwing === 1 ? "" : "s"} owe`}
+              note={finance.patientsOwing === 0 ? "All settled" : `${finance.patientsOwing} patient${finance.patientsOwing === 1 ? "" : "s"} owe`}
             />
           )}
-          <GlassStat
+          <HeroStat
             href="/dashboard/appointments/next-visit"
             label="Follow-ups to call"
             value={String(data.followUpsTotal)}
@@ -324,7 +339,7 @@ export function DashboardClient({
                 </span>
               </div>
             )}
-            <Link href="/dashboard/appointments/today" className="text-[13px] font-semibold text-primary-700 hover:text-primary-900 dark:text-primary-300">
+            <Link href="/dashboard/appointments/today" className="inline-flex min-h-[44px] items-center text-[13px] font-semibold sm:min-h-0 text-primary-700 hover:text-primary-900 dark:text-primary-300">
               Open today&apos;s list
             </Link>
           </div>
@@ -352,7 +367,7 @@ export function DashboardClient({
                       <span className="w-[62px] flex-none text-[12.5px] font-semibold text-slate-600 tabular dark:text-slate-400" suppressHydrationWarning>
                         {formatTime(apt.datetime)}
                       </span>
-                      <span className={`flex h-8 w-8 flex-none items-center justify-center rounded-[10px] font-display text-[12px] font-bold ${AVATARS[i % AVATARS.length]}`}>
+                      <span className={`flex h-8 w-8 flex-none items-center justify-center rounded-[10px] font-display text-[12px] font-bold ${AVATAR}`}>
                         {initials(apt.patientName)}
                       </span>
                       <div className="min-w-0 flex-[1.3]">
@@ -370,7 +385,7 @@ export function DashboardClient({
                               SL {apt.serial}
                             </span>
                           )}
-                          {isNext && <span className="badge badge-warning">Next</span>}
+                          {isNext && <span className="badge badge-neutral">Next</span>}
                         </div>
                         <p className="mt-0.5 flex items-center gap-1.5 overflow-hidden whitespace-nowrap text-[12px] text-slate-500 dark:text-slate-400">
                           <span className="font-mono">PIDN-{apt.patientNo}</span>
@@ -405,48 +420,11 @@ export function DashboardClient({
           )}
         </section>
 
-        <FocusCard data={data} />
+        <FocusCard data={data} canWrite={canWrite} />
       </div>
-
-      {/* ─── Collections (admin and doctor only) ─── */}
-      {finance && <FinanceSection finance={finance} incomeHref={linkIf("/dashboard/finance/income")} />}
-
-      {/* ─── Branches (admin, or an owner of branches) ─── */}
-      {branches && <BranchesPanel data={branches} showExpenses={open("/dashboard/finance")} />}
 
       {/* ─── Lists ─── */}
       <section className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] items-start gap-4">
-        {finance && (
-          <div className="card flex flex-col overflow-hidden p-0">
-            <PanelHeader
-              title="Top services"
-              subtitle={`${finance.billsThisMonth} bill${finance.billsThisMonth === 1 ? "" : "s"} this month`}
-              href={linkIf("/dashboard/reports/treatment-status")}
-              linkLabel="Report"
-            />
-            {finance.procedures.length === 0 ? (
-              <EmptyPanel icon={<Stethoscope size={20} />} title="No services billed" body="Nothing billed this month yet." />
-            ) : (
-              <ul className="flex-1 space-y-2.5 px-4 pb-4">
-                {finance.procedures.map((p) => {
-                  const max = finance.procedures[0].count || 1;
-                  return (
-                    <li key={p.name}>
-                      <div className="mb-1.5 flex items-center justify-between gap-3 text-[13px]">
-                        <span className="truncate font-medium text-slate-800 dark:text-slate-200">{p.name}</span>
-                        <span className="tabular whitespace-nowrap text-slate-500 dark:text-slate-400">
-                          {p.count} · <b className="font-semibold text-slate-900 dark:text-slate-100">{taka(p.amount)}</b>
-                        </span>
-                      </div>
-                      <Bar pct={(p.count / max) * 100} />
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </div>
-        )}
-
         <div className="card flex flex-col overflow-hidden p-0">
           <PanelHeader title="Follow-ups due" subtitle="Recalls without a booked visit" href="/dashboard/appointments/next-visit" linkLabel="View all" />
           {data.followUps.length === 0 ? (
@@ -457,7 +435,7 @@ export function DashboardClient({
                 <li key={f.appointmentId} className="flex items-center gap-3.5 border-t border-slate-100 px-4 py-2 dark:border-slate-800">
                   <span
                     className={`flex h-8 w-8 flex-none items-center justify-center rounded-[10px] font-display text-[12px] font-bold ${
-                      f.overdue ? "bg-red-50 text-red-800" : AVATARS[i % AVATARS.length]
+                      f.overdue ? "bg-red-50 text-red-800" : AVATAR
                     }`}
                   >
                     {initials(f.patientName)}
@@ -493,6 +471,117 @@ export function DashboardClient({
             </div>
           )}
         </div>
+
+        <div className="card flex flex-col overflow-hidden p-0">
+          <PanelHeader title="Coming up" subtitle={`${data.upcomingTotal} booked in the next 7 days`} href="/dashboard/appointments/calendar" linkLabel="Calendar" />
+          {data.upcoming.length === 0 ? (
+            <EmptyPanel icon={<Calendar size={20} />} title="Nothing booked" body="No visits in the next 7 days." />
+          ) : (
+            <ul className="flex-1">
+              {data.upcoming.map((apt) => {
+                const d = new Date(apt.datetime);
+                return (
+                  <li key={apt.id}>
+                    <Link
+                      href={`/dashboard/appointments/${apt.id}`}
+                      className="group flex items-center gap-3.5 border-t border-slate-100 px-4 py-2 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/40"
+                    >
+                      <div
+                        className="flex h-9 w-9 flex-none flex-col items-center justify-center rounded-xl bg-primary-50 leading-none dark:bg-primary-500/10"
+                        suppressHydrationWarning
+                      >
+                        <span className="text-[9px] font-bold uppercase text-primary-700 dark:text-primary-300">{d.toLocaleDateString("en-GB", { weekday: "short" })}</span>
+                        <span className="mt-0.5 font-display text-[15px] font-bold text-slate-900 dark:text-slate-100">{d.getDate()}</span>
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-[13.5px] font-semibold text-slate-900 group-hover:text-primary-700 dark:text-slate-100 dark:group-hover:text-primary-300">
+                          {apt.patientName}
+                          <span className="ml-1.5 whitespace-nowrap font-mono text-[11px] font-normal text-slate-500 dark:text-slate-400">PIDN-{apt.patientNo}</span>
+                        </p>
+                        <p className="mt-0.5 text-[12px] text-slate-500 dark:text-slate-400" suppressHydrationWarning>
+                          {formatTime(apt.datetime)}
+                        </p>
+                      </div>
+                      <span className={`inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-semibold ${STATUS_PILL[apt.status] ?? STATUS_PILL.Confirmed}`}>
+                        {STATUS_LABEL[apt.status] ?? apt.status}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+
+        {finance && (
+          <div className="card flex flex-col overflow-hidden p-0">
+            <PanelHeader
+              title="Highest dues"
+              subtitle={<>{taka(finance.outstanding)} outstanding in total</>}
+              href={linkIf("/dashboard/reports/patient-due")}
+              linkLabel="Due report"
+            />
+            {finance.topDues.length === 0 ? (
+              <EmptyPanel icon={<Wallet size={20} />} title="No dues" body="Every bill is settled." />
+            ) : (
+              <ul className="flex-1">
+                {finance.topDues.map((d) => (
+                  <li key={d.patientId}>
+                    <Link
+                      href={`/dashboard/patients/${d.patientId}/ledger`}
+                      className="group flex items-center gap-3.5 border-t border-slate-100 px-4 py-2 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/40"
+                    >
+                      <span className={`flex h-8 w-8 flex-none items-center justify-center rounded-[10px] font-display text-[12px] font-bold ${AVATAR}`}>
+                        {initials(d.patientName)}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-[13.5px] font-semibold text-slate-900 group-hover:text-primary-700 dark:text-slate-100 dark:group-hover:text-primary-300">
+                          {d.patientName}
+                        </p>
+                        <p className="mt-0.5 truncate text-[12px] text-slate-500 dark:text-slate-400" suppressHydrationWarning>
+                          {d.bills} open bill{d.bills === 1 ? "" : "s"}
+                          {d.since ? `, oldest ${daysAgo(d.since)} days` : ""}
+                        </p>
+                      </div>
+                      <span className="tabular text-[14px] font-bold text-red-700 dark:text-red-300">{taka(d.due)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+
+        {finance && (
+          <div className="card flex flex-col overflow-hidden p-0">
+            <PanelHeader
+              title="Top services"
+              subtitle={`${finance.billsThisMonth} bill${finance.billsThisMonth === 1 ? "" : "s"} this month`}
+              href={linkIf("/dashboard/reports/treatment-status")}
+              linkLabel="Report"
+            />
+            {finance.procedures.length === 0 ? (
+              <EmptyPanel icon={<Stethoscope size={20} />} title="No services billed" body="Nothing billed this month yet." />
+            ) : (
+              <ul className="flex-1 space-y-2.5 px-4 pb-4">
+                {finance.procedures.map((p) => {
+                  const max = finance.procedures[0].count || 1;
+                  return (
+                    <li key={p.name}>
+                      <div className="mb-1.5 flex items-center justify-between gap-3 text-[13px]">
+                        <span className="truncate font-medium text-slate-800 dark:text-slate-200">{p.name}</span>
+                        <span className="tabular whitespace-nowrap text-slate-500 dark:text-slate-400">
+                          {p.count} · <b className="font-semibold text-slate-900 dark:text-slate-100">{taka(p.amount)}</b>
+                        </span>
+                      </div>
+                      <Bar pct={(p.count / max) * 100} />
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        )}
 
         {finance && open("/dashboard/inventory/stock") && (
           <div className="card flex flex-col overflow-hidden p-0">
@@ -547,86 +636,6 @@ export function DashboardClient({
           </div>
         )}
 
-        {finance && (
-          <div className="card flex flex-col overflow-hidden p-0">
-            <PanelHeader
-              title="Highest dues"
-              subtitle={<>{taka(finance.outstanding)} outstanding in total</>}
-              href={linkIf("/dashboard/reports/patient-due")}
-              linkLabel="Due report"
-            />
-            {finance.topDues.length === 0 ? (
-              <EmptyPanel icon={<Wallet size={20} />} title="No dues" body="Every bill is settled." />
-            ) : (
-              <ul className="flex-1">
-                {finance.topDues.map((d) => (
-                  <li key={d.patientId}>
-                    <Link
-                      href={`/dashboard/patients/${d.patientId}/ledger`}
-                      className="group flex items-center gap-3.5 border-t border-slate-100 px-4 py-2 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/40"
-                    >
-                      <span className="flex h-8 w-8 flex-none items-center justify-center rounded-[10px] bg-amber-50 font-display text-[12px] font-bold text-amber-800">
-                        {initials(d.patientName)}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-[13.5px] font-semibold text-slate-900 group-hover:text-primary-700 dark:text-slate-100 dark:group-hover:text-primary-300">
-                          {d.patientName}
-                        </p>
-                        <p className="mt-0.5 truncate text-[12px] text-slate-500 dark:text-slate-400" suppressHydrationWarning>
-                          {d.bills} open bill{d.bills === 1 ? "" : "s"}
-                          {d.since ? `, oldest ${daysAgo(d.since)} days` : ""}
-                        </p>
-                      </div>
-                      <span className="tabular text-[14px] font-bold text-red-700 dark:text-red-300">{taka(d.due)}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
-
-        <div className="card flex flex-col overflow-hidden p-0">
-          <PanelHeader title="Coming up" subtitle={`${data.upcomingTotal} booked in the next 7 days`} href="/dashboard/appointments/calendar" linkLabel="Calendar" />
-          {data.upcoming.length === 0 ? (
-            <EmptyPanel icon={<Calendar size={20} />} title="Nothing booked" body="No visits in the next 7 days." />
-          ) : (
-            <ul className="flex-1">
-              {data.upcoming.map((apt) => {
-                const d = new Date(apt.datetime);
-                return (
-                  <li key={apt.id}>
-                    <Link
-                      href={`/dashboard/appointments/${apt.id}`}
-                      className="group flex items-center gap-3.5 border-t border-slate-100 px-4 py-2 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/40"
-                    >
-                      <div
-                        className="flex h-9 w-9 flex-none flex-col items-center justify-center rounded-xl bg-primary-50 leading-none dark:bg-primary-500/10"
-                        suppressHydrationWarning
-                      >
-                        <span className="text-[9px] font-bold uppercase text-primary-700 dark:text-primary-300">{d.toLocaleDateString("en-GB", { weekday: "short" })}</span>
-                        <span className="mt-0.5 font-display text-[15px] font-bold text-slate-900 dark:text-slate-100">{d.getDate()}</span>
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-[13.5px] font-semibold text-slate-900 group-hover:text-primary-700 dark:text-slate-100 dark:group-hover:text-primary-300">
-                          {apt.patientName}
-                          <span className="ml-1.5 whitespace-nowrap font-mono text-[11px] font-normal text-slate-500 dark:text-slate-400">PIDN-{apt.patientNo}</span>
-                        </p>
-                        <p className="mt-0.5 text-[12px] text-slate-500 dark:text-slate-400" suppressHydrationWarning>
-                          {formatTime(apt.datetime)}
-                        </p>
-                      </div>
-                      <span className={`inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-semibold ${STATUS_PILL[apt.status] ?? STATUS_PILL.Confirmed}`}>
-                        {STATUS_LABEL[apt.status] ?? apt.status}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </div>
-
         <div className="card flex flex-col p-0">
           <PanelHeader title="Patients" subtitle="Registrations and visits" href="/dashboard/patients" linkLabel="Patient list" />
           <dl className="grid flex-1 grid-cols-2 gap-2.5 px-4 pb-4">
@@ -648,17 +657,24 @@ export function DashboardClient({
           )}
         </div>
       </section>
+
+      {/* ─── Collections (admin and doctor only) ─── */}
+      {finance && <FinanceSection finance={finance} incomeHref={linkIf("/dashboard/finance/income")} />}
+
+      {/* ─── Branches (admin, or an owner of branches) ─── */}
+      {branches && <BranchesPanel data={branches} showExpenses={open("/dashboard/finance")} />}
+
     </div>
     </AmountsHidden.Provider>
   );
 }
 
 /* ─── The patient in the chair, or next up ─── */
-function FocusCard({ data }: { data: DashboardData }) {
+function FocusCard({ data, canWrite }: { data: DashboardData; canWrite: boolean }) {
   const row = data.inChair ?? data.nextPatient;
   const inChair = !!data.inChair;
   // Whoever comes after the focus patient
-  const after = data.queue.find((a) => a.id !== row?.id && ["Pending", "Confirmed"].includes(a.status) && (!row || a.datetime >= row.datetime));
+  const after = data.queue.find((a) => a.id !== row?.id && (!row || a.doctorId === row.doctorId) && ["Pending", "Confirmed"].includes(a.status) && (!row || a.datetime >= row.datetime));
 
   if (!row) {
     return (
@@ -680,10 +696,10 @@ function FocusCard({ data }: { data: DashboardData }) {
         <div className="flex items-center justify-between gap-2.5">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold ${
-              inChair ? "bg-primary-700 text-white" : "bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300"
+              inChair ? "bg-primary-700 text-white" : "bg-white text-slate-700 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-700"
             }`}
           >
-            <span className={`h-[7px] w-[7px] rounded-full ${inChair ? "bg-emerald-300 dot-pulse" : "bg-amber-500"}`} aria-hidden />
+            <span className={`h-[7px] w-[7px] rounded-full ${inChair ? "bg-emerald-300 dot-pulse" : "bg-slate-400"}`} aria-hidden />
             {inChair ? "With the doctor" : "Next patient"}
           </span>
           <span className="text-[12px] font-semibold text-primary-900 dark:text-primary-200" suppressHydrationWarning>
@@ -734,12 +750,14 @@ function FocusCard({ data }: { data: DashboardData }) {
           </div>
         )}
         <div className="mt-auto flex flex-wrap gap-2.5">
-          <Link href={`/dashboard/appointments/${row.id}?view=prescription`} className="btn-primary h-9 flex-[1_1_150px]">
-            <FileText size={16} aria-hidden />
-            Write prescription
-          </Link>
-          <Link href={`/dashboard/appointments/${row.id}`} className="btn-secondary h-9 flex-[1_1_110px]">
-            Open chart
+          {canWrite && (
+            <Link href={`/dashboard/appointments/${row.id}?view=prescription`} className="btn-primary h-10 flex-[1_1_150px]">
+              <FileText size={16} aria-hidden />
+              Write prescription
+            </Link>
+          )}
+          <Link href={`/dashboard/appointments/${row.id}`} className={`${canWrite ? "btn-secondary" : "btn-primary"} h-10 flex-[1_1_110px]`}>
+            Open visit
           </Link>
         </div>
         {after && (
@@ -747,7 +765,7 @@ function FocusCard({ data }: { data: DashboardData }) {
             href={`/dashboard/appointments/${after.id}`}
             className="group flex items-center gap-3 border-t border-dashed border-slate-200 pt-2.5 dark:border-slate-700"
           >
-            <span className="flex h-8 w-8 flex-none items-center justify-center rounded-[10px] bg-indigo-50 font-display text-[12px] font-bold text-indigo-800">
+            <span className={`flex h-8 w-8 flex-none items-center justify-center rounded-[10px] font-display text-[12px] font-bold ${AVATAR}`}>
               {initials(after.patientName)}
             </span>
             <span className="min-w-0 flex-1">
@@ -828,7 +846,7 @@ function FinanceSection({ finance, incomeHref }: { finance: NonNullable<Dashboar
                 type="button"
                 aria-pressed={range === value}
                 onClick={() => setRange(value)}
-                className={`h-7 whitespace-nowrap rounded-lg px-3 text-[12px] font-semibold transition-colors ${
+                className={`h-9 whitespace-nowrap rounded-lg px-3 sm:h-7 text-[12px] font-semibold transition-colors ${
                   range === value ? "bg-white text-slate-900 shadow-soft dark:bg-slate-900 dark:text-slate-100" : "text-slate-600 hover:text-slate-900 dark:text-slate-400"
                 }`}
               >
@@ -837,7 +855,7 @@ function FinanceSection({ finance, incomeHref }: { finance: NonNullable<Dashboar
             ))}
           </div>
           {incomeHref && (
-            <Link href={incomeHref} className="whitespace-nowrap text-[13px] font-semibold text-primary-700 hover:text-primary-900 dark:text-primary-300">
+            <Link href={incomeHref} className="-my-2.5 inline-flex min-h-[44px] items-center whitespace-nowrap text-[13px] font-semibold text-primary-700 hover:text-primary-900 sm:my-0 sm:min-h-0 dark:text-primary-300">
               Income report
             </Link>
           )}
@@ -935,7 +953,7 @@ function FinanceSection({ finance, incomeHref }: { finance: NonNullable<Dashboar
                   <i className="h-2.5 w-2.5 rounded-[3px]" style={{ background: m.color }} aria-hidden />
                   <span className="text-slate-700 dark:text-slate-300">{m.label}</span>
                   <b className="ml-auto font-semibold tabular text-slate-900 dark:text-slate-100">{taka(m.value)}</b>
-                  <span className="w-9 text-right text-slate-500">{methodTotal > 0 ? `${Math.round((m.value / methodTotal) * 100)}%` : "—"}</span>
+                  <span className="w-9 text-right text-slate-600 dark:text-slate-400">{methodTotal > 0 ? `${Math.round((m.value / methodTotal) * 100)}%` : "—"}</span>
                 </div>
               ))}
             </div>
@@ -954,16 +972,16 @@ function formatTakaShort(amount: number) {
 }
 
 /* ─── Small parts ─── */
-function GlassStat({ href, label, value, note }: { href: string; label: string; value: React.ReactNode; note: React.ReactNode }) {
+function HeroStat({ href, label, value, note }: { href: string; label: string; value: React.ReactNode; note: React.ReactNode }) {
   return (
     <Link
       href={href}
-      className="min-w-0 rounded-xl border border-white/20 bg-white/[0.11] px-3 py-1.5 backdrop-blur-md transition-colors hover:bg-white/[0.16]"
+      className="min-w-0 rounded-xl border border-white/20 bg-black/[0.12] px-3 py-1.5 transition-colors hover:bg-black/[0.2]"
     >
-      <span className="block truncate text-[11px] text-primary-100">{label}</span>
+      <span className="block truncate text-[12px] text-white">{label}</span>
       <span className="flex min-w-0 items-baseline gap-2">
         <span className="font-display text-[17px] font-bold leading-snug text-white tabular">{value}</span>
-        <span className="truncate text-[11px] text-primary-50/85">{note}</span>
+        <span className="truncate text-[12px] text-white/90">{note}</span>
       </span>
     </Link>
   );
@@ -1005,7 +1023,7 @@ function PanelHeader({ title, subtitle, href, linkLabel }: { title: string; subt
         {subtitle && <p className="card-subtitle">{subtitle}</p>}
       </div>
       {href && (
-        <Link href={href} className="whitespace-nowrap text-[13px] font-semibold text-primary-700 hover:text-primary-900 dark:text-primary-300">
+        <Link href={href} className="-my-2.5 inline-flex min-h-[44px] items-center whitespace-nowrap text-[13px] font-semibold text-primary-700 hover:text-primary-900 sm:my-0 sm:min-h-0 dark:text-primary-300">
           {linkLabel ?? "View all"}
         </Link>
       )}
@@ -1016,7 +1034,7 @@ function PanelHeader({ title, subtitle, href, linkLabel }: { title: string; subt
 function PatientFigure({ label, value, icon, delta }: { label: string; value: string; icon?: React.ReactNode; delta?: number | null }) {
   return (
     <div className="rounded-lg bg-slate-50 px-3 py-2 dark:bg-slate-800/50">
-      <dt className="flex items-center gap-1.5 text-[12px] text-slate-500 dark:text-slate-400">
+      <dt className="flex items-center gap-1.5 text-[12px] text-slate-600 dark:text-slate-400">
         {icon}
         {label}
       </dt>
