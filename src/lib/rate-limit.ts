@@ -1,4 +1,9 @@
-import { prisma } from "./db";
+type PrismaClient = typeof import("./db")["prisma"];
+let prismaPromise: Promise<PrismaClient> | null = null;
+async function getPrisma(): Promise<PrismaClient> {
+  if (!prismaPromise) prismaPromise = import("./db").then((m) => m.prisma);
+  return prismaPromise;
+}
 
 /**
  * Fixed-window rate limiter stored in Postgres, so limits hold across server instances and restarts.
@@ -8,6 +13,7 @@ export async function rateLimit(
   key: string,
   config: { windowMs: number; maxRequests: number }
 ): Promise<{ allowed: boolean; remaining: number; resetIn: number }> {
+  const prisma = await getPrisma();
   // Timestamps are compared in UTC inside SQL, matching how Prisma stores DateTime.
   const [row] = await prisma.$queryRaw<{ count: number; reset_in_ms: number }[]>`
     INSERT INTO rate_limits (key, count, reset_at)
@@ -32,6 +38,7 @@ export async function rateLimit(
 
 /** True when the key has already reached `max` in its current window (does not count as a hit). */
 export async function isRateLimited(key: string, max: number): Promise<boolean> {
+  const prisma = await getPrisma();
   const [row] = await prisma.$queryRaw<{ n: number }[]>`
     SELECT count(*)::int AS n FROM rate_limits
     WHERE key = ${key} AND count >= ${max} AND reset_at > (now() AT TIME ZONE 'UTC')`;

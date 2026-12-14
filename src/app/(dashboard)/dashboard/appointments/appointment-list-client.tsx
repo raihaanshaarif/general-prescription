@@ -144,7 +144,7 @@ export function AppointmentListClient({
     <div className="space-y-6">
       {/* ─── Header ─── */}
       <motion.section
-        initial="hidden"
+        initial={false}
         animate="show"
         variants={staggerContainer}
       >
@@ -171,7 +171,7 @@ export function AppointmentListClient({
 
       {/* ─── Search & Filters ─── */}
       <motion.section
-        initial="hidden"
+        initial={false}
         animate="show"
         variants={staggerContainer}
       >
@@ -222,7 +222,7 @@ export function AppointmentListClient({
 
       {/* ─── Appointments Table ─── */}
       <motion.section
-        initial="hidden"
+        initial={false}
         animate="show"
         variants={staggerContainer}
       >
@@ -263,7 +263,7 @@ export function AppointmentListClient({
                     <td colSpan={7} className="text-center py-16">
                       <div className="flex flex-col items-center gap-2">
                         <motion.div
-                          initial={{ scale: 0.8, opacity: 0 }}
+                          initial={false}
                           animate={{ scale: 1, opacity: 1 }}
                           transition={{ delay: 0.2, type: "spring", stiffness: 300, damping: 25 }}
                           className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800/50 flex items-center justify-center"
@@ -288,7 +288,7 @@ export function AppointmentListClient({
                     return (
                       <motion.tr
                         key={apt.id}
-                        initial={{ opacity: 0, x: -10 }}
+                        initial={false}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: index * 0.03, type: "spring", stiffness: 300, damping: 25 }}
                         className="hover:bg-slate-50/50 dark:hover:bg-slate-950 transition-colors duration-100 group"

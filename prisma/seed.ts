@@ -94,8 +94,11 @@ async function main() {
       email: "doctor@medicalclinic.local",
       phone: "01700000001",
       userType: UserType.doctor,
-      designation: "Senior Dentist",
+      designation: "Medicine Specialist",
       status: UserStatus.active,
+      consultationFee: 800,
+      followUpFee: 500,
+      reportFee: 300,
       subscriptionPlan: "premium",
       subscriptionExpiration: null,
     },
@@ -112,14 +115,17 @@ async function main() {
       email: "doctor2@medicalclinic.local",
       phone: "01700000002",
       userType: UserType.doctor,
-      designation: "Orthodontist",
+      designation: "General Physician",
       status: UserStatus.active,
+      consultationFee: 500,
+      followUpFee: 300,
+      reportFee: 200,
       subscriptionPlan: "premium",
       subscriptionExpiration: null,
     },
   });
 
-  await prisma.user.upsert({
+  const staff = await prisma.user.upsert({
     where: { username: "staff" },
     update: {},
     create: {
@@ -138,7 +144,7 @@ async function main() {
     },
   });
 
-  await prisma.user.upsert({
+  const staff2 = await prisma.user.upsert({
     where: { username: "staff2" },
     update: {},
     create: {
@@ -157,7 +163,7 @@ async function main() {
     },
   });
 
-  await prisma.user.upsert({
+  const supervisor = await prisma.user.upsert({
     where: { username: "supervisor" },
     update: {},
     create: {
@@ -175,6 +181,59 @@ async function main() {
     },
   });
 
+  // Chambers: doctors and staff must pick one after signing in, so the demo needs at least one.
+  // Both doctors work at both; staff at the main chamber, staff2 at the branch, the supervisor at both.
+  const chamberData = [
+    {
+      name: "Main Chamber",
+      address: "House 12, Road 5, Dhanmondi, Dhaka",
+      phone: "01700000000",
+      isDefault: true,
+      ownerId: admin.id,
+      printHeaderLeft: "<p><strong>Dr. Wahidul Islam</strong></p><p>MBBS, FCPS (Medicine)</p><p>Medicine Specialist</p>",
+      printHeaderRight: "<p><strong>Medical Care Clinic</strong></p><p>House 12, Road 5, Dhanmondi, Dhaka</p><p>Phone: 01700000000</p>",
+      printFooter: '<p style="text-align:center">Please bring this prescription on your next visit.</p>',
+    },
+    {
+      name: "Branch Chamber",
+      address: "Plot 8, Sector 7, Uttara, Dhaka",
+      phone: "01711111111",
+      isDefault: false,
+      ownerId: admin.id,
+      printHeaderLeft: "<p><strong>Dr. Sarah Ahmed</strong></p><p>MBBS, CCD</p><p>General Physician</p>",
+      printHeaderRight: "<p><strong>Medical Care Clinic, Uttara</strong></p><p>Plot 8, Sector 7, Uttara, Dhaka</p><p>Phone: 01711111111</p>",
+      printFooter: '<p style="text-align:center">Please bring this prescription on your next visit.</p>',
+    },
+  ];
+  const chambers = [];
+  for (const data of chamberData) {
+    chambers.push((await prisma.chamber.findFirst({ where: { name: data.name } })) ?? (await prisma.chamber.create({ data })));
+  }
+  const [main, branch] = chambers;
+  for (const doctorId of [doctor1.id, doctor2.id]) {
+    for (const chamberId of [main.id, branch.id]) {
+      await prisma.doctorChamber.upsert({
+        where: { doctorId_chamberId: { doctorId, chamberId } },
+        update: {},
+        create: { doctorId, chamberId },
+      });
+    }
+  }
+  for (const [staffId, chamberId] of [
+    [staff.id, main.id],
+    [staff2.id, branch.id],
+    [supervisor.id, main.id],
+    [supervisor.id, branch.id],
+  ]) {
+    await prisma.staffChamber.upsert({
+      where: { staffId_chamberId: { staffId, chamberId } },
+      update: {},
+      create: { staffId, chamberId },
+    });
+  }
+
+  // Running the seed again adds nothing twice: each list entry is only made when it is missing.
+
   // Seed Chief Complaints
   const chiefComplaints = [
     "Fever",
@@ -189,7 +248,7 @@ async function main() {
     "Weakness",
   ];
   for (const name of chiefComplaints) {
-    await prisma.chiefComplaint.create({ data: { name } });
+    if (!(await prisma.chiefComplaint.findFirst({ where: { name } }))) await prisma.chiefComplaint.create({ data: { name } });
   }
 
   // Seed Systemic Alerts
@@ -199,14 +258,14 @@ async function main() {
     "Heart Disease",
     "Asthma",
     "Allergy to Penicillin",
-    "Allergy to Latex",
+    "Allergy to Sulfa Drugs",
     "Pregnancy",
     "HIV/AIDS",
     "Hepatitis B",
     "Epilepsy",
   ];
   for (const name of systemicAlerts) {
-    await prisma.systemicAlert.create({ data: { name } });
+    if (!(await prisma.systemicAlert.findFirst({ where: { name } }))) await prisma.systemicAlert.create({ data: { name } });
   }
 
   // Seed Investigations
@@ -223,7 +282,7 @@ async function main() {
     "Ultrasonography of Whole Abdomen",
   ];
   for (const name of investigations) {
-    await prisma.investigation.create({ data: { name } });
+    if (!(await prisma.investigation.findFirst({ where: { name } }))) await prisma.investigation.create({ data: { name } });
   }
 
   // Seed Diagnosis
@@ -290,7 +349,7 @@ async function main() {
   ];
   for (const name of medicines) {
     // Shared list, not clinic 1's own: written without a clinic
-    await rawPrisma.medicine.create({ data: { name } });
+    if (!(await rawPrisma.medicine.findFirst({ where: { name, licenseId: null } }))) await rawPrisma.medicine.create({ data: { name } });
   }
 
   // Seed Suggestions
@@ -305,19 +364,19 @@ async function main() {
   ];
   for (const s of suggestions) {
     // Shared default advice, not clinic 1's own
-    await rawPrisma.suggestion.create({ data: s });
+    if (!(await rawPrisma.suggestion.findFirst({ where: { name: s.name, licenseId: null } }))) await rawPrisma.suggestion.create({ data: s });
   }
 
   // Seed Inventory Categories
   const categories = ["Medical Supplies", "Instruments", "Consumables", "Equipment"];
   for (const name of categories) {
-    await prisma.inventoryCategory.create({ data: { name } });
+    if (!(await prisma.inventoryCategory.findFirst({ where: { name } }))) await prisma.inventoryCategory.create({ data: { name } });
   }
 
   // Seed Inventory Stores
   const stores = ["Main Store", "Branch Store", "Emergency Stock"];
   for (const name of stores) {
-    await prisma.inventoryStore.create({ data: { name } });
+    if (!(await prisma.inventoryStore.findFirst({ where: { name } }))) await prisma.inventoryStore.create({ data: { name } });
   }
 
   // Seed sample patients
@@ -327,7 +386,9 @@ async function main() {
     { name: "Kamal Hossain", phone: "01833333333", gender: "Male", createdBy: doctor1.id },
   ];
   for (const [i, p] of patients.entries()) {
-    await prisma.patient.create({ data: { ...p, patientNo: i + 1 } });
+    if (!(await prisma.patient.findFirst({ where: { patientNo: i + 1 } }))) {
+      await prisma.patient.create({ data: { ...p, patientNo: i + 1 } });
+    }
   }
 
   console.log("✅ Database seeded successfully!");

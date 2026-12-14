@@ -172,7 +172,7 @@ export function SettingsListPage({
     <div className="space-y-6">
       {/* ─── Header ─── */}
       <motion.div
-        initial="hidden"
+        initial={false}
         animate="show"
         variants={staggerContainer}
       >
@@ -222,7 +222,7 @@ export function SettingsListPage({
       {/* ─── Add Form ─── */}
       {access.canAdd && (
       <motion.div
-        initial="hidden"
+        initial={false}
         animate="show"
         variants={staggerContainer}
       >
@@ -312,7 +312,7 @@ export function SettingsListPage({
 
       {/* ─── Items List ─── */}
       <motion.div
-        initial="hidden"
+        initial={false}
         animate="show"
         variants={staggerContainer}
       >
@@ -322,7 +322,7 @@ export function SettingsListPage({
           ) : shown.length === 0 ? (
             <div className="p-8 text-center">
               <motion.div
-                initial={{ scale: 0.8, opacity: 0 }}
+                initial={false}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ delay: 0.1, type: "spring", stiffness: 300, damping: 25 }}
                 className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800/50 flex items-center justify-center mx-auto mb-3"

@@ -1,15 +1,39 @@
 import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
-import { rawPrisma } from "@/lib/db";
+import { cache } from "react";
 import { rateLimit, isRateLimited, getClientIP } from "@/lib/rate-limit";
 import { passwordProblem } from "@/lib/password-policy";
-import { clinicAccess, isLicenseActive, licenseNoticeToken } from "@/lib/license-check";
 import { activeSupport, asSupport } from "@/lib/support";
 import { verifyTotp } from "@/lib/totp";
 
+type RawPrisma = typeof import("@/lib/db")["rawPrisma"];
+let rawPrismaPromise: Promise<RawPrisma> | null = null;
+async function getRawPrisma(): Promise<RawPrisma> {
+  if (!rawPrismaPromise) rawPrismaPromise = import("@/lib/db").then((m) => m.rawPrisma);
+  return rawPrismaPromise;
+}
+
+// Loaded on first use too: license-check reads the database, and this file also runs in edge middleware.
+const clinicAccess = async (licenseId: number | null | undefined) => (await import("@/lib/license-check")).clinicAccess(licenseId);
+const isLicenseActive = async (licenseId: number | null | undefined) => (await import("@/lib/license-check")).isLicenseActive(licenseId);
+const licenseNoticeToken = async (licenseId: number) => (await import("@/lib/license-check")).licenseNoticeToken(licenseId);
+
+/**
+ * The fields the session re-check reads. One page render asks for the session several times
+ * (layouts, the page, helpers): cache() makes them share one lookup per request. Outside a render
+ * (route handlers, middleware) cache() just calls through.
+ */
+const sessionUser = cache(async (id: number) =>
+  (await getRawPrisma()).user.findUnique({
+    where: { id },
+    select: { status: true, userType: true, licenseId: true, doctorId: true, sessionsValidAfter: true, mustChangePassword: true, practicesAsDoctor: true, platformRole: true },
+  })
+);
+
 /** The chamber with this id, if the user in the token may work there (admins: any chamber of their clinic). */
 async function findAllowedChamber(token: Record<string, unknown>, chamberId: number) {
+  const rawPrisma = await getRawPrisma();
   if (!Number.isInteger(chamberId)) return null;
   const licenseId = Number(token.licenseId);
   if (!Number.isInteger(licenseId)) return null;
@@ -66,6 +90,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           throw new LoginRefused("too-many");
         }
 
+        const rawPrisma = await getRawPrisma();
         const user = await rawPrisma.user.findUnique({ where: { username } });
         const passwordOk = !!user && (await bcrypt.compare(String(credentials.password), user.password));
 
@@ -116,6 +141,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   callbacks: {
     async jwt({ token, user, trigger, session: updateData }) {
       if (user) {
+        const rawPrisma = await getRawPrisma();
         const dbUser = await rawPrisma.user.findUnique({
           where: { id: parseInt(user.id as string) },
         });
@@ -144,10 +170,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       } else if (token.id && process.env.NEXT_RUNTIME !== "edge") {
         // Re-check on every server request (Prisma can't run in edge middleware) so a
         // deactivated user or a changed role takes effect immediately, not when the token expires.
-        const dbUser = await rawPrisma.user.findUnique({
-          where: { id: Number(token.id) },
-          select: { status: true, userType: true, licenseId: true, doctorId: true, sessionsValidAfter: true, mustChangePassword: true, practicesAsDoctor: true, platformRole: true },
-        });
+        const dbUser = await sessionUser(Number(token.id));
         if (!dbUser || dbUser.status !== "active") return null;
         // Password changed or "sign out everywhere" since this session began
         if (dbUser.sessionsValidAfter && Number(token.loginAt ?? 0) < dbUser.sessionsValidAfter.getTime()) return null;

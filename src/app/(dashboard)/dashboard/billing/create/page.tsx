@@ -36,7 +36,7 @@ export default function CreateBillPage() {
     <div className="space-y-6">
       {/* ─── Header ─── */}
       <motion.section
-        initial="hidden"
+        initial={false}
         animate="show"
         variants={staggerContainer}
       >
@@ -54,14 +54,14 @@ export default function CreateBillPage() {
 
       {/* ─── Disabled Notice ─── */}
       <motion.section
-        initial="hidden"
+        initial={false}
         animate="show"
         variants={staggerContainer}
       >
         <motion.div variants={fadeInUp} className="bento-card-premium p-8">
           <div className="flex flex-col md:flex-row gap-6 items-start">
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
+              initial={false}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.2, type: "spring", stiffness: 300, damping: 25 }}
               className="w-16 h-16 rounded-xl bg-slate-100 dark:bg-slate-800/50 flex items-center justify-center flex-shrink-0"

@@ -1,5 +1,11 @@
 import bcrypt from "bcryptjs";
-import { rawPrisma } from "@/lib/db";
+// The database is loaded on first use: auth.ts uses asSupport in edge middleware, where Prisma can't run.
+type RawPrisma = typeof import("@/lib/db")["rawPrisma"];
+let rawPrismaPromise: Promise<RawPrisma> | null = null;
+function getRawPrisma(): Promise<RawPrisma> {
+  if (!rawPrismaPromise) rawPrismaPromise = import("@/lib/db").then((m) => m.rawPrisma);
+  return rawPrismaPromise;
+}
 
 /**
  * Support access: a super admin works inside a clinic as that clinic's hidden "Support" login.
@@ -18,6 +24,7 @@ const randomHex = (bytes: number) => Array.from(crypto.getRandomValues(new Uint8
 
 /** The clinic's hidden Support login, made the first time it is needed. */
 export async function supportUser(licenseId: number) {
+  const rawPrisma = await getRawPrisma();
   const found = await rawPrisma.user.findFirst({ where: { licenseId, isSupport: true }, select: { id: true } });
   if (found) return found;
   return rawPrisma.user.create({
@@ -47,6 +54,7 @@ export type ActiveSupport = {
 
 /** A support session that belongs to this super admin and is still running, or null. */
 export async function activeSupport(sessionId: number, superAdminId: number): Promise<ActiveSupport | null> {
+  const rawPrisma = await getRawPrisma();
   const s = await rawPrisma.supportSession.findUnique({ where: { id: sessionId } });
   if (!s || s.superAdminId !== superAdminId || s.endedAt || s.endsAt.getTime() <= Date.now()) return null;
   const [license, user] = await Promise.all([
@@ -58,7 +66,7 @@ export async function activeSupport(sessionId: number, superAdminId: number): Pr
 }
 
 /** One line in the platform audit log. */
-export function platformAudit(entry: {
+export async function platformAudit(entry: {
   superAdminId: number | null;
   licenseId?: number | null;
   sessionId?: number | null;
@@ -67,6 +75,7 @@ export function platformAudit(entry: {
   patientId?: number | null;
   ip?: string | null;
 }) {
+  const rawPrisma = await getRawPrisma();
   return rawPrisma.platformAuditLog.create({
     data: {
       superAdminId: entry.superAdminId,

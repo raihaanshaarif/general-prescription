@@ -247,7 +247,7 @@ export default function DueCollectionPage() {
     <div className="space-y-6">
       {/* ─── Header ─── */}
       <motion.section
-        initial="hidden"
+        initial={false}
         animate="show"
         variants={staggerContainer}
       >
