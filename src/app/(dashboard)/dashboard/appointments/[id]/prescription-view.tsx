@@ -505,12 +505,6 @@ export function PrescriptionView({
         .map((a) => ({ level: a.level === "caution" ? ("caution" as const) : ("serious" as const), text: `${a.a} + ${a.b}: ${a.title}` }))
     : [];
 
-  // A header written in Print Layout is free text: warn when it does not name the doctor who signs
-  const headerHtml = settings.printHeaderDisabled ? "" : settings.printHeaderLeft || settings.printHeaderRight ? `${settings.printHeaderLeft} ${settings.printHeaderRight}` : settings.printHeader;
-  const headerText = headerHtml.replace(/<[^>]*>/g, " ").toLowerCase();
-  const signer = doctor.name.replace(/^dr\.?\s*/i, "").trim().toLowerCase();
-  const headerNamesSomeoneElse = !!headerText.trim() && !!signer && !headerText.includes(signer);
-
   return (
     <div
       className={clsx(
@@ -1077,11 +1071,6 @@ export function PrescriptionView({
             </button>
           </div>
         </div>
-        {headerNamesSomeoneElse && (
-          <p role="note" className="no-print flex items-start gap-1.5 border-b border-amber-200 bg-amber-50 px-3 py-1.5 text-[12px] text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
-            The paper&apos;s header does not show {doctor.name}, who signs this prescription. Check the header in Settings → Print Layout.
-          </p>
-        )}
         {shareNote && (
           <div
             role={shareNote.error ? "alert" : "status"}
