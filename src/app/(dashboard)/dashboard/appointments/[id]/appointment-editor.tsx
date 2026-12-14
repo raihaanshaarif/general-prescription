@@ -405,8 +405,9 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
   // Alerts from earlier visits that this visit does not list
   const missingAlerts = (props.earlierAlerts ?? []).filter((a) => !data.medicalHistory.some((m) => m.toLowerCase() === a.toLowerCase()));
 
+  // The paper fills a whole A4 page, so any spacing around it on paper pushes part of it onto a second page
   return (
-    <div className="space-y-4 pb-16 xl:pb-0">
+    <div className="space-y-4 pb-16 xl:pb-0 print:space-y-0 print:pb-0">
       {/* Save Toast */}
       {savedToast && (
         <div
