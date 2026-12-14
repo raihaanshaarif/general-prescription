@@ -213,7 +213,7 @@ export async function BillList({
                       <Link href={`/dashboard/patients/${b.patient.id}`} className="font-medium text-slate-900 hover:underline dark:text-slate-100">
                         {b.patient.name}
                       </Link>{" "}
-                      <span className="font-mono text-[11px] text-primary-700 dark:text-primary-400">PIDN-{b.patient.patientNo}</span>
+                      <span className="font-mono text-[11px] font-medium tabular-nums text-slate-600 dark:text-slate-400">PIDN-{b.patient.patientNo}</span>
                       {doctor(b) && <div className="text-[11px] text-slate-400">{doctor(b)}</div>}
                     </td>
                     <td className="max-w-[18rem] truncate text-slate-600 dark:text-slate-300" title={b.treatmentDescription}>

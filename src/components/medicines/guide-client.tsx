@@ -207,7 +207,7 @@ export function GuideSearch({
   return (
     <form ref={formRef} action="/dashboard/medicines" className="card space-y-2.5" onSubmit={() => setOpen(false)}>
       <div className="relative flex flex-col gap-2 sm:flex-row">
-        <label className="flex h-11 flex-1 items-center gap-2 rounded-xl border border-[#D5E2E2] bg-white px-3.5 focus-within:border-primary-500 focus-within:ring-[3px] focus-within:ring-primary-500/15 dark:border-slate-700 dark:bg-slate-900">
+        <label className="flex h-11 flex-1 items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 focus-within:border-primary-500 focus-within:ring-[3px] focus-within:ring-primary-500/15 dark:border-slate-700 dark:bg-slate-900">
           <Search size={17} aria-hidden className="text-slate-400" />
           <span className="sr-only">Search medicines</span>
           <input

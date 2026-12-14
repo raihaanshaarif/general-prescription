@@ -216,7 +216,7 @@ export default async function IncomePage(props: { searchParams: Promise<ReportSe
                     <td className="whitespace-nowrap">{formatDate(t.paymentDate)}</td>
                     <td>
                       {t.bill.patient.name}{" "}
-                      <span className="font-mono text-[11px] text-primary-700 dark:text-primary-400">PIDN-{t.bill.patient.patientNo}</span>
+                      <span className="font-mono text-[11px] font-medium tabular-nums text-slate-600 dark:text-slate-400">PIDN-{t.bill.patient.patientNo}</span>
                     </td>
                     <td className="text-slate-600 dark:text-slate-300">{doctorName(t)}</td>
                     <td className="font-mono text-xs">{t.bill.billNumber}</td>

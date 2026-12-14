@@ -229,7 +229,7 @@ export function Navbar({
                 className="absolute right-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-popover dark:border-slate-700 dark:bg-slate-900"
               >
                 <div className="flex items-center gap-3 border-b border-slate-100 px-4 py-3 dark:border-slate-800">
-                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary-400 to-primary-700 text-[12px] font-semibold text-white">
+                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary-600 text-[12px] font-semibold text-white">
                     {initials}
                   </span>
                   <div className="min-w-0">

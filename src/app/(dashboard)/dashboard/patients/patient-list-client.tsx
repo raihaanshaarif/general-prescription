@@ -355,7 +355,7 @@ export function PatientListClient({
                       className="hover:bg-slate-50/50 dark:hover:bg-slate-950 transition-colors duration-100 group"
                     >
                       <td className="px-4 sm:px-6 py-2.5">
-                        <span className="whitespace-nowrap font-mono text-[12px] font-semibold text-primary-700 dark:text-primary-400">
+                        <span className="whitespace-nowrap font-mono text-[12px] font-medium tabular-nums text-slate-600 dark:text-slate-400">
                           PIDN-{patient.patientNo}
                         </span>
                       </td>

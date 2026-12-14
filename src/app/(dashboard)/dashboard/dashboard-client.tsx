@@ -122,7 +122,7 @@ const STATUS_PILL: Record<string, string> = {
 };
 const STATUS_LABEL: Record<string, string> = { InProgress: "With the doctor" };
 /** Initials tiles stay neutral: red and amber are kept for status */
-const AVATAR = "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300";
+const AVATAR = "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200";
 
 function greeting(hour: number) {
   if (hour < 12) return "Good morning";
@@ -703,7 +703,7 @@ function FocusCard({ data, canWrite }: { data: DashboardData; canWrite: boolean 
               inChair ? "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300" : "bg-white text-slate-700 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-700"
             }`}
           >
-            <span className={`h-[7px] w-[7px] rounded-full ${inChair ? "bg-emerald-500 dot-pulse" : "bg-slate-400"}`} aria-hidden />
+            <span className={`h-[7px] w-[7px] rounded-full ${inChair ? "bg-emerald-500" : "bg-slate-400"}`} aria-hidden />
             {inChair ? "With the doctor" : "Next patient"}
           </span>
           <span className="text-[12px] font-medium text-slate-600 dark:text-slate-300" suppressHydrationWarning>

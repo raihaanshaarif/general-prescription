@@ -19,7 +19,7 @@ export default async function SelectChamberPage() {
   // No chambers — non-admin users get blocked
   if (chambers.length === 0 && !canBypass) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-primary-50/30 flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#F4F6F9] dark:bg-slate-950 flex items-center justify-center p-6">
         <div className="bg-white rounded-xl shadow-elevated border border-slate-100 max-w-md p-8 text-center">
           <div className="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-4">
             <svg className="w-6 h-6 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -431,7 +431,7 @@ export function AppointmentEditor(props: AppointmentEditorProps) {
       <div ref={headerRef} className="no-print card flex flex-col gap-1.5 px-4 py-2.5 xl:sticky xl:top-[56px] xl:z-20 xl:rounded-t-none xl:shadow-soft">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 max-sm:contents">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary-50 text-[13px] font-semibold text-primary-700 dark:bg-primary-500/10 dark:text-primary-300">
+            <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-slate-100 text-[13px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
               {props.patient.name
                 .split(" ")
                 .map((w) => w[0])

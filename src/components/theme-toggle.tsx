@@ -29,7 +29,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E1EBEB] bg-white transition-colors duration-150 hover:bg-primary-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"
+      className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white transition-colors duration-150 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"
       title={dark ? "Light mode" : "Dark mode"}
     >
       {dark ? (

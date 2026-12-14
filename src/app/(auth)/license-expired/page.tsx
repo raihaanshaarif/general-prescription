@@ -23,7 +23,7 @@ export default async function LicenseExpiredPage(props: { searchParams: Promise<
     status?.message || "Your clinic's subscription is not active. Please contact the administrator.";
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-red-50/20 flex items-center justify-center p-6">
+    <div className="min-h-screen bg-[#F4F6F9] dark:bg-slate-950 flex items-center justify-center p-6">
       <div className="max-w-md text-center">
         <div className="w-16 h-16 bg-red-100 rounded-xl flex items-center justify-center mx-auto mb-5">
           <ShieldOff size={28} className="text-red-500" />

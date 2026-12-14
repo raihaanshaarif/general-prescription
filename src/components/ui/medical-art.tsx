@@ -40,16 +40,7 @@ export function CrossPattern({ className = "" }: { className?: string }) {
   );
 }
 
-const AVATAR_TONES = [
-  "bg-primary-100 text-primary-800",
-  "bg-accent-100 text-accent-700",
-  "bg-amber-100 text-amber-800",
-  "bg-rose-100 text-rose-700",
-  "bg-sky-100 text-sky-700",
-  "bg-emerald-100 text-emerald-800",
-];
-
-/** Initials in a soft colour that stays the same for the same name. */
+/** Initials in a neutral circle. */
 export function InitialsAvatar({ name, size = 28 }: { name: string; size?: number }) {
   const initials =
     name
@@ -59,12 +50,10 @@ export function InitialsAvatar({ name, size = 28 }: { name: string; size?: numbe
       .slice(0, 2)
       .join("")
       .toUpperCase() || "?";
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
   return (
     <span
       aria-hidden
-      className={`inline-flex flex-shrink-0 items-center justify-center rounded-full font-semibold ${AVATAR_TONES[hash % AVATAR_TONES.length]}`}
+      className={`inline-flex flex-shrink-0 items-center justify-center rounded-full font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200`}
       style={{ width: size, height: size, fontSize: Math.round(size * 0.39) }}
     >
       {initials}

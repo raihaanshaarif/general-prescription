@@ -124,7 +124,7 @@ export function BranchesPanel({ data, showExpenses = true }: { data: BranchCompa
               {several && allCollected > 0 && (
                 <div className="mt-2.5 flex items-center gap-2.5">
                   <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-                    <div className="h-full rounded-full bg-gradient-to-r from-primary-400 to-primary-700" style={{ width: `${share}%` }} />
+                    <div className="h-full rounded-full bg-primary-600" style={{ width: `${share}%` }} />
                   </div>
                   <span className="whitespace-nowrap text-[12px] font-semibold text-slate-600 dark:text-slate-300">{share}% of collections</span>
                 </div>

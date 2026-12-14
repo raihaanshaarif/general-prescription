@@ -2,25 +2,25 @@
 name: Prescription Management System
 description: Calm clinical workspace for general-practice chambers, from booking to printed prescription.
 colors:
-  clinical-teal: "#0c857f"
-  clinical-teal-deep: "#0d6a67"
-  clinical-teal-wash: "#effbf9"
-  mint-mist: "#d7f5f0"
-  chamber-night: "#082a2e"
-  sidebar-hover: "#0e383d"
-  sidebar-active: "#12474c"
-  sidebar-muted: "#86a8ab"
-  sidebar-marker: "#2dd4bf"
-  chart-blue: "#4472f3"
-  page-mist: "#f1f6f6"
+  clinical-blue: "#2c5dcb"
+  clinical-blue-deep: "#2449a6"
+  clinical-blue-wash: "#f0f5fe"
+  clinical-blue-marker: "#6b99ef"
+  sidebar-navy: "#0e1525"
+  sidebar-hover: "#172036"
+  sidebar-active: "rgb(255 255 255 / 0.08)"
+  sidebar-border: "#1c2638"
+  sidebar-muted: "#8e99ae"
+  chart-teal: "#18a08d"
+  page: "#F4F6F9"
   surface: "#ffffff"
-  hairline: "#e1ebeb"
-  control-line: "#d5e2e2"
-  table-head: "#f6fafa"
-  ink: "#132226"
-  ink-soft: "#35464a"
-  ink-muted: "#63777c"
-  placeholder: "#7b8e92"
+  hairline: "#e3e7ed"
+  control-line: "#cdd3dc"
+  table-head: "#f8f9fb"
+  ink: "#121926"
+  ink-soft: "#364152"
+  ink-muted: "#667085"
+  placeholder: "#7A8494"
   danger: "#dc2626"
   success: "#059669"
   warning: "#d97706"
@@ -80,7 +80,7 @@ spacing:
   button-x: "16px"
 components:
   button-primary:
-    backgroundColor: "{colors.clinical-teal}"
+    backgroundColor: "{colors.clinical-blue}"
     textColor: "{colors.surface}"
     rounded: "{rounded.xl}"
     padding: "0 16px"
@@ -92,8 +92,8 @@ components:
     padding: "0 16px"
     height: "40px"
   button-secondary-hover:
-    backgroundColor: "{colors.clinical-teal-wash}"
-    textColor: "{colors.clinical-teal-deep}"
+    backgroundColor: "{colors.table-head}"
+    textColor: "{colors.ink}"
   button-ghost:
     textColor: "{colors.ink-muted}"
     rounded: "{rounded.xl}"
@@ -127,7 +127,7 @@ components:
     textColor: "{colors.ink-muted}"
     typography: "{typography.eyebrow}"
   sidebar:
-    backgroundColor: "{colors.chamber-night}"
+    backgroundColor: "{colors.sidebar-navy}"
     textColor: "{colors.sidebar-muted}"
     width: "256px"
   sidebar-item-active:
@@ -141,39 +141,39 @@ components:
 ## Overview
 **Creative North Star: "The Calm Chamber"**
 
-The app should feel like a tidy consulting room at the start of a long clinic day: pale, quiet and in order, with one clinical colour that appears only where it means something. A doctor works through patients in a few minutes each, so the screen must never compete with the person in the room. Calm comes from restraint. The page is a soft mint-grey, content sits on white cards with gentle lift, and a deep-teal sidebar holds the room together like a wall.
+The app should feel like a tidy consulting room at the start of a long clinic day: pale, quiet and in order, with one clinical colour that appears only where it means something. A doctor works through patients in a few minutes each, so the screen must never compete with the person in the room. Calm comes from restraint. The page is a cool, near-neutral grey, content sits on flat white cards with a hairline border, and a navy sidebar holds the room together like a wall.
 
-Teal is the colour of scrubs and sterile packaging, and it marks the action that matters: the primary button, the active nav item, the focused field, the link. Everything else is ink on white. Status colours (amber, emerald, red) appear only for status and never for decoration.
+Clinical blue is the colour of the hospital systems people already trust, and it marks the action that matters: the primary button, the active nav item, the focused field, the link. Everything else is ink on white. Status colours (amber, emerald, red) appear only for status and never for decoration.
 
 Calm is not cramped. The system rejects the dense hospital-ERP look of grey, packed forms, tiny controls and walls of borders. Density comes from clear grouping on cards and tables that are easy to scan, never from squeezing.
 
 **Key Characteristics:**
-- Pale mint-grey page, white cards, deep-teal sidebar.
-- One brand colour (clinical teal), used with intent; a second blue only for charts and "new" markers.
+- Cool grey page, flat white cards, navy sidebar. No gradients and no glows.
+- One brand colour (clinical blue), used with intent; a teal accent only for chart series.
 - Plus Jakarta Sans for headings and big numbers, Inter for everything else, Noto Sans Bengali for Bangla text.
-- Soft, rounded shapes (10–18px), with a quiet lift on cards.
+- Modest radii (8–12px) and near-flat cards.
 - Desktop first; tables scroll sideways on phones with edge shadows.
 
 ## Colors
-A calm clinical palette: neutrals tinted toward teal, one clinical brand colour, and semantic colours kept for status.
+An enterprise clinical palette: cool near-neutral greys (paper and steel, not tinted toward the brand), one clinical blue, and semantic colours kept for status. Everything is flat: no gradients, glows or blurred blobs in the app UI.
 
 ### Primary
-- **Clinical Teal** (#0c857f): primary buttons, focus rings, checkbox and radio accents, active states. Keeps white text above 4.5:1.
-- **Clinical Teal Deep** (#0d6a67): links, hover text on secondary buttons, info badges.
-- **Clinical Teal Wash** (#effbf9) and **Mint Mist** (#d7f5f0): hover fills, form-section headers, selection.
+- **Clinical Blue** (#2c5dcb, primary-600): primary buttons, focus rings, checkbox and radio accents, active states. Keeps white text above 4.5:1.
+- **Clinical Blue Deep** (#2449a6, primary-700): links, button hover, info badges.
+- **Clinical Blue Wash** (#f0f5fe, primary-50): selection and the faintest brand tint.
 
 ### Secondary
-- **Chart Blue** (#4472f3): charts, highlights and "new" markers only.
+- **Chart Teal** (#18a08d, accent-500): chart series only. Never on buttons, links, IDs or text.
 
 ### Neutral
-- **Chamber Night** (#082a2e): the sidebar, drawn as a vertical gradient from #06262b to #0c4a4c. The hover (#0e383d) and active (#12474c) fills sit inside it, the muted text is #86a8ab, and the active marker is bright teal (#2dd4bf).
-- **Page Mist** (#f1f6f6): the app background behind every card.
+- **Sidebar Navy** (#0e1525): the sidebar, a flat fill. Hover is #172036 (white at 6% on items), the active item is white at 8% with white text, the muted text is #8e99ae, and the active marker is primary-400 (#6b99ef).
+- **Page** (#F4F6F9): the app background behind every card.
 - **Surface** (#ffffff): cards, inputs, tables.
-- **Hairline** (#e1ebeb) for card and table borders, and **Control Line** (#d5e2e2) for input and secondary-button borders.
-- **Ink** (#132226), **Ink Soft** (#35464a) and **Ink Muted** (#63777c): headings, body text, and secondary text.
+- **Hairline** (#e3e7ed, slate-200) for card and table borders, and **Control Line** (#cdd3dc, slate-300) for input and secondary-button borders.
+- **Ink** (#121926, slate-900), **Ink Soft** (#364152, slate-700) and **Ink Muted** (#667085, slate-500): headings, body text, and secondary text. **Placeholder** text is #7A8494.
 
 ### Named Rules
-**The Teal Means Act Rule.** Clinical teal marks the next action or the current place. If a teal element can't be clicked, isn't focused and isn't the active state, it shouldn't be teal.
+**The Blue Means Act Rule.** Clinical blue marks the next action or the current place. If a blue element can't be clicked, isn't focused and isn't the active state, it shouldn't be blue. Patient IDs, initials and money amounts are slate, not blue.
 
 **The Status Only Rule.** Amber, emerald and red appear only in badges, alerts and destructive or success buttons, and always paired with text.
 
@@ -198,54 +198,53 @@ A calm clinical palette: neutrals tinted toward teal, one clinical brand colour,
 - Breakpoints follow Tailwind defaults (sm 640, md 768, lg 1024, xl 1280). Desktop first, and phones must stay usable: wide tables scroll sideways inside `.table-container`, with soft edge shadows showing that more columns are there.
 
 ## Elevation & Depth
-Surfaces lift gently. Cards carry a soft ambient shadow; menus and dialogs float higher. Dark mode drops card shadows and relies on borders.
+Surfaces are near-flat. Cards carry a 1px hairline and the faintest shadow; menus and dialogs float higher. Dark mode drops card shadows and relies on borders.
 
 **Shadow Vocabulary**
-- **soft** (`0 1px 2px 0 rgb(9 40 44 / 0.05)`): inputs, secondary buttons, small solid buttons.
-- **card** (`0 1px 2px rgb(6 42 48 / 0.04), 0 12px 28px -16px rgb(6 42 48 / 0.18)`): every card and table container.
-- **elevated** (`0 8px 22px -6px rgb(9 40 44 / 0.14), 0 2px 6px -2px rgb(9 40 44 / 0.06)`): card hover and emphasised cards.
+- **soft** (`0 1px 2px 0 rgb(16 24 40 / 0.05)`): inputs, secondary buttons, small solid buttons.
+- **card** (`0 1px 2px rgb(16 24 40 / 0.04)`): every card and table container.
+- **elevated** (`0 6px 16px -6px rgb(16 24 40 / 0.12), 0 2px 4px -2px rgb(16 24 40 / 0.05)`): card hover and emphasised cards.
 - **popover** (`0 12px 32px -4px rgb(15 23 42 / 0.16), 0 4px 8px -4px rgb(15 23 42 / 0.08)`): dropdowns, menus, dialogs.
-- **primary button glow** (`inset 0 1px 0 rgb(255 255 255 / 0.18), 0 10px 18px -10px rgb(15 118 110 / 0.8)`): the primary button only.
 
-**The Quiet Lift Rule.** Shadows are tinted toward teal-black and soft enough that a card reads as resting on the page, never hovering above it.
+**The Flat Rule.** Shadows are neutral grey-black and barely there. No coloured glows, no gradient fills, no blur-3xl blobs in the app UI (the printed prescription is separate).
 
 ## Shapes
-Soft and rounded throughout: cards and tables at 18px, the hero banner at 22px, buttons at 12px (8px when small), inputs and icon buttons at 10px, badges as pills. Borders are a single hairline (1px) in the teal-tinted greys. Status badges lead with a small dot, like the lamp on a monitor.
+Modest radii: cards and tables at 12px, buttons at 8px, badges as pills. Borders are a single hairline (1px) in neutral slate. Status badges lead with a small dot, like the lamp on a monitor.
 
 ## Components
 
 ### Buttons
 Solid, rounded and confident, with a 1px press on click.
-- **Primary:** a teal gradient from #128c82 to #0b5f5a, white text, 40px tall, 12px radius, with the primary glow. Hover darkens to #0f7f76 → #094f4b.
-- **Secondary:** white with a Control Line border and Ink Soft text. Hover gives a teal-300 border, a teal wash fill and deep-teal text.
-- **Ghost:** no fill, Ink Muted text; hover gives a teal wash.
+- **Primary:** flat clinical blue (primary-600), white text, 40px tall, 8px radius. Hover primary-700, press primary-800.
+- **Secondary:** white with a Control Line border and Ink Soft text. Hover darkens the border, fills slate-50 and turns the text Ink.
+- **Ghost:** no fill, slate-600 text; hover gives a slate-100 fill.
 - **Danger / Success:** solid red-600 / emerald-600 with the soft shadow.
 - **Small:** 32px tall, 8px radius, 12px text. **Icon:** 32px square, 10px radius.
-- Disabled: 50% opacity and no pointer events. Focus: a 2px teal ring offset from the button.
+- Disabled: 50% opacity and no pointer events. Focus: a 2px blue ring offset from the button.
 
 ### Inputs
-A 40px white field with a Control Line border, 10px radius and 13px text. Hover darkens the border; focus turns it teal with a 3px teal ring at 15%. `aria-invalid` turns the border and ring red. Selects use the same field with a slate chevron. Labels are 12px medium, hints and errors 11px.
+A 40px white field with a Control Line border, 10px radius and 13px text. Hover darkens the border; focus turns it blue with a 3px blue ring at 15%. `aria-invalid` turns the border and ring red. Selects use the same field with a slate chevron. Labels are 12px medium, hints and errors 11px.
 
 ### Cards
-White, with an 18px radius, a hairline border, the card shadow and 16px padding. A card header spans the full width with a bottom hairline. A form section adds a title strip on a light teal wash.
+White, with a 12px radius, a hairline border, the card shadow and 16px padding. A card header spans the full width with a bottom hairline.
 
 ### Badges
 Pill-shaped, 11px semibold, with a tint fill and an inset ring of the same hue. Appointment-status badges (pending, confirmed, completed, cancelled) lead with a dot.
 
 ### Tables
-Inside a rounded table container with the card shadow. The header is sticky on #f6fafa with 11px uppercase labels; rows have 13.5px text, hairline dividers (#eef4f4) and a faint teal wash on hover.
+Inside a rounded table container with the card shadow. The header is sticky on slate-50 (#f8f9fb) with 11px uppercase slate-600 labels; rows have 13.5px text, slate-100 dividers and a slate-50 fill on hover.
 
 ### Navigation (sidebar)
-Chamber Night with a vertical gradient, muted teal-grey labels, uppercase section labels and 18px line icons. The active item gets a lighter teal fill and white text; active sub-items get a 2px bright-teal marker on the guide line.
+Flat Sidebar Navy, muted grey-blue labels, uppercase section labels and 18px line icons. The active item gets a white-at-8% fill and white text; active sub-items get a 2px primary-400 marker on the guide line. The logo tile is flat primary-600.
 
-### Hero Banner (signature)
-Opens the dashboard: a 22px-radius band with a 120° gradient from #07383d through #0f766e to #1496a0, white text and on-dark buttons (outlined glass or solid white). It appears once per page at most.
+### Hero Banner
+Opens the dashboard: a plain card holding the greeting, key actions and today's figures. It appears once per page at most.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** use the `.card`, `.btn-*`, `.form-*`, `.badge-*` and `.data-table` classes from `globals.css`, not one-off Tailwind.
-- **Do** keep clinical teal (#0c857f) for actions, focus and the active state.
+- **Do** keep clinical blue (#2c5dcb) for actions, focus and the active state, and teal (#18a08d) for chart series only.
 - **Do** use tabular figures for money, dates and vitals.
 - **Do** keep one control height (40px) across inputs, selects and buttons in a row.
 - **Do** let wide tables scroll inside `.table-container` on phones.
@@ -253,6 +252,6 @@ Opens the dashboard: a 22px-radius band with a 120° gradient from #07383d throu
 ### Don't:
 - **Don't** build the dense hospital-ERP look: grey, packed forms, tiny controls, borders on everything.
 - **Don't** use violet or purple anywhere; it was removed on purpose.
-- **Don't** bring back the retired glass, glow, shimmer or floating-icon effects; their classes are kept only as no-ops.
+- **Don't** use gradients, glows, blurred blobs, or the retired glass, shimmer or floating-icon effects; their classes are kept only as no-ops.
 - **Don't** use status colours for decoration.
 - **Don't** use more than one hero banner per page.

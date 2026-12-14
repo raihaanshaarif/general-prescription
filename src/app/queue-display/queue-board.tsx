@@ -26,7 +26,7 @@ export function QueueBoard({ clinic, chamber, doctors }: { clinic: string; chamb
   const cols = doctors.length >= 3 ? "lg:grid-cols-3" : doctors.length === 2 ? "lg:grid-cols-2" : "";
 
   return (
-    <div className="flex min-h-screen flex-col bg-[linear-gradient(150deg,#0d5f5c_0%,#082a2e_55%,#051c1f_100%)] p-6 text-white lg:p-10">
+    <div className="flex min-h-screen flex-col bg-[#0e1525] p-6 text-white lg:p-10">
       <header className="mb-6 flex items-end justify-between gap-4">
         <div>
           <p className="font-display text-3xl font-bold tracking-tight lg:text-4xl">{clinic}</p>

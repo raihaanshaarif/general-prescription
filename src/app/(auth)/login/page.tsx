@@ -75,14 +75,12 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen bg-white dark:bg-slate-950">
       {/* Brand panel */}
-      <aside className="relative hidden w-[44%] max-w-[640px] flex-col justify-between overflow-hidden bg-sidebar bg-[linear-gradient(150deg,#0d5f5c_0%,#082a2e_55%,#051c1f_100%)] p-10 text-white lg:flex">
+      <aside className="relative hidden w-[44%] max-w-[640px] flex-col justify-between overflow-hidden bg-[#0e1525] p-10 text-white lg:flex">
         <CrossPattern className="opacity-[0.06]" />
-        <div aria-hidden className="pointer-events-none absolute -bottom-40 -right-40 h-[420px] w-[420px] rounded-full bg-primary-400/25 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 h-[300px] w-[300px] rounded-full bg-accent-500/20 blur-3xl" />
         <PulseLine className="absolute inset-x-0 bottom-24 h-20 w-full text-primary-300/30" />
 
         <div className="relative flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-primary-300 to-primary-600 shadow-[0_4px_14px_-2px_rgb(67_193_183/0.6)]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-600">
             <span aria-hidden className="text-[17px] font-bold leading-none">℞</span>
           </span>
           <span className="text-[15px] font-semibold tracking-tight">Prescription MS</span>
@@ -118,7 +116,7 @@ export default function LoginPage() {
         <div className="w-full max-w-[380px]">
           {/* Phones and tablets hide the brand panel, so the mark sits above the form */}
           <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-primary-400 to-primary-700 text-white">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-600 text-white">
               <span aria-hidden className="text-[17px] font-bold leading-none">℞</span>
             </span>
             <span className="text-[15px] font-semibold tracking-tight text-slate-900 dark:text-slate-50">Prescription MS</span>

@@ -175,11 +175,11 @@ export function TodayClient({
       </div>
 
       <div className={`grid grid-cols-2 gap-3 ${showMoney ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
-        {stat("Waiting", count("Pending") + count("Confirmed"), "text-amber-700 dark:text-amber-300")}
+        {stat("Waiting", count("Pending") + count("Confirmed"), count("Pending") + count("Confirmed") > 0 ? "text-amber-700 dark:text-amber-300" : "text-slate-900 dark:text-slate-50")}
         {stat("With doctor", count("InProgress"), "text-primary-700 dark:text-primary-300")}
         {stat("Done", count("Completed"), "text-emerald-700 dark:text-emerald-300")}
         {stat("Cancelled", count("Cancelled"), "text-slate-500")}
-        {showMoney && <div className="col-span-2 grid lg:col-span-1">{stat("Collected today", formatCurrency(collected), "text-emerald-700 dark:text-emerald-300")}</div>}
+        {showMoney && <div className="col-span-2 grid lg:col-span-1">{stat("Collected today", formatCurrency(collected), "text-slate-900 dark:text-slate-50")}</div>}
       </div>
 
       <div className="card flex flex-wrap items-center gap-3">
@@ -251,7 +251,7 @@ export function TodayClient({
                   )}
                   {(r.patientDue > 0 || (showMoney && (r.collectedToday > 0 || r.visitDue > 0))) && (
                     <p className="mt-1 flex flex-wrap gap-2 text-[12px]">
-                      {showMoney && r.collectedToday > 0 && <span className="text-emerald-700 dark:text-emerald-300">Paid {formatCurrency(r.collectedToday)}</span>}
+                      {showMoney && r.collectedToday > 0 && <span className="text-slate-900 dark:text-slate-50">Paid {formatCurrency(r.collectedToday)}</span>}
                       {showMoney && r.visitDue > 0 && <span className="text-red-500">Visit due {formatCurrency(r.visitDue)}</span>}
                       {r.patientDue > 0 && <span className="badge badge-danger">Due {formatCurrency(r.patientDue)}</span>}
                     </p>
@@ -298,7 +298,7 @@ export function TodayClient({
                         <Link href={`/dashboard/patients/${r.patientId}`} className="font-medium text-slate-900 hover:underline dark:text-slate-100">
                           {r.patientName}
                         </Link>
-                        <span className="font-mono text-[11px] text-slate-400">PIDN-{r.patientNo}</span>
+                        <span className="font-mono text-[11px] font-medium tabular-nums text-slate-600 dark:text-slate-400">PIDN-{r.patientNo}</span>
                         <span className={visitTypeBadge(r.visitType)}>{visitTypeLabel(r.visitType)}</span>
                         {r.patientDue > 0 && (
                           <span className="badge badge-danger whitespace-nowrap" title="Total unpaid amount of this patient">
@@ -318,7 +318,7 @@ export function TodayClient({
                     </td>
                     {showMoney && (
                       <td className="text-right">
-                        <span className={r.collectedToday > 0 ? "font-medium text-emerald-700 dark:text-emerald-300" : "text-slate-400"}>
+                        <span className={r.collectedToday > 0 ? "font-medium text-slate-900 dark:text-slate-50" : "text-slate-400"}>
                           {formatCurrency(r.collectedToday)}
                         </span>
                         {r.visitDue > 0 && <span className="block text-[11px] text-red-500">visit due {formatCurrency(r.visitDue)}</span>}

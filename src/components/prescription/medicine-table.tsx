@@ -216,7 +216,7 @@ export function MedicineTable({
                 className={clsx(
                   "align-top text-slate-800 dark:text-slate-100",
                   editing === i && "bg-amber-50 dark:bg-amber-500/10",
-                  dragOver === i && dragFrom !== null && dragFrom !== i && "shadow-[inset_0_2px_0_0_#0c857f]",
+                  dragOver === i && dragFrom !== null && dragFrom !== i && "shadow-[inset_0_2px_0_0_#2c5dcb]",
                   dragFrom === i && "opacity-40"
                 )}
               >

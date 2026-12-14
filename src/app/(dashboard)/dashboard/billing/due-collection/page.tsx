@@ -340,7 +340,7 @@ export default function DueCollectionPage() {
         {selectedPatient && ledgerInfo && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Financial Summary */}
-            <div className="bg-gradient-to-br from-primary-50 to-primary-100 dark:from-primary-950 dark:to-slate-900 rounded-lg p-4 border border-primary-200 dark:border-slate-800">
+            <div className="card p-4">
               <div className="flex justify-between items-start mb-3">
                 <h3 className="font-semibold text-primary-900 dark:text-slate-200">Financial Summary</h3>
                 <div className="flex gap-2">
