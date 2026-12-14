@@ -5,6 +5,7 @@ import Link from "next/link";
 import { featureOfPath } from "@/lib/license-stage";
 import { canUse, PAGE_AREA } from "@/lib/platform-roles";
 import { usePathname } from "next/navigation";
+import { useShortcutKeys } from "@/components/keyboard-shortcuts";
 import {
   LayoutDashboard,
   Users,
@@ -187,6 +188,7 @@ const allowed = (roles: string[] | undefined, userType: string) =>
   userType === "superadmin" ? !!roles?.includes("superadmin") : !roles || roles.includes(userType);
 
 export function Sidebar({ userType, features = null, platformRole = null, collapsed, onMenuItemClick }: SidebarProps) {
+  const keys = useShortcutKeys();
   const pathname = usePathname();
 
   const sections = useMemo(
@@ -243,25 +245,25 @@ export function Sidebar({ userType, features = null, platformRole = null, collap
 
   const itemBase =
     "group/item relative flex w-full items-center gap-3 rounded-xl px-3.5 h-10 text-[14px] font-medium transition-colors duration-150";
-  const itemIdle = "text-[#B9D3D2] hover:bg-white/[0.07] hover:text-white";
-  const itemActive = "bg-gradient-to-r from-[#2DD4BF]/[0.22] to-[#2DD4BF]/[0.06] text-white shadow-[inset_3px_0_0_#2DD4BF]";
+  const itemIdle = "text-[#B4BDCC] hover:bg-white/[0.06] hover:text-white";
+  const itemActive = "bg-white/[0.08] text-white";
 
   return (
     <aside
       aria-label="Main navigation"
-      className={`sidebar-scroll fixed left-0 top-0 z-40 flex h-full flex-col border-r border-sidebar-border bg-sidebar bg-[linear-gradient(180deg,#06262B_0%,#0A3A40_60%,#0C4A4C_100%)] text-slate-300 transition-[width] duration-200 ease-out ${
+      className={`sidebar-scroll fixed left-0 top-0 z-40 flex h-full flex-col border-r border-sidebar-border bg-sidebar text-slate-300 transition-[width] duration-200 ease-out ${
         collapsed ? "w-[72px] overflow-visible" : "w-[256px] overflow-x-hidden"
       }`}
     >
       {/* Brand */}
       <div className="flex h-[56px] flex-shrink-0 items-center gap-3 border-b border-sidebar-border px-4">
-        <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#2DD4BF] to-[#0F766E] text-white shadow-[0_8px_18px_-6px_rgb(45_212_191/0.6)]">
+        <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-primary-600 text-white ring-1 ring-inset ring-white/15">
           <RxMark />
         </div>
         {!collapsed && (
           <div className="min-w-0 leading-tight">
             <p className="truncate font-display text-[16px] font-bold tracking-tight text-white">e-Prescription</p>
-            <p className="truncate text-[11.5px] text-[#8FB5B4]">Medical Clinic</p>
+            <p className="truncate text-[11.5px] text-sidebar-muted">Medical Clinic</p>
           </div>
         )}
       </div>
@@ -274,7 +276,7 @@ export function Sidebar({ userType, features = null, platformRole = null, collap
             {collapsed ? (
               sIdx > 0 && <div className="mx-2 mb-3 border-t border-sidebar-border" aria-hidden />
             ) : (
-              <p className="mb-1.5 px-3.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#7FA9A8]">
+              <p className="mb-1.5 px-3.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#7D889C]">
                 {section.label}
               </p>
             )}
@@ -352,12 +354,12 @@ export function Sidebar({ userType, features = null, platformRole = null, collap
                                 aria-current={active ? "page" : undefined}
                                 className={`relative flex h-9 items-center rounded-[10px] px-3 text-[13.5px] transition-colors duration-150 ${
                                   active
-                                    ? "bg-[#2DD4BF]/[0.14] font-medium text-white"
-                                    : "text-[#9FC2C1] hover:bg-white/[0.07] hover:text-white"
+                                    ? "bg-white/[0.06] font-medium text-white"
+                                    : "text-[#A3ADBE] hover:bg-white/[0.06] hover:text-white"
                                 }`}
                               >
                                 {active && (
-                                  <span aria-hidden className="absolute -left-[10.5px] top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full bg-[#2DD4BF]" />
+                                  <span aria-hidden className="absolute -left-[10.5px] top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full bg-primary-400" />
                                 )}
                                 <span className="truncate">{child.title}</span>
                               </Link>
@@ -408,14 +410,14 @@ export function Sidebar({ userType, features = null, platformRole = null, collap
         <div className="flex-shrink-0 border-t border-sidebar-border px-4 py-3">
           <dl className="space-y-1 text-[11px] text-sidebar-muted">
             {[
-              ["New patient", "N"],
-              ["New appointment", "A"],
-              ["Find patient", "K"],
+              ["New patient", `${keys.alt}N`],
+              ["New appointment", `${keys.alt}A`],
+              ["Find patient", `${keys.mod}K`],
             ].map(([label, key]) => (
               <div key={key} className="flex items-center justify-between">
                 <dt>{label}</dt>
                 <dd>
-                  <kbd className="rounded border border-sidebar-border px-1 font-sans text-[10px] text-slate-300">⌘{key}</kbd>
+                  <kbd className="rounded border border-sidebar-border px-1 font-sans text-[10px] text-slate-300">{key}</kbd>
                 </dd>
               </div>
             ))}
@@ -442,7 +444,7 @@ function ActiveBar() {
   return (
     <span
       aria-hidden
-      className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-[#2DD4BF] shadow-[0_0_8px_rgb(45_212_191/0.8)]"
+      className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-primary-400"
     />
   );
 }

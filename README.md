@@ -80,7 +80,7 @@ The dashboard shows:
 
 ### 3. Patients
 
-**Add Patient** (`Ctrl+N`)
+**Add Patient** (`Alt+N`, `⌥N` on a Mac)
 - Enter name (required), phone, email, gender, age or date of birth, blood group, address, occupation
 - Age can be entered as a number (e.g., 30) or as a date of birth — both work
 
@@ -96,7 +96,7 @@ The dashboard shows:
 
 ### 4. Appointments
 
-**Add Appointment** (`Ctrl+A`)
+**Add Appointment** (`Alt+A`, `⌥A` on a Mac)
 - Select patient, doctor, date/time
 - Chamber is automatically set to your active chamber
 
@@ -208,11 +208,10 @@ The dashboard shows:
 
 | Shortcut | Action |
 |----------|--------|
-| `Ctrl+N` | New Patient |
-| `Ctrl+A` | New Appointment |
-| `Ctrl+P` | Print |
-| `Ctrl+K` | Search |
-| `Ctrl+D` | Go to Dashboard |
+| `Alt+N` (`⌥N` on a Mac) | New Patient |
+| `Alt+A` (`⌥A` on a Mac) | New Appointment |
+| `Ctrl+P` | Print (the browser's own) |
+| `Ctrl+K` (`⌘K` on a Mac) | Find patient |
 
 ---
 

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Building2, ChevronDown, ChevronUp } from "lucide-react";
 import { taka } from "@/components/dashboard/amounts";
+import { useConfirm } from "@/components/confirm-dialog";
 import type { BranchComparison } from "@/lib/branch-comparison";
 
 /**
@@ -14,11 +15,20 @@ export function BranchesPanel({ data, showExpenses = true }: { data: BranchCompa
   const router = useRouter();
   const [open, setOpen] = useState<number | null>(null);
   const [saving, setSaving] = useState<number | null>(null);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<{ id: number; text: string } | null>(null);
+  const { confirm } = useConfirm();
 
   const assign = async (chamberId: number, ownerId: string) => {
+    const branch = data.branches.find((b) => b.id === chamberId);
+    const owner = data.owners.find((o) => String(o.id) === ownerId)?.name;
+    const ok = await confirm({
+      title: "Change the branch owner?",
+      message: owner ? `${owner} will own ${branch?.name}.` : `${branch?.name} will have no owner.`,
+      confirmLabel: "Change owner",
+    });
+    if (!ok) return;
     setSaving(chamberId);
-    setError("");
+    setError(null);
     const res = await fetch(`/api/chambers/${chamberId}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
@@ -26,7 +36,7 @@ export function BranchesPanel({ data, showExpenses = true }: { data: BranchCompa
     });
     setSaving(null);
     if (!res.ok) {
-      setError((await res.json().catch(() => null))?.error || "Could not change the owner");
+      setError({ id: chamberId, text: (await res.json().catch(() => null))?.error || "Could not change the owner" });
       return;
     }
     router.refresh();
@@ -54,7 +64,6 @@ export function BranchesPanel({ data, showExpenses = true }: { data: BranchCompa
             </>}
         </p>
       </div>
-      {error && <p className="mb-3 px-1 text-sm text-red-600">{error}</p>}
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-4">
         {data.branches.map((b) => {
           const net = b.collectedMonth - b.expensesMonth;
@@ -62,7 +71,7 @@ export function BranchesPanel({ data, showExpenses = true }: { data: BranchCompa
           return (
             <div key={b.id} className="card px-4 py-3.5">
               <div className="flex items-center gap-3">
-                <span className="flex h-8 w-8 flex-none items-center justify-center rounded-[10px] bg-primary-50 text-primary-800 dark:bg-primary-500/10 dark:text-primary-300">
+                <span className="flex h-8 w-8 flex-none items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
                   <Building2 size={16} aria-hidden />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -86,30 +95,33 @@ export function BranchesPanel({ data, showExpenses = true }: { data: BranchCompa
                   ) : (
                     <p className="text-[12px] text-slate-500 dark:text-slate-400">Owner · {b.ownerName || "No owner"}</p>
                   )}
+                  {error?.id === b.id && (
+                    <p role="alert" className="mt-1 text-[12px] text-red-700 dark:text-red-300">{error.text}</p>
+                  )}
                 </div>
                 <span className="whitespace-nowrap rounded-full bg-slate-100 px-2.5 py-1 text-[12px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                   {b.patientsToday} today
                 </span>
               </div>
-              <dl className={`mt-3 grid gap-3 ${showExpenses ? "grid-cols-3" : "grid-cols-2"}`}>
+              <dl className={`mt-3 grid gap-3 [&>div]:min-w-0 ${showExpenses ? "grid-cols-3" : "grid-cols-2"}`}>
                 <div>
                   <dt className="text-[12px] text-slate-500 dark:text-slate-400">Collected</dt>
-                  <dd className="font-display text-[16px] font-bold text-slate-900 tabular dark:text-slate-50">{taka(b.collectedMonth)}</dd>
+                  <dd className="truncate font-display text-[16px] font-bold text-slate-900 tabular dark:text-slate-50">{taka(b.collectedMonth)}</dd>
                   <dd className="text-[11px] text-slate-500 dark:text-slate-400">today {taka(b.collectedToday)}</dd>
                 </div>
                 {showExpenses && (
                   <div>
                     <dt className="text-[12px] text-slate-500 dark:text-slate-400">Expenses</dt>
-                    <dd className="font-display text-[16px] font-bold text-slate-900 tabular dark:text-slate-50">{taka(b.expensesMonth)}</dd>
+                    <dd className="truncate font-display text-[16px] font-bold text-slate-900 tabular dark:text-slate-50">{taka(b.expensesMonth)}</dd>
                     <dd className={`text-[11px] ${net >= 0 ? "text-slate-500 dark:text-slate-400" : "text-red-600"}`}>net {taka(net)}</dd>
                   </div>
                 )}
                 <div>
                   <dt className="text-[12px] text-slate-500 dark:text-slate-400">Dues</dt>
-                  <dd className={`font-display text-[16px] font-bold tabular ${b.outstanding > 0 ? "text-red-700 dark:text-red-300" : "text-slate-900 dark:text-slate-50"}`}>{taka(b.outstanding)}</dd>
+                  <dd className={`truncate font-display text-[16px] font-bold tabular ${b.outstanding > 0 ? "text-red-700 dark:text-red-300" : "text-slate-900 dark:text-slate-50"}`}>{taka(b.outstanding)}</dd>
                 </div>
               </dl>
-              {several && (
+              {several && allCollected > 0 && (
                 <div className="mt-2.5 flex items-center gap-2.5">
                   <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                     <div className="h-full rounded-full bg-gradient-to-r from-primary-400 to-primary-700" style={{ width: `${share}%` }} />

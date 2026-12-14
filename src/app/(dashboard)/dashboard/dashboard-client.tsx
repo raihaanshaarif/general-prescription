@@ -116,11 +116,11 @@ export interface DashboardData {
 const STATUS_PILL: Record<string, string> = {
   Pending: "bg-amber-50 text-amber-800 dark:bg-amber-500/10 dark:text-amber-300",
   Confirmed: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
-  InProgress: "bg-primary-700 text-white",
-  Completed: "bg-primary-50 text-primary-800 dark:bg-primary-500/10 dark:text-primary-300",
+  InProgress: "bg-primary-600 text-white",
+  Completed: "bg-emerald-50 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300",
   Cancelled: "bg-red-50 text-red-700 line-through dark:bg-red-500/10 dark:text-red-300",
 };
-const STATUS_LABEL: Record<string, string> = { InProgress: "With doctor" };
+const STATUS_LABEL: Record<string, string> = { InProgress: "With the doctor" };
 /** Initials tiles stay neutral: red and amber are kept for status */
 const AVATAR = "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300";
 
@@ -217,17 +217,16 @@ export function DashboardClient({
     <AmountsHidden.Provider value={hideAmounts}>
     <div className="space-y-4 stagger-fade-up">
       {/* ─── Hero ─── */}
-      <section aria-label="Today" className="hero-banner !rounded-2xl !px-4 !py-3">
-        <ClinicOutline className="pointer-events-none absolute -right-4 -top-8 h-40 w-40 text-white/[0.12]" />
+      <section aria-label="Today" className="hero-banner !px-4 !py-3.5">
         <div className="relative flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <div className="min-w-0">
-            <h1 className="font-display text-[18px] font-extrabold leading-tight tracking-tight text-white" suppressHydrationWarning>
+            <h1 className="font-display text-[18px] font-extrabold leading-tight tracking-tight text-slate-900 dark:text-slate-50" suppressHydrationWarning>
               {greeting(today.getHours())}
               {firstName ? `, ${firstName}` : ""}
             </h1>
-            <p className="text-[12.5px] text-white" suppressHydrationWarning>
-              <span className="font-semibold text-white">{formattedDate}</span> · {subtitle}
-              {updatedAt && <span className="text-white/90"> Updated {formatTime(updatedAt.toISOString())}.</span>}
+            <p className="text-[12.5px] text-slate-500 dark:text-slate-400" suppressHydrationWarning>
+              <span className="font-semibold text-slate-700 dark:text-slate-200">{formattedDate}</span> · {subtitle}
+              {updatedAt && <span> Updated {formatTime(updatedAt.toISOString())}.</span>}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -238,30 +237,30 @@ export function DashboardClient({
                 aria-pressed={hideAmounts}
                 aria-label={hideAmounts ? "Show amounts" : "Hide amounts"}
                 title={hideAmounts ? "Amounts are hidden. Click to show them." : "Hide amounts: blur the money figures on this page"}
-                className="btn-on-dark !h-10 !w-10 sm:!h-8 sm:!w-8 !rounded-lg !px-0"
+                className="btn-secondary !h-10 !w-10 sm:!h-8 sm:!w-8 !rounded-lg !px-0"
               >
                 {/* Icon only, so the banner's buttons stay on one row */}
                 {hideAmounts ? <EyeOff size={15} aria-hidden /> : <Eye size={15} aria-hidden />}
               </button>
             )}
             {finance && (
-              <Link href="/dashboard/billing/due-collection" className="btn-on-dark !h-10 sm:!h-8 !rounded-lg !px-3 !text-[12.5px]">
+              <Link href="/dashboard/billing/due-collection" className="btn-secondary !h-10 sm:!h-8 !rounded-lg !px-3 !text-[12.5px]">
                 <Wallet size={14} aria-hidden />
                 Collect payment
               </Link>
             )}
-            <Link href="/dashboard/appointments/add" className="btn-on-dark !h-10 sm:!h-8 !rounded-lg !px-3 !text-[12.5px]">
+            <Link href="/dashboard/appointments/add" className="btn-secondary !h-10 sm:!h-8 !rounded-lg !px-3 !text-[12.5px]">
               <Plus size={14} aria-hidden />
               New appointment
             </Link>
-            <Link href="/dashboard/patients/add" className="btn-on-dark-solid !h-10 sm:!h-8 !rounded-lg !px-3 !text-[12.5px]">
+            <Link href="/dashboard/patients/add" className="btn-primary !h-10 sm:!h-8 !rounded-lg !px-3 !text-[12.5px]">
               <UserPlus size={14} aria-hidden />
               New patient
             </Link>
           </div>
         </div>
 
-        <div className="relative mt-2.5 grid grid-cols-2 gap-2 lg:grid-cols-4">
+        <div className="relative mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
           <HeroStat
             href="/dashboard/appointments/today"
             label="Patients today"
@@ -292,7 +291,7 @@ export function DashboardClient({
               href={orBilling("/dashboard/reports/patient-due")}
               label="Outstanding dues"
               value={taka(finance.outstanding)}
-              note={finance.patientsOwing === 0 ? "All settled" : `${finance.patientsOwing} patient${finance.patientsOwing === 1 ? "" : "s"} owe`}
+              note={finance.patientsOwing === 0 ? (finance.totalBilled > 0 ? "All settled" : "No bills yet") : `${finance.patientsOwing} patient${finance.patientsOwing === 1 ? "" : "s"} owe`}
             />
           )}
           <HeroStat
@@ -332,7 +331,7 @@ export function DashboardClient({
                   aria-valuemax={100}
                   aria-label="Patients seen today"
                 >
-                  <div className="h-full rounded-full bg-gradient-to-r from-primary-400 to-primary-700" style={{ width: `${seenPct}%` }} />
+                  <div className="h-full rounded-full bg-primary-600" style={{ width: `${seenPct}%` }} />
                 </div>
                 <span className="whitespace-nowrap text-[13px] font-semibold text-primary-700 dark:text-primary-300">
                   {data.today.completed} of {expectedToday} seen
@@ -349,12 +348,12 @@ export function DashboardClient({
               icon={<CalendarCheck size={20} />}
               title="No appointments today"
               body="Walk-in patients can be booked straight away."
-              action={{ href: "/dashboard/appointments/add", label: "Book appointment" }}
+              action={{ href: "/dashboard/appointments/add", label: "New appointment" }}
             />
           ) : (
             <div className="max-h-[400px] overflow-auto">
               <ul className="min-w-[640px]">
-                {data.queue.map((apt, i) => {
+                {data.queue.map((apt) => {
                   const isNext = data.nextPatient?.id === apt.id;
                   const inChair = apt.status === "InProgress";
                   return (
@@ -391,13 +390,22 @@ export function DashboardClient({
                           <span className="font-mono">PIDN-{apt.patientNo}</span>
                           <span aria-hidden>·</span>
                           <span className={visitTypeBadge(apt.visitType)}>{visitTypeLabel(apt.visitType)}</span>
-                          <span aria-hidden className="hidden xl:inline">·</span>
-                          <span className="hidden truncate xl:inline">{apt.doctorName}</span>
+                          <span aria-hidden>·</span>
+                          <span className="truncate">{apt.doctorName}</span>
                         </p>
                       </div>
                       <div className="flex min-w-0 flex-[1.4] items-center gap-2">
                         <span className="truncate text-[13px] text-slate-600 dark:text-slate-300">{apt.procedure || "—"}</span>
                       </div>
+                      {apt.patientPhone ? (
+                        <a
+                          href={`tel:${apt.patientPhone}`}
+                          aria-label={`Call ${apt.patientName}`}
+                          className="btn-ghost btn-icon flex-none lg:hidden"
+                        >
+                          <Phone size={15} aria-hidden />
+                        </a>
+                      ) : null}
                       {apt.patientPhone ? (
                         <a
                           href={`tel:${apt.patientPhone}`}
@@ -416,6 +424,11 @@ export function DashboardClient({
                   );
                 })}
               </ul>
+              {data.today.total > data.queue.length && (
+                <Link href="/dashboard/appointments/today" className="link block border-t border-slate-100 px-4 py-2.5 text-[12.5px] dark:border-slate-800">
+                  {data.today.total - data.queue.length} more today · Open today&apos;s list
+                </Link>
+              )}
             </div>
           )}
         </section>
@@ -428,10 +441,10 @@ export function DashboardClient({
         <div className="card flex flex-col overflow-hidden p-0">
           <PanelHeader title="Follow-ups due" subtitle="Recalls without a booked visit" href="/dashboard/appointments/next-visit" linkLabel="View all" />
           {data.followUps.length === 0 ? (
-            <EmptyPanel icon={<BellRing size={20} />} title="No calls to make" body="Every recall in the last 30 days is booked." />
+            <EmptyPanel icon={<BellRing size={20} />} title="No calls to make" body="No recall from the last 30 days is waiting for a booking." />
           ) : (
             <ul className="flex-1">
-              {data.followUps.map((f, i) => (
+              {data.followUps.map((f) => (
                 <li key={f.appointmentId} className="flex items-center gap-3.5 border-t border-slate-100 px-4 py-2 dark:border-slate-800">
                   <span
                     className={`flex h-8 w-8 flex-none items-center justify-center rounded-[10px] font-display text-[12px] font-bold ${
@@ -487,10 +500,10 @@ export function DashboardClient({
                       className="group flex items-center gap-3.5 border-t border-slate-100 px-4 py-2 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/40"
                     >
                       <div
-                        className="flex h-9 w-9 flex-none flex-col items-center justify-center rounded-xl bg-primary-50 leading-none dark:bg-primary-500/10"
+                        className="flex h-9 w-9 flex-none flex-col items-center justify-center rounded-lg border border-slate-200 bg-slate-50 leading-none dark:border-slate-700 dark:bg-slate-800"
                         suppressHydrationWarning
                       >
-                        <span className="text-[9px] font-bold uppercase text-primary-700 dark:text-primary-300">{d.toLocaleDateString("en-GB", { weekday: "short" })}</span>
+                        <span className="text-[11px] font-bold uppercase text-primary-700 dark:text-primary-300">{d.toLocaleDateString("en-GB", { weekday: "short" })}</span>
                         <span className="mt-0.5 font-display text-[15px] font-bold text-slate-900 dark:text-slate-100">{d.getDate()}</span>
                       </div>
                       <div className="min-w-0 flex-1">
@@ -522,7 +535,7 @@ export function DashboardClient({
               linkLabel="Due report"
             />
             {finance.topDues.length === 0 ? (
-              <EmptyPanel icon={<Wallet size={20} />} title="No dues" body="Every bill is settled." />
+              <EmptyPanel icon={<Wallet size={20} />} title="No dues" body={finance.totalBilled > 0 ? "Every bill is paid in full." : "No bills yet."} />
             ) : (
               <ul className="flex-1">
                 {finance.topDues.map((d) => (
@@ -596,7 +609,7 @@ export function DashboardClient({
               linkLabel="Stock list"
             />
             {finance.lowStock.length === 0 ? (
-              <EmptyPanel icon={<Package size={20} />} title="Stock is healthy" body="No item is running low." />
+              <EmptyPanel icon={<Package size={20} />} title="Nothing running low" body="No stock item is at 5 or fewer." />
             ) : (
               <ul className="flex-1 space-y-2.5 px-4 pb-1">
                 {finance.lowStock.map((item) => {
@@ -645,16 +658,7 @@ export function DashboardClient({
               value={data.patients.newThisMonth.toLocaleString("en-IN")}
               delta={change(data.patients.newThisMonth, data.patients.newLastMonthToDate)}
             />
-            <PatientFigure label="New today" value={String(data.today.newPatients)} />
-            <PatientFigure label="Returning today" value={String(data.today.returningPatients)} />
           </dl>
-          {!finance && data.pendingConfirmations > 0 && (
-            <div className="border-t border-slate-100 px-4 py-2 text-[12px] dark:border-slate-800">
-              <Link href="/dashboard/appointments" className="link">
-                {data.pendingConfirmations} appointment{data.pendingConfirmations === 1 ? "" : "s"} awaiting confirmation
-              </Link>
-            </div>
-          )}
         </div>
       </section>
 
@@ -692,23 +696,23 @@ function FocusCard({ data, canWrite }: { data: DashboardData; canWrite: boolean 
 
   return (
     <section aria-labelledby="focus-heading" className="card flex min-w-0 flex-[1_1_340px] flex-col overflow-hidden p-0">
-      <div className="border-b border-primary-100 bg-gradient-to-br from-primary-50 to-white px-4 py-3.5 dark:border-slate-800 dark:from-primary-500/10 dark:to-slate-900">
+      <div className="border-b border-slate-200 bg-slate-50 px-4 py-3.5 dark:border-slate-800 dark:bg-slate-800/40">
         <div className="flex items-center justify-between gap-2.5">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold ${
-              inChair ? "bg-primary-700 text-white" : "bg-white text-slate-700 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-700"
+              inChair ? "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300" : "bg-white text-slate-700 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-700"
             }`}
           >
-            <span className={`h-[7px] w-[7px] rounded-full ${inChair ? "bg-emerald-300 dot-pulse" : "bg-slate-400"}`} aria-hidden />
+            <span className={`h-[7px] w-[7px] rounded-full ${inChair ? "bg-emerald-500 dot-pulse" : "bg-slate-400"}`} aria-hidden />
             {inChair ? "With the doctor" : "Next patient"}
           </span>
-          <span className="text-[12px] font-semibold text-primary-900 dark:text-primary-200" suppressHydrationWarning>
+          <span className="text-[12px] font-medium text-slate-600 dark:text-slate-300" suppressHydrationWarning>
             {formatTime(row.datetime)} · {row.doctorName}
           </span>
         </div>
         <div className="mt-3 flex items-center gap-3">
-          <span className="relative flex h-14 w-14 flex-none items-center justify-center rounded-full border-[3px] border-primary-200 bg-white dark:border-primary-500/30 dark:bg-slate-900">
-            <ClinicOutline className="h-7 w-7 text-primary-700 dark:text-primary-300" fill="currentColor" fillOpacity={0.08} />
+          <span className="relative flex h-14 w-14 flex-none items-center justify-center rounded-full border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
+            <ClinicOutline className="h-7 w-7 text-slate-500 dark:text-slate-400" fill="currentColor" fillOpacity={0.06} />
           </span>
           <div className="min-w-0">
             <h2 id="focus-heading" className="truncate font-display text-[16px] font-bold text-slate-900 dark:text-slate-50">
@@ -718,7 +722,7 @@ function FocusCard({ data, canWrite }: { data: DashboardData; canWrite: boolean 
             </h2>
             <p className="card-subtitle">{who.join(" · ")}</p>
             {row.procedure && (
-              <p className="mt-1 text-[12.5px] font-semibold text-primary-900 dark:text-primary-200">
+              <p className="mt-1 text-[12.5px] font-semibold text-slate-700 dark:text-slate-200">
                 {row.procedure}
               </p>
             )}
@@ -816,9 +820,9 @@ function FinanceSection({ finance, incomeHref }: { finance: NonNullable<Dashboar
   }, [series]);
 
   const methods = [
-    { label: "Cash", value: finance.methods.cash, color: "#0B4F52" },
-    { label: "bKash / Nagad", value: finance.methods.mobile, color: "#14B8A6" },
-    { label: "Card / POS", value: finance.methods.card, color: "#A7E8DD" },
+    { label: "Cash", value: finance.methods.cash, color: "#2449A6" },
+    { label: "bKash / Nagad", value: finance.methods.mobile, color: "#18A08D" },
+    { label: "Card / POS", value: finance.methods.card, color: "#9BBCF6" },
   ];
   const methodTotal = methods.reduce((n, m) => n + m.value, 0);
   let offset = 0;
@@ -889,12 +893,12 @@ function FinanceSection({ finance, incomeHref }: { finance: NonNullable<Dashboar
             >
               <defs>
                 <linearGradient id="collections-area" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#14B8A6" stopOpacity=".35" />
-                  <stop offset="1" stopColor="#14B8A6" stopOpacity="0" />
+                  <stop offset="0" stopColor="#4378E6" stopOpacity=".18" />
+                  <stop offset="1" stopColor="#4378E6" stopOpacity="0" />
                 </linearGradient>
               </defs>
               <path d={chart.area} fill="url(#collections-area)" />
-              <path d={chart.line} fill="none" stroke="#0F766E" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+              <path d={chart.line} fill="none" stroke="#2C5DCB" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
             </svg>
             {chart.total === 0 && (
               <p className="absolute inset-0 flex items-center justify-center text-[12.5px] text-slate-500 dark:text-slate-400">
@@ -976,19 +980,19 @@ function HeroStat({ href, label, value, note }: { href: string; label: string; v
   return (
     <Link
       href={href}
-      className="min-w-0 rounded-xl border border-white/20 bg-black/[0.12] px-3 py-1.5 transition-colors hover:bg-black/[0.2]"
+      className="min-w-0 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 transition-colors hover:border-slate-300 hover:bg-white dark:border-slate-800 dark:bg-slate-800/40 dark:hover:bg-slate-800"
     >
-      <span className="block truncate text-[12px] text-white">{label}</span>
+      <span className="block truncate text-[12px] font-medium text-slate-500 dark:text-slate-400">{label}</span>
       <span className="flex min-w-0 items-baseline gap-2">
-        <span className="font-display text-[17px] font-bold leading-snug text-white tabular">{value}</span>
-        <span className="truncate text-[12px] text-white/90">{note}</span>
+        <span className="font-display text-[18px] font-bold leading-snug text-slate-900 tabular dark:text-slate-50">{value}</span>
+        <span className="truncate text-[12px] text-slate-500 dark:text-slate-400">{note}</span>
       </span>
     </Link>
   );
 }
 
 function Bar({ pct, tone = "primary", className = "" }: { pct: number; tone?: "primary" | "warning" | "danger"; className?: string }) {
-  const fill = tone === "danger" ? "bg-red-600" : tone === "warning" ? "bg-amber-500" : "bg-gradient-to-r from-primary-400 to-primary-700";
+  const fill = tone === "danger" ? "bg-red-600" : tone === "warning" ? "bg-amber-500" : "bg-primary-600";
   return (
     <div className={`h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800 ${className}`}>
       <div className={`h-full rounded-full ${fill}`} style={{ width: `${Math.min(100, Math.max(0, pct))}%` }} />
@@ -1063,7 +1067,7 @@ function EmptyPanel({
 }) {
   return (
     <div className="flex flex-wrap items-center gap-3 px-4 pb-4 pt-1">
-      <div className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-primary-50 text-primary-600 dark:bg-primary-500/10 dark:text-primary-300">{icon}</div>
+      <div className="flex h-9 w-9 flex-none items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">{icon}</div>
       {/* Wide enough to read: on a phone the action drops below instead of squeezing it */}
       <div className="min-w-[12rem] flex-1">
         <p className="text-[13.5px] font-semibold text-slate-900 dark:text-slate-100">{title}</p>

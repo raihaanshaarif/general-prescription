@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { AlertCircle, RefreshCw } from "lucide-react";
 
 export default function DashboardError({
@@ -10,6 +11,7 @@ export default function DashboardError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const onDashboard = usePathname() === "/dashboard";
   useEffect(() => {
     console.error("Dashboard error:", error);
   }, [error]);
@@ -21,18 +23,19 @@ export default function DashboardError({
           <AlertCircle size={28} className="text-red-500" />
         </div>
         <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-2">
-          Something went wrong
+          This page didn&apos;t load
         </h2>
         <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">
-          {error.message || "An unexpected error occurred. Please try again."}
+          Nothing you saved is lost. Try again, or carry on from another page.
         </p>
         <div className="flex gap-3 justify-center">
           <button onClick={reset} className="btn-primary">
             <RefreshCw size={15} />
-            Try Again
+            Try again
           </button>
-          <a href="/dashboard" className="btn-secondary">
-            Go to Dashboard
+          {/* On the dashboard itself, offer a page that does not depend on it */}
+          <a href={onDashboard ? "/dashboard/appointments/today" : "/dashboard"} className="btn-secondary">
+            {onDashboard ? "Open today’s appointments" : "Go to the dashboard"}
           </a>
         </div>
         {error.digest && (

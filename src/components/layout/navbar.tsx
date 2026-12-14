@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { signOut } from "next-auth/react";
+import { useShortcutKeys } from "@/components/keyboard-shortcuts";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import {
@@ -38,7 +39,7 @@ interface NavbarProps {
 }
 
 const iconButton =
-  "inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E1EBEB] bg-white text-slate-600 transition-colors duration-150 hover:border-primary-200 hover:bg-primary-50 hover:text-primary-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white";
+  "inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors duration-150 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white";
 
 export function Navbar({
   user,
@@ -48,6 +49,7 @@ export function Navbar({
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const pathname = usePathname();
+  const keys = useShortcutKeys();
   const menuRef = useRef<HTMLDivElement>(null);
 
   // Restore fullscreen state from localStorage on mount
@@ -151,22 +153,22 @@ export function Navbar({
 
       {/* Right: Actions */}
       <div className="flex items-center gap-1">
-        {/* Find patient (⌘K) */}
+        {/* Find patient (Ctrl/Cmd+K) */}
         <Link
           href="/dashboard/patients?find=1"
           data-search-trigger
-          className="mr-1 hidden h-10 w-56 items-center 2xl:w-72 gap-2.5 rounded-xl border border-[#E1EBEB] bg-[#F6FAFA] px-3.5 text-[13.5px] text-slate-500 transition-colors duration-150 hover:border-slate-300 hover:bg-white dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400 dark:hover:bg-slate-800 lg:flex"
+          className="mr-1 hidden h-10 w-56 items-center 2xl:w-72 gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5 text-[13.5px] text-slate-600 transition-colors duration-150 hover:border-slate-300 hover:bg-white dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400 dark:hover:bg-slate-800 lg:flex"
         >
           <Search size={14} aria-hidden />
           <span className="flex-1 truncate whitespace-nowrap">Find patient by name, ID or phone</span>
-          <kbd className="kbd">⌘K</kbd>
+          <kbd className="kbd">{keys.mod}K</kbd>
         </Link>
 
         {/* Active Chamber */}
         {user.activeChamberName && (
           <a
             href="/select-chamber"
-            className="mr-1 hidden h-10 items-center gap-2 rounded-xl border border-[#E1EBEB] bg-white px-3.5 text-[13px] font-semibold text-slate-800 transition-colors duration-150 hover:border-primary-300 hover:bg-primary-50 hover:text-primary-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 md:inline-flex"
+            className="mr-1 hidden h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-[13px] font-semibold text-slate-800 transition-colors duration-150 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 md:inline-flex"
             title="Switch chamber"
           >
             <Building2 size={14} aria-hidden className="text-primary-600 dark:text-primary-400" />
@@ -180,7 +182,7 @@ export function Navbar({
           <RefreshCw size={15} />
         </button>
 
-        <button onClick={() => window.print()} className={`${iconButton} hidden sm:inline-flex`} title="Print (⌘P)" aria-label="Print page">
+        <button onClick={() => window.print()} className={`${iconButton} hidden sm:inline-flex`} title={`Print (${keys.mod}P)`} aria-label="Print page">
           <Printer size={15} />
         </button>
 
@@ -205,7 +207,7 @@ export function Navbar({
             aria-expanded={showUserMenu}
             className="flex items-center gap-2.5 rounded-md p-1 pr-2 transition-colors duration-150 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#14B8A6] to-[#0F766E] font-display text-[13px] font-bold text-white">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-600 font-display text-[13px] font-bold text-white">
               {initials}
             </span>
             <span className="hidden text-left lg:block">
